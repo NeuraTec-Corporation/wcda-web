@@ -11,4 +11,6 @@ export const editorialVisibility: Record<string, boolean> = {
   aboutFaqSection: false,
   blogNavigation: false,
   duplicateEmergencyLabel: false,
+  contactTopBoxes: false,
+  contactAppointmentPhoto: false,
 };

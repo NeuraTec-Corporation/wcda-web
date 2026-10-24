@@ -6537,3 +6537,10 @@ body.mfp-zoom-out-cur {
 @media (prefers-reduced-motion:reduce) {
   .services3 .owl-carousel .owl-stage { transition-duration:0s !important; }
 }
+
+/* Contact B: align business hours with appointment heading after photo removal. */
+@media (min-width: 992px) {
+  .info-box .worktime { margin-top: 100px; }
+}
+.servicessss .contact-emergency-link { color: inherit; white-space: nowrap; }
+.servicessss .contact-emergency-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -52,6 +52,15 @@ export function applyEditorial(b,file){
  if(file==='contact.html'){
   const boxes=walk(one(b,n=>cls(n,'contact-box')),n=>cls(n,'item'));
   [address,email,phone].forEach((s,i)=>html(one(boxes[i],n=>n.tagName==='p'),s));html(one(boxes[2],n=>n.tagName==='h5'),'Emergency');
+  disable(one(b,n=>cls(n,'contact-box')),'contactTopBoxes');
+  const info=one(b,n=>cls(n,'info-box'));
+  disable(one(info,n=>n.tagName==='img'&&attr(n,'src')==='img/contact.jpg'),'contactAppointmentPhoto');
+  const cards=walk(one(b,n=>cls(n,'services4')),n=>cls(n,'item'));
+  if(cards.length!==3)throw Error('Unexpected contact card inventory');
+  const call=cards[1];
+  html(one(call,n=>cls(n,'title')),'Emergency contact');
+  html(one(call,n=>n.tagName==='p'),'<a class="contact-emergency-link" href="tel:+19035751507" aria-label="Call emergency contact at (903) 575-1507"><i class="fa-thin fa-phone-arrow-down-left" aria-hidden="true"></i> (903) 575-1507</a>');
+  set(one(call,n=>n.tagName==='a'&&cls(n,'arrow')),'href','tel:+19035751507');
  }
  if(file==='index.html'){
   const hero=one(b,n=>n.tagName==='header');disable(one(hero,n=>n.tagName==='h5'),'homeDentalClinicLabel');html(one(hero,n=>n.tagName==='p'),'Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.');
