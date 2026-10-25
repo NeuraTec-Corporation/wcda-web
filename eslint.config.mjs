@@ -13,6 +13,7 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     "out/**",
+    "out-hostinger/**",
     "node_modules/**",
     "reference-html/**",
     "next-env.d.ts"

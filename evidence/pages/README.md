@@ -16,18 +16,31 @@ embedding.
 
 ## Static HTML comparison
 
-`node scripts/verify-static-export.mjs` compared every original document with its
-production-exported server HTML. `static-export-verification.json` records all
-25 results:
+The default `npm run build` preserves the Vercel export in `out/`, including its
+existing trailing-slash routes. For Hostinger, `npm run build:hostinger` writes a
+separate flat export to `out-hostinger/`, with the original `.html` filenames
+and links; it does not replace `out/`. Both targets can be verified with
+`node scripts/verify-static-export.mjs` (Vercel) or
+`node scripts/verify-static-export.mjs --hostinger` (Hostinger).
+The Hostinger build excludes Next's internal not-found document and the
+non-original homologation comparison route, leaving exactly the 25 original
+HTML pages in the deployable output.
 
-- 25/25 visible-text hashes match.
-- 25/25 semantic element counts match.
-- 25/25 ordered link destinations match.
-- 25/25 asset sequences are byte-equivalent.
+`node scripts/verify-hostinger-http.mjs` serves the Hostinger output on an
+ephemeral loopback port and checks all 25 pages, internal navigation targets,
+and local HTML/CSS resources. The report separates original-source 404
+placeholders and missing assets from new failures; no missing original content
+is replaced. Its results are recorded in `hostinger-http-verification.json`.
+The read-only comparison of the local phone/content with the published
+Hostinger pages is recorded in `hostinger-production-comparison-20261025.json`.
+
+`verify-static-export.mjs` compares against the immutable 2026-10-18 HTML
+baseline. It is historical and is expected to report differences introduced by
+the approved editorial and branding batches; use the editorial, brand, and HTTP
+checks above as the current acceptance checks.
 
 Home's seven approved About/Services images are emitted under Next's hashed
-static-media names. Their SHA-256 bytes match the corresponding original images;
-the other 24 pages retain the rewritten original asset paths directly.
+static-media names.
 
 ## Browser comparison
 

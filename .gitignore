@@ -4,6 +4,7 @@ node_modules/
 # Next.js and static output
 .next/
 out/
+out-hostinger/
 build/
 
 # TypeScript and test caches

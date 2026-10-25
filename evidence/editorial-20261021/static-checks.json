@@ -13,8 +13,8 @@
   ],
   "assertions": "PASS",
   "original": {
-    "exact": 141,
-    "gitLineEndingsOnly": 12,
+    "exact": 110,
+    "gitLineEndingsOnly": 43,
     "mismatch": 0
   },
   "pending": [
@@ -24,103 +24,103 @@
   "integrity": [
     {
       "path": "services-details-CosmeticDentistry.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "404.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "services-details-FamilyDentistry.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "services-details-ChildrensDentistry.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "services-details-Invisalign.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "before-after.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "gallery-video.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "services.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "blog.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "gallery-image.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "faq.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "services-details-HolisticServices.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "post.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "services-details-CleaningPrevention.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "about.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "contact.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "team.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "services-details.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "services-details-ExtractionsPreservation.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "testimonials.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "services-details-OralAppliances.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "services-details-DentalImplantsCranford.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "services-details-ToothReplacement.html",
-      "status": "git-lf-normalization"
+      "status": "exact"
     },
     {
       "path": "index.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "pricing.html",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "fonts/fa-regular-400.ttf",
@@ -144,11 +144,11 @@
     },
     {
       "path": "fonts/dental-icons.svg",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "fonts/themify.svg",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "fonts/fa-brands-400.ttf",
@@ -292,67 +292,67 @@
     },
     {
       "path": "js/jquery.stellar.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/jquery.magnific-popup.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/imagesloaded.pkgd.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/smooth-scroll.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/YouTubePopUp.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/jquery-migrate-3.5.0.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/jquery.waypoints.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/jquery-3.7.1.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/custom.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/owl.carousel.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/wow.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/scrollIt.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/bootstrap.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/jquery.isotope.v3.0.2.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/popper.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "js/modernizr-2.6.2.min.js",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "video/PTJ_video5.mp4",
@@ -368,11 +368,11 @@
     },
     {
       "path": "css/style.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "img/team/e.jpg",
@@ -544,7 +544,7 @@
     },
     {
       "path": "img/services/icons/instruments1.svg",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "img/services/icons/implant03.png",
@@ -592,7 +592,7 @@
     },
     {
       "path": "css/plugins/owl.carousel.min.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/close.png",
@@ -600,31 +600,31 @@
     },
     {
       "path": "css/plugins/themify-icons.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/magnific-popup.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/bootstrap.min.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/YouTubePopUp.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/font-awesome-pro.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/owl.theme.default.min.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/animate.min.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     },
     {
       "path": "css/plugins/vegas.slider.min.css",
@@ -632,7 +632,7 @@
     },
     {
       "path": "css/plugins/dental-icons.css",
-      "status": "exact"
+      "status": "git-lf-normalization"
     }
   ]
 }

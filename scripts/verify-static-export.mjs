@@ -6,7 +6,8 @@ import { parse } from "parse5";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const referenceRoot = path.join(projectRoot, "reference-html");
-const outputRoot = path.join(projectRoot, "out");
+const isHostingerExport = process.argv.includes("--hostinger");
+const outputRoot = path.join(projectRoot, isHostingerExport ? "out-hostinger" : "out");
 const evidencePath = path.join(projectRoot, "evidence", "pages", "static-export-verification.json");
 
 const pageFiles = [
@@ -114,6 +115,7 @@ function pageFacts(html) {
 function exportedPagePath(pageFile) {
   if (pageFile === "index.html") return path.join(outputRoot, "index.html");
   if (pageFile === "404.html") return path.join(outputRoot, "404.html");
+  if (isHostingerExport) return path.join(outputRoot, pageFile);
   return path.join(outputRoot, pageFile, "index.html");
 }
 
@@ -178,6 +180,7 @@ for (const pageFile of pageFiles) {
 
 const report = {
   generatedAt: new Date().toISOString(),
+  exportTarget: isHostingerExport ? "hostinger" : "vercel",
   method:
     "parse5 comparison of original and production-exported server HTML; scripts/styles ignored for visible-text extraction",
   summary: {

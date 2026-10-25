@@ -59,3 +59,40 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## WCDA - Dual-environment operating protocol
+
+### Project authority
+- Notion is the final documentary authority for WCDA.
+- Record every relevant change, decision, test, approval, and pending item in the canonical WCDA Notion project.
+- GitHub is the source of truth for source code and commit history.
+- Vercel is for preproduction and visual validation only.
+- Hostinger is the real production environment.
+- Never modify Hostinger without explicit final deployment authorization.
+
+### Work environment
+- Handle complex engineering, architecture, migrations, refactoring, and major redesigns.
+- Verify repository, branch, HEAD, and working tree before changes.
+- Within an authorized task, automate implementation, tests, commits, push, and Vercel Preview.
+- Do not deploy to Hostinger.
+- Document outcomes in Notion and verify the record.
+- Report branch, commit, files, tests, deployment, and pending work.
+
+### Local environment - ChatGPT, Windows, VS Code, Codex
+- Handle minor editorial, link, CSS, diagnostic, and local validation tasks.
+- Read and analyze freely; edit only within the authorized task.
+- Commits, GitHub push, and Vercel deployments require explicit manual authorization.
+- Do not modify Hostinger.
+- Document completed work in Notion and verify the record.
+
+### Synchronization and safety
+- Do not edit the same branch concurrently from both environments.
+- Synchronize and inspect uncommitted changes before starting.
+- Never force-push, discard changes, or overwrite work without approval.
+- Preserve original HTML, approved designs, generators, and static-export compatibility.
+- Keep approved production baseline distinct from experimental branches.
+- Do not repeat completed tests without a technical reason.
+- A task is not fully closed until its Notion record is verified.
+- If Notion is unavailable, mark documentation as pending.
+- Existing exact-homologation and Next.js agent rules remain in force.
+

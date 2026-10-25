@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-10-25",
+  "method": "Read-only integrated-browser inspection of the published pages; no production changes were made.",
+  "publishedPages": {
+    "home": "https://wcaldwelldentalarts.com/",
+    "contact": "https://wcaldwelldentalarts.com/contact.html"
+  },
+  "phone": {
+    "localDisplay": "(973) 575-1507",
+    "localHref": "tel:+19735751507",
+    "publishedDisplay": "(973) 575-1507",
+    "publishedHref": "tel:+19735751507",
+    "result": "MATCH"
+  },
+  "contactContent": {
+    "result": "The inspected headings, appointment prompt, posted work schedule, address, and front-desk email match the local export.",
+    "observed": [
+      "Get in touch",
+      "Schedule your dental appointment today.",
+      "555 Passaic Ave. Suite 203, West Caldwell NJ 07068",
+      "frontdesk@wcaldwelldentalarts.com",
+      "Tuesday; Every other Wednesday; Thursday; One Friday per month; Second Saturday"
+    ]
+  },
+  "homeContent": {
+    "overlap": [
+      "Your Dental Home, Now Even Better",
+      "Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.",
+      "Dr. Jonnathan Matute",
+      "Dr. Katherine Vega"
+    ],
+    "localPresentButNotFoundInPublishedBrowserText": [
+      "The core values",
+      "Your Trusted Partner for Dental Health",
+      "We participate with most major PPO insurances."
+    ],
+    "result": "CONTENT DIFFERS: these local Home sections/copy are not present in the inspected published Home text."
+  },
+  "deployment": "No deployment or Hostinger modification was performed."
+}

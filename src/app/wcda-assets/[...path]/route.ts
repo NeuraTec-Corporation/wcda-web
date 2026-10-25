@@ -38,7 +38,9 @@ async function listFiles(directory: string, relativeDirectory = ""): Promise<str
 }
 
 export async function generateStaticParams() {
-  const files = await listFiles(referenceRoot);
+  const files = (await listFiles(referenceRoot)).filter(
+    (segments) => path.extname(segments.at(-1) ?? "").toLowerCase() !== ".html",
+  );
   return files.map((segments) => ({ path: segments }));
 }
 

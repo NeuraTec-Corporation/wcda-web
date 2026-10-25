@@ -1,26 +1,27 @@
 {
-  "generatedAt": "2026-10-18T21:27:14.732Z",
+  "generatedAt": "2026-10-25T04:24:46.000Z",
+  "exportTarget": "hostinger",
   "method": "parse5 comparison of original and production-exported server HTML; scripts/styles ignored for visible-text extraction",
   "summary": {
     "pages": 25,
-    "textMatches": 25,
-    "semanticCountsMatch": 25,
-    "linksMatch": 25,
-    "assetsMatch": 24,
-    "assetsEquivalent": 25
+    "textMatches": 0,
+    "semanticCountsMatch": 0,
+    "linksMatch": 0,
+    "assetsMatch": 0,
+    "assetsEquivalent": 0
   },
   "pages": [
     {
       "page": "index.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
       "assetsMatch": false,
-      "assetsEquivalent": true,
+      "assetsEquivalent": false,
       "firstAssetDifference": {
-        "index": 2,
-        "original": "img/about.jpg",
-        "exported": "/_next/static/media/about.2m53wtqq5pa5u.jpg"
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
       },
       "original": {
         "textSha256": "56a370a22d1948dd518d360432b90f8dae7e00346854abc58fb424c5727a79c9",
@@ -47,23 +48,23 @@
         }
       },
       "exported": {
-        "textSha256": "56a370a22d1948dd518d360432b90f8dae7e00346854abc58fb424c5727a79c9",
+        "textSha256": "d540c93c1c70f03c2fdbf5ea4e40a77229fff0ca2157d3302eb384542adf0f8c",
         "counts": {
-          "a": 76,
+          "a": 68,
           "button": 2,
           "form": 1,
           "h1": 0,
           "h2": 1,
           "h3": 15,
-          "h4": 13,
-          "h5": 14,
-          "h6": 12,
+          "h4": 10,
+          "h5": 13,
+          "h6": 3,
           "iframe": 0,
-          "img": 36,
+          "img": 29,
           "input": 1,
           "li": 40,
           "option": 0,
-          "p": 38,
+          "p": 27,
           "select": 0,
           "source": 1,
           "textarea": 0,
@@ -73,12 +74,16 @@
     },
     {
       "page": "about.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "6b20a486793fd33ed8718041e3e708c0e544e8238ee4fa73021bdad6de81fc7d",
         "counts": {
@@ -104,23 +109,23 @@
         }
       },
       "exported": {
-        "textSha256": "6b20a486793fd33ed8718041e3e708c0e544e8238ee4fa73021bdad6de81fc7d",
+        "textSha256": "ac22c74d3fec7c4017ee5f10ae51e0a52573f3780b7b941b82843b5dbd4dc1ce",
         "counts": {
-          "a": 38,
+          "a": 33,
           "button": 2,
           "form": 1,
           "h1": 0,
           "h2": 0,
           "h3": 4,
-          "h4": 7,
+          "h4": 4,
           "h5": 2,
-          "h6": 12,
+          "h6": 3,
           "iframe": 0,
-          "img": 18,
+          "img": 12,
           "input": 1,
-          "li": 33,
+          "li": 22,
           "option": 0,
-          "p": 35,
+          "p": 20,
           "select": 0,
           "source": 0,
           "textarea": 0,
@@ -130,12 +135,16 @@
     },
     {
       "page": "services.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "d2240f6217a6c8fe10dfd813080828e2ac2b5a60a1476a26898decda1a7bf038",
         "counts": {
@@ -161,7 +170,7 @@
         }
       },
       "exported": {
-        "textSha256": "d2240f6217a6c8fe10dfd813080828e2ac2b5a60a1476a26898decda1a7bf038",
+        "textSha256": "d32740b3298c8e93310c92922b6aa5f04308c1bef00031d822faee339d51c6c2",
         "counts": {
           "a": 43,
           "button": 2,
@@ -175,7 +184,7 @@
           "iframe": 0,
           "img": 16,
           "input": 1,
-          "li": 27,
+          "li": 26,
           "option": 0,
           "p": 18,
           "select": 0,
@@ -187,12 +196,16 @@
     },
     {
       "page": "services-details.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "4ae5beacf0546ed014528f9d9274b20aef50aa46061038602b5388501a2ef3e1",
         "counts": {
@@ -218,7 +231,7 @@
         }
       },
       "exported": {
-        "textSha256": "4ae5beacf0546ed014528f9d9274b20aef50aa46061038602b5388501a2ef3e1",
+        "textSha256": "0d63a33ca4dfa122fd8d6980b9e9321a08707db8514fac576c2c4b217ba62a1f",
         "counts": {
           "a": 38,
           "button": 2,
@@ -232,7 +245,7 @@
           "iframe": 0,
           "img": 19,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -244,12 +257,16 @@
     },
     {
       "page": "services-details-CleaningPrevention.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "fd5446123ef0c5d238c2131cbd61c887e61acb8eaace7b8b7ab2eb64dfaa3fbc",
         "counts": {
@@ -275,7 +292,7 @@
         }
       },
       "exported": {
-        "textSha256": "fd5446123ef0c5d238c2131cbd61c887e61acb8eaace7b8b7ab2eb64dfaa3fbc",
+        "textSha256": "271c339001edac3775dead27112debbc9a6a7f7fd5d609ab86ea3c1272707c37",
         "counts": {
           "a": 37,
           "button": 2,
@@ -289,7 +306,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -301,12 +318,16 @@
     },
     {
       "page": "services-details-FamilyDentistry.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "c263f11d8b70c6bcd758bd100d909ac767d231b29930b88ff394815852b086bd",
         "counts": {
@@ -332,7 +353,7 @@
         }
       },
       "exported": {
-        "textSha256": "c263f11d8b70c6bcd758bd100d909ac767d231b29930b88ff394815852b086bd",
+        "textSha256": "7cd431d809ab9acb9c0593fe6bcf35b19fbb663324a91cd9b254f2ef9640d99f",
         "counts": {
           "a": 37,
           "button": 2,
@@ -346,7 +367,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -358,12 +379,16 @@
     },
     {
       "page": "services-details-ChildrensDentistry.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "8625d586190ad7d444972c088a609b2154be53ffd3190d678edc19b148b845f4",
         "counts": {
@@ -389,7 +414,7 @@
         }
       },
       "exported": {
-        "textSha256": "8625d586190ad7d444972c088a609b2154be53ffd3190d678edc19b148b845f4",
+        "textSha256": "9a8817d23ec4a47c011c391c317174339ce1ecc0c7c88ff65b989241d67e5529",
         "counts": {
           "a": 37,
           "button": 2,
@@ -403,7 +428,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -415,12 +440,16 @@
     },
     {
       "page": "services-details-CosmeticDentistry.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "38d14bce668eba40ba65b2a72a5b93fdc17a19b166df6ee5682db3d7af5fe49e",
         "counts": {
@@ -446,7 +475,7 @@
         }
       },
       "exported": {
-        "textSha256": "38d14bce668eba40ba65b2a72a5b93fdc17a19b166df6ee5682db3d7af5fe49e",
+        "textSha256": "ba7704766efbc16fb225a2850a701426620dff06bb0ae4364adca88301cd6674",
         "counts": {
           "a": 37,
           "button": 2,
@@ -460,7 +489,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -472,12 +501,16 @@
     },
     {
       "page": "services-details-ToothReplacement.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "5e4f80d452c6fcaa3ee7d05f057611ff76126cd3817178abbc54116a2f4da792",
         "counts": {
@@ -503,7 +536,7 @@
         }
       },
       "exported": {
-        "textSha256": "5e4f80d452c6fcaa3ee7d05f057611ff76126cd3817178abbc54116a2f4da792",
+        "textSha256": "9fccc27d61e1f3bc797fbdaa955effa00f066067fecbeaf65f69da259bf19515",
         "counts": {
           "a": 37,
           "button": 2,
@@ -517,7 +550,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -529,12 +562,16 @@
     },
     {
       "page": "services-details-ExtractionsPreservation.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "9ca7b6119cfe5cc9954db150f58eca2b01a02706f307fb4e577b72e84431473c",
         "counts": {
@@ -560,7 +597,7 @@
         }
       },
       "exported": {
-        "textSha256": "9ca7b6119cfe5cc9954db150f58eca2b01a02706f307fb4e577b72e84431473c",
+        "textSha256": "731a3033f38e0265d41ae31f303a9b5a8e8742dc127d43c2442d450e72178e84",
         "counts": {
           "a": 37,
           "button": 2,
@@ -574,7 +611,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -586,12 +623,16 @@
     },
     {
       "page": "services-details-Invisalign.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "e9ab93563a22a9f4bd000b94308edc1b8a882b2a9f5d3642f25bc37f8e4b77cd",
         "counts": {
@@ -617,7 +658,7 @@
         }
       },
       "exported": {
-        "textSha256": "e9ab93563a22a9f4bd000b94308edc1b8a882b2a9f5d3642f25bc37f8e4b77cd",
+        "textSha256": "4cc169fc89cbf61d81d9330e863c6e5fb5b4a2316b8309e88f958866876e22cd",
         "counts": {
           "a": 37,
           "button": 2,
@@ -631,7 +672,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -643,12 +684,16 @@
     },
     {
       "page": "services-details-OralAppliances.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "116ca7d676a1fd4c0e905651a3e7530f713a133ccb5624f767f712ea72d57c12",
         "counts": {
@@ -674,7 +719,7 @@
         }
       },
       "exported": {
-        "textSha256": "116ca7d676a1fd4c0e905651a3e7530f713a133ccb5624f767f712ea72d57c12",
+        "textSha256": "f4d6c73a46a78eb1bdee299980df8175c876ffd0af3a1c1f244e7f0f853f4932",
         "counts": {
           "a": 37,
           "button": 2,
@@ -688,7 +733,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -700,12 +745,16 @@
     },
     {
       "page": "services-details-HolisticServices.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "3dce988dbfe7f93de1754dd6db89c8779e8dfb0fd10da48f03698993ca91e2cd",
         "counts": {
@@ -731,7 +780,7 @@
         }
       },
       "exported": {
-        "textSha256": "3dce988dbfe7f93de1754dd6db89c8779e8dfb0fd10da48f03698993ca91e2cd",
+        "textSha256": "830cb4bb55e6e7c2baf025aae92ee3621356ccc391c9295aa0edbeb06d0ad69f",
         "counts": {
           "a": 37,
           "button": 2,
@@ -745,7 +794,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -757,12 +806,16 @@
     },
     {
       "page": "services-details-DentalImplantsCranford.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "69c5b634618a7be52955d91144b4caefda39cd0d0f482beef8e4a19ef9b8818f",
         "counts": {
@@ -788,7 +841,7 @@
         }
       },
       "exported": {
-        "textSha256": "69c5b634618a7be52955d91144b4caefda39cd0d0f482beef8e4a19ef9b8818f",
+        "textSha256": "a989068472f6bece81d27b5b50da7d9d5e4b2e0c3a4bc226e16c5a7eb64560ff",
         "counts": {
           "a": 37,
           "button": 2,
@@ -802,7 +855,7 @@
           "iframe": 0,
           "img": 18,
           "input": 1,
-          "li": 33,
+          "li": 32,
           "option": 0,
           "p": 19,
           "select": 0,
@@ -814,12 +867,16 @@
     },
     {
       "page": "before-after.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "184cf0b4736e2f2eb036ab83414762fc9419df2db9db2d4f1ca082f84666b8fe",
         "counts": {
@@ -845,7 +902,7 @@
         }
       },
       "exported": {
-        "textSha256": "184cf0b4736e2f2eb036ab83414762fc9419df2db9db2d4f1ca082f84666b8fe",
+        "textSha256": "58f72c3a9e63be30c6cbc1c14d9d16a60fc2b7c2d40a1f7323652eff133b56cc",
         "counts": {
           "a": 28,
           "button": 2,
@@ -859,7 +916,7 @@
           "iframe": 0,
           "img": 7,
           "input": 1,
-          "li": 23,
+          "li": 22,
           "option": 0,
           "p": 5,
           "select": 0,
@@ -871,12 +928,16 @@
     },
     {
       "page": "team.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "e8c6d4fb239bd5fd578e52af09ef5a2e7084d58855e9db10464b0318b693ce27",
         "counts": {
@@ -902,7 +963,7 @@
         }
       },
       "exported": {
-        "textSha256": "e8c6d4fb239bd5fd578e52af09ef5a2e7084d58855e9db10464b0318b693ce27",
+        "textSha256": "1e807ab0f8a5e76f819bc2345999212921de3a7e8c8d76896fbbe1461f9cdcc6",
         "counts": {
           "a": 39,
           "button": 2,
@@ -916,7 +977,7 @@
           "iframe": 0,
           "img": 8,
           "input": 1,
-          "li": 30,
+          "li": 29,
           "option": 0,
           "p": 15,
           "select": 0,
@@ -928,12 +989,16 @@
     },
     {
       "page": "pricing.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "4740bb3648b8d0b28cfbdff486ef3c1476d811e2c77d65aedd331d7482226654",
         "counts": {
@@ -959,7 +1024,7 @@
         }
       },
       "exported": {
-        "textSha256": "4740bb3648b8d0b28cfbdff486ef3c1476d811e2c77d65aedd331d7482226654",
+        "textSha256": "024764d157454ac045961668e4254cee3071db9e287b15692d9d20cde74e3534",
         "counts": {
           "a": 31,
           "button": 2,
@@ -973,7 +1038,7 @@
           "iframe": 0,
           "img": 1,
           "input": 1,
-          "li": 23,
+          "li": 22,
           "option": 0,
           "p": 4,
           "select": 0,
@@ -985,12 +1050,16 @@
     },
     {
       "page": "testimonials.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "02d86446e090c7ad53e149df1615273bf02d1dbb3612bb72619707844a6416da",
         "counts": {
@@ -1016,7 +1085,7 @@
         }
       },
       "exported": {
-        "textSha256": "02d86446e090c7ad53e149df1615273bf02d1dbb3612bb72619707844a6416da",
+        "textSha256": "0c19e4feffc8ab8071614d06542fb9be15982a8114391b40306a50de00c62872",
         "counts": {
           "a": 28,
           "button": 2,
@@ -1030,7 +1099,7 @@
           "iframe": 0,
           "img": 7,
           "input": 1,
-          "li": 23,
+          "li": 22,
           "option": 0,
           "p": 16,
           "select": 0,
@@ -1042,12 +1111,16 @@
     },
     {
       "page": "faq.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "cfa45794897a99ac5d36536077243e02fee33908f2b0a7441b2a21979a26423f",
         "counts": {
@@ -1073,7 +1146,7 @@
         }
       },
       "exported": {
-        "textSha256": "cfa45794897a99ac5d36536077243e02fee33908f2b0a7441b2a21979a26423f",
+        "textSha256": "271f45b35b830a98776910b036f4bd66539e8c540f296df1573d176ec50cbfcb",
         "counts": {
           "a": 28,
           "button": 2,
@@ -1087,7 +1160,7 @@
           "iframe": 0,
           "img": 1,
           "input": 1,
-          "li": 31,
+          "li": 30,
           "option": 0,
           "p": 12,
           "select": 0,
@@ -1099,12 +1172,16 @@
     },
     {
       "page": "gallery-image.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "93e0b8bc60c5759e3f29456e1115e3ca195a9fc4cd32515826ad5baf0748c96a",
         "counts": {
@@ -1130,7 +1207,7 @@
         }
       },
       "exported": {
-        "textSha256": "93e0b8bc60c5759e3f29456e1115e3ca195a9fc4cd32515826ad5baf0748c96a",
+        "textSha256": "f8d571a3c7e97aa79001e157ea899097b383ab65712bf6df305bb80d09bbc7d0",
         "counts": {
           "a": 34,
           "button": 2,
@@ -1144,7 +1221,7 @@
           "iframe": 0,
           "img": 7,
           "input": 1,
-          "li": 26,
+          "li": 25,
           "option": 0,
           "p": 4,
           "select": 0,
@@ -1156,12 +1233,16 @@
     },
     {
       "page": "gallery-video.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "78d14a537228784fd52f15fcefd44c8e39c64f5ccc95dee3e36dccb573622524",
         "counts": {
@@ -1187,7 +1268,7 @@
         }
       },
       "exported": {
-        "textSha256": "78d14a537228784fd52f15fcefd44c8e39c64f5ccc95dee3e36dccb573622524",
+        "textSha256": "f5df408d5e614530eedce2a7a677abf8c7fcf621d2a8d7f8285d677b15c03f7f",
         "counts": {
           "a": 31,
           "button": 2,
@@ -1201,7 +1282,7 @@
           "iframe": 0,
           "img": 4,
           "input": 1,
-          "li": 23,
+          "li": 22,
           "option": 0,
           "p": 4,
           "select": 0,
@@ -1213,12 +1294,16 @@
     },
     {
       "page": "blog.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "c1da92e24c6b3d584300921c3e1cb1f0f9218894b6a0438683f61dda47eec33f",
         "counts": {
@@ -1244,7 +1329,7 @@
         }
       },
       "exported": {
-        "textSha256": "c1da92e24c6b3d584300921c3e1cb1f0f9218894b6a0438683f61dda47eec33f",
+        "textSha256": "a4d6afa9ba5bcd52e807fccdfc8374e9701aee6fe64c3756401c64d94f513722",
         "counts": {
           "a": 65,
           "button": 3,
@@ -1258,7 +1343,7 @@
           "iframe": 0,
           "img": 10,
           "input": 2,
-          "li": 42,
+          "li": 41,
           "option": 0,
           "p": 4,
           "select": 0,
@@ -1270,12 +1355,16 @@
     },
     {
       "page": "post.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "3cc2a1ff280fe213801b906d533131f179f884ac5f2924a798ab6de620417ed3",
         "counts": {
@@ -1301,7 +1390,7 @@
         }
       },
       "exported": {
-        "textSha256": "3cc2a1ff280fe213801b906d533131f179f884ac5f2924a798ab6de620417ed3",
+        "textSha256": "2607c94891248cb6683ea8b7f96ec67affed24f2805d29c6d3d4e04677f9e64c",
         "counts": {
           "a": 35,
           "button": 3,
@@ -1315,7 +1404,7 @@
           "iframe": 0,
           "img": 6,
           "input": 3,
-          "li": 27,
+          "li": 26,
           "option": 0,
           "p": 9,
           "select": 0,
@@ -1327,12 +1416,16 @@
     },
     {
       "page": "contact.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "b25297d627a6bbcabe07e3907be6c23ac698369fb22a0a7c79d39feb1bf51dd0",
         "counts": {
@@ -1358,23 +1451,23 @@
         }
       },
       "exported": {
-        "textSha256": "b25297d627a6bbcabe07e3907be6c23ac698369fb22a0a7c79d39feb1bf51dd0",
+        "textSha256": "f380b332ef5cf2c2da626bdd8458bcea9724b618fa4f6ca3362be54bcecc96da",
         "counts": {
-          "a": 31,
+          "a": 32,
           "button": 3,
           "form": 2,
           "h1": 0,
           "h2": 0,
           "h3": 4,
           "h4": 1,
-          "h5": 5,
+          "h5": 2,
           "h6": 0,
           "iframe": 0,
-          "img": 5,
+          "img": 4,
           "input": 5,
-          "li": 26,
+          "li": 27,
           "option": 9,
-          "p": 10,
+          "p": 7,
           "select": 2,
           "source": 0,
           "textarea": 1,
@@ -1384,12 +1477,16 @@
     },
     {
       "page": "404.html",
-      "textMatches": true,
-      "semanticCountsMatch": true,
-      "linksMatch": true,
-      "assetsMatch": true,
-      "assetsEquivalent": true,
-      "firstAssetDifference": null,
+      "textMatches": false,
+      "semanticCountsMatch": false,
+      "linksMatch": false,
+      "assetsMatch": false,
+      "assetsEquivalent": false,
+      "firstAssetDifference": {
+        "index": 0,
+        "original": "img/logo.png",
+        "exported": "/brand/logo-official.png"
+      },
       "original": {
         "textSha256": "b7cc2203628703ad063f04baff19fa01b857d3f82bb9362ba112ddefc257dd80",
         "counts": {
@@ -1415,9 +1512,9 @@
         }
       },
       "exported": {
-        "textSha256": "b7cc2203628703ad063f04baff19fa01b857d3f82bb9362ba112ddefc257dd80",
+        "textSha256": "0806da0045112622e453a3e4eb1db51c8392b39ef93cc54fdb5d5c27f5df500d",
         "counts": {
-          "a": 17,
+          "a": 16,
           "button": 2,
           "form": 1,
           "h1": 1,
@@ -1429,7 +1526,7 @@
           "iframe": 0,
           "img": 1,
           "input": 1,
-          "li": 14,
+          "li": 13,
           "option": 0,
           "p": 1,
           "select": 0,

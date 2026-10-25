@@ -1,0 +1,384 @@
+{
+  "generatedAt": "2026-10-25T04:33:23.163Z",
+  "outputDirectory": "out-hostinger",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 52093
+  },
+  "summary": {
+    "pages": 25,
+    "pagesOk": 25,
+    "pagesHtml": 25,
+    "vercelParityPages": 25,
+    "navigationTargets": 34,
+    "navigationOk": 32,
+    "navigationKnownOriginalDefects": 2,
+    "resourceTargets": 119,
+    "resourcesOk": 114,
+    "resourceKnownOriginalDefects": 5
+  },
+  "pages": [
+    {
+      "page": "services-details-CosmeticDentistry.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "404.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-FamilyDentistry.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-ChildrensDentistry.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-Invisalign.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "before-after.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "gallery-video.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "blog.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "gallery-image.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "faq.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-HolisticServices.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "post.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-CleaningPrevention.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "about.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "contact.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "team.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-ExtractionsPreservation.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "testimonials.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-OralAppliances.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-DentalImplantsCranford.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "services-details-ToothReplacement.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "page": "pricing.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ],
+  "vercelParity": [
+    {
+      "page": "services-details-CosmeticDentistry.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "404.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-FamilyDentistry.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-ChildrensDentistry.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-Invisalign.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "before-after.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "gallery-video.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "blog.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "gallery-image.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "faq.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-HolisticServices.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "post.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-CleaningPrevention.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "about.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "contact.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "team.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-ExtractionsPreservation.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "testimonials.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-OralAppliances.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-DentalImplantsCranford.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "services-details-ToothReplacement.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "index.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    },
+    {
+      "page": "pricing.html",
+      "textMatches": true,
+      "semanticCountsMatch": true,
+      "linksMatch": true,
+      "assetsEquivalent": true
+    }
+  ],
+  "knownOriginalDefects": [
+    {
+      "kind": "navigation",
+      "target": "/services-2.html",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\services-2.html"
+    },
+    {
+      "kind": "navigation",
+      "target": "/services-3.html",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\services-3.html"
+    },
+    {
+      "kind": "resource",
+      "target": "/wcda-assets/img/about2.jpg",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\img\\about2.jpg"
+    },
+    {
+      "kind": "resource",
+      "target": "/wcda-assets/img/about3.jpg",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\img\\about3.jpg"
+    },
+    {
+      "kind": "resource",
+      "target": "/img/about2.jpg",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\img\\about2.jpg"
+    },
+    {
+      "kind": "resource",
+      "target": "/img/about3.jpg",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\img\\about3.jpg"
+    },
+    {
+      "kind": "resource",
+      "target": "/wcda-assets/css/plugins/owl.video.play.png",
+      "status": 404,
+      "originalReference": true,
+      "originalSourceExists": false,
+      "sourceFile": "reference-html\\css\\plugins\\owl.video.play.png"
+    }
+  ],
+  "unexpectedNavigationFailures": [],
+  "unexpectedResourceFailures": []
+}

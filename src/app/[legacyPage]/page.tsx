@@ -5,10 +5,18 @@ import { originalPageNames, originalPages } from "@/generated/page-registry";
 
 export const dynamicParams = false;
 
+const isHostingerExport = process.env.WCDA_EXPORT_TARGET === "hostinger";
+
+function originalPageName(legacyPage: string) {
+  return isHostingerExport ? `${legacyPage}.html` : legacyPage;
+}
+
 export function generateStaticParams() {
   return originalPageNames
     .filter((legacyPage) => legacyPage !== "404.html" && legacyPage !== "index.html")
-    .map((legacyPage) => ({ legacyPage }));
+    .map((legacyPage) => ({
+      legacyPage: isHostingerExport ? legacyPage.slice(0, -".html".length) : legacyPage,
+    }));
 }
 
 export async function generateMetadata({
@@ -17,7 +25,7 @@ export async function generateMetadata({
   params: Promise<{ legacyPage: string }>;
 }): Promise<Metadata> {
   const { legacyPage } = await params;
-  const page = originalPages[legacyPage];
+  const page = originalPages[originalPageName(legacyPage)];
   return page ? { title: page.title } : {};
 }
 
@@ -27,7 +35,7 @@ export default async function OriginalPageRoute({
   params: Promise<{ legacyPage: string }>;
 }) {
   const { legacyPage } = await params;
-  const page = originalPages[legacyPage];
+  const page = originalPages[originalPageName(legacyPage)];
   if (!page) notFound();
   const PageComponent = page.component;
 

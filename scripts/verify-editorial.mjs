@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { parse } from 'parse5';
@@ -6,9 +7,11 @@ import { walk } from './approved-editorial.mjs';
 const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
 const cls=(n,c)=>(attr(n,'class')??'').split(/\s+/).includes(c);
 const txt=n=>n.tagName==='script'?'':n.value??(n.childNodes??[]).map(txt).join('');
-const page=f=>parse(fs.readFileSync(f==='index.html'?'out/index.html':f==='404.html'?'out/404.html':`out/${f}/index.html`,'utf8'));
+const outputRoot=process.argv.includes('--hostinger')?'out-hostinger':'out';
+const pagePath=f=>path.join(outputRoot,f==='index.html'?'index.html':f==='404.html'?'404.html':outputRoot==='out'?`${f}/index.html`:f);
+const page=f=>parse(fs.readFileSync(pagePath(f),'utf8'));
 const manifest=JSON.parse(fs.readFileSync('evidence/html-baseline-20261018/manifest.json'));
-const integrity=manifest.files.map(f=>{const b=fs.readFileSync('reference-html/'+f.path);const hash=b=>crypto.createHash('sha256').update(b).digest('hex');return{path:f.path,status:hash(b)===f.sha256?'exact':hash(b.toString().replace(/\r?\n/g,'\r\n'))===f.sha256?'git-lf-normalization':'MISMATCH'};});
+const integrity=manifest.files.map(f=>{const b=fs.readFileSync('reference-html/'+f.path);const hash=b=>crypto.createHash('sha256').update(b).digest('hex');return{path:f.path,status:hash(b)===f.sha256?'exact':(hash(Buffer.from(b.toString().replace(/\r\n/g,'\n')))===f.sha256 || hash(b.toString().replace(/\r?\n/g,'\r\n'))===f.sha256)?'git-lf-normalization':'MISMATCH'};});
 assert(!integrity.some(x=>x.status==='MISMATCH'));
 const files=manifest.files.filter(f=>f.path.endsWith('.html')).map(f=>f.path);
 for(const f of files){const d=page(f);for(const nav of walk(d,n=>n.tagName==='nav'||n.tagName==='footer'))assert(!walk(nav,n=>n.tagName==='a'&&attr(n,'href')==='blog.html').length,`${f}: blog navigation`);assert(!/444 2525|0665 Broadway|info@denartclinic|123 456 7890|123 567 8910/.test(txt(d)),`${f}: stale contact`);for(const foot of walk(d,n=>n.tagName==='footer')){assert(txt(foot).includes('frontdesk@wcaldwelldentalarts.com'));for(const s of ['Tuesday','Every other Wednesday','Thursday','One Friday per month','Second Saturday'])assert(txt(foot).includes(s));}}
@@ -24,7 +27,7 @@ const positions=expectedOrder.map(t=>{const matches=sections.flatMap((s,i)=>s.to
 assert(positions.every((p,i)=>i===0||p>positions[i-1]),`Home section order: ${sections.join(' > ')}`);
 const chair=walk(h,n=>n.tagName==='img'&&attr(n,'alt')==='Dental chair');
 assert.equal(chair.length,1,'One approved chair in Home');
-const chairOutput='out'+attr(chair[0],'src');
+const chairOutput=path.join(outputRoot,attr(chair[0],'src').replace(/^\/+/, ''));
 assert(fs.readFileSync(chairOutput).equals(fs.readFileSync('src/assets/wcda-01-01.png')),'Chair exported byte-for-byte');
 assert(!walk(h,n=>cls(n,'in-circle')&&walk(n,c=>cls(c,'dental-icon-asset-8')).length).length,'Old center icon replaced');
 const report={baseline:'8ce1f2ae6f5105cfa34b9178c0f82288be0268e5',pages:files.length,homeSectionOrder:expectedOrder,assertions:'PASS',original:{exact:integrity.filter(x=>x.status==='exact').length,gitLineEndingsOnly:integrity.filter(x=>x.status==='git-lf-normalization').length,mismatch:0},pending:['A01 Vega biography approval','Browser visual and interaction verification'],integrity};

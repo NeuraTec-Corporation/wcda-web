@@ -17,7 +17,7 @@ const title = n => one(n,x=>cls(x,'section-title'));
 const schedule=[['Tuesday','8:00 AM – 5:00 PM'],['Every other Wednesday','10:00 AM – 3:00 PM'],['Thursday','9:00 AM – 6:00 PM'],['One Friday per month','9:00 AM – 2:00 PM'],['Second Saturday','8:00 AM – 1:00 PM']];
 const hours='<ul>'+schedule.map(([d,t])=>`<li style="display:block;margin-bottom:10px"><div class="tit" style="display:block">${d}</div><span style="display:block">${t}</span></li>`).join('')+'</ul>';
 const email='<a href="mailto:frontdesk@wcaldwelldentalarts.com">frontdesk@wcaldwelldentalarts.com</a>';
-const phone='<a href="tel:+19035751507">(903) 575-1507</a>';
+const phone='<a href="tel:+19735751507">(973) 575-1507</a>';
 const address='555 Passaic Ave. Suite 203<br>West Caldwell NJ 07068';
 function team(b,names,home){
  const s=one(b,n=>cls(n,'team'));
@@ -45,10 +45,10 @@ export function applyEditorial(b,file){
  }
  for(const n of walk(b,n=>cls(n,'opening')||cls(n,'worktime')))html(n,hours);
  for(const n of walk(b,n=>n.tagName==='p'&&text(n).trim()==='Book appointment'))html(n,'Emergency contact');
- for(const n of walk(b,n=>n.tagName==='a'&&/^tel:/.test(attr(n,'href')??''))){set(n,'href','tel:+19035751507');if(!walk(n,x=>x.tagName==='i').length)html(n,'(903) 575-1507');else {set(n,'aria-label','Emergency: (903) 575-1507');for(const c of n.childNodes??[])if(c.nodeName==='#text'&&/444|903/.test(c.value))c.value=' Emergency: (903) 575-1507';}}
- for(const n of walk(b,n=>cls(n,'call-button'))){for(const s of walk(n,x=>x.tagName==='span'&&cls(x,'text')))html(s,'Emergency');for(const a of walk(n,x=>x.tagName==='a'&&cls(x,'phone'))){html(a,'(903) 575-1507');set(a,'href','tel:+19035751507');}}
+ for(const n of walk(b,n=>n.tagName==='a'&&/^tel:/.test(attr(n,'href')??''))){set(n,'href','tel:+19735751507');if(!walk(n,x=>x.tagName==='i').length)html(n,'(973) 575-1507');else {set(n,'aria-label','Emergency: (973) 575-1507');for(const c of n.childNodes??[])if(c.nodeName==='#text'&&/444|903/.test(c.value))c.value=' Emergency: (973) 575-1507';}}
+ for(const n of walk(b,n=>cls(n,'call-button'))){for(const s of walk(n,x=>x.tagName==='span'&&cls(x,'text')))html(s,'Emergency');for(const a of walk(n,x=>x.tagName==='a'&&cls(x,'phone'))){html(a,'(973) 575-1507');set(a,'href','tel:+19735751507');}}
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
- for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (903) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (903) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
+ for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
  if(file==='contact.html'){
   const boxes=walk(one(b,n=>cls(n,'contact-box')),n=>cls(n,'item'));
   [address,email,phone].forEach((s,i)=>html(one(boxes[i],n=>n.tagName==='p'),s));html(one(boxes[2],n=>n.tagName==='h5'),'Emergency');
@@ -59,8 +59,8 @@ export function applyEditorial(b,file){
   if(cards.length!==3)throw Error('Unexpected contact card inventory');
   const call=cards[1];
   html(one(call,n=>cls(n,'title')),'Emergency contact');
-  html(one(call,n=>n.tagName==='p'),'<a class="contact-emergency-link" href="tel:+19035751507" aria-label="Call emergency contact at (903) 575-1507"><i class="fa-thin fa-phone-arrow-down-left" aria-hidden="true"></i> (903) 575-1507</a>');
-  set(one(call,n=>n.tagName==='a'&&cls(n,'arrow')),'href','tel:+19035751507');
+  html(one(call,n=>n.tagName==='p'),'<a class="contact-emergency-link" href="tel:+19735751507" aria-label="Call emergency contact at (973) 575-1507"><i class="fa-thin fa-phone-arrow-down-left" aria-hidden="true"></i> (973) 575-1507</a>');
+  set(one(call,n=>n.tagName==='a'&&cls(n,'arrow')),'href','tel:+19735751507');
  }
  if(file==='index.html'){
   const hero=one(b,n=>n.tagName==='header');disable(one(hero,n=>n.tagName==='h5'),'homeDentalClinicLabel');html(one(hero,n=>n.tagName==='p'),'Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.');
