@@ -161,7 +161,7 @@
       }
     ],
     "navigation": "The visible Home-to-Contact navigation link and the Contact-to-Home link both resolved to the expected static pages.",
-    "consoleAndNetwork": "No new browser console errors were observed. The missing about2.jpg and about3.jpg requests are inherited original defects; the static HTTP audit records five known original missing resources/links and no unexpected failures. The loopback server logged one WinError 10053 when the browser canceled an in-flight transfer during navigation; this was a client abort, not a page-resource failure.",
+    "consoleAndNetwork": "No new browser console errors were observed. The missing about2.jpg and about3.jpg requests are inherited original defects; the static HTTP audit records five original missing resources and two original missing navigation targets, with no unexpected failures. The loopback server logged one WinError 10053 when the browser canceled an in-flight transfer during navigation; this was a client abort, not a page-resource failure.",
     "captureEvidence": {
       "retainedFiles": [
         "hostinger-local-home-1440x900.png",
