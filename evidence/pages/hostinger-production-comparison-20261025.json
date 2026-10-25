@@ -29,12 +29,148 @@
       "Dr. Jonnathan Matute",
       "Dr. Katherine Vega"
     ],
-    "localPresentButNotFoundInPublishedBrowserText": [
-      "The core values",
-      "Your Trusted Partner for Dental Health",
-      "We participate with most major PPO insurances."
+    "investigatedSections": [
+      {
+        "text": "The core values",
+        "local": {
+          "domPresent": true,
+          "class": "section-title wow zoomIn mb-30",
+          "beforeScroll": {
+            "visibility": "hidden",
+            "display": "block",
+            "bodyInnerTextContains": false
+          },
+          "afterScroll": {
+            "visibility": "visible",
+            "animatedClass": true,
+            "bodyInnerTextContains": true
+          }
+        },
+        "published": {
+          "domPresent": true,
+          "class": "section-title wow zoomIn mb-30",
+          "beforeScroll": {
+            "visibility": "hidden",
+            "display": "block",
+            "bodyInnerTextContains": false
+          },
+          "afterScroll": {
+            "visibility": "visible",
+            "animatedClass": true,
+            "bodyInnerTextContains": true
+          }
+        }
+      },
+      {
+        "text": "Your Trusted Partner for Dental Health",
+        "local": {
+          "domPresent": true,
+          "class": "section-title wow zoomIn",
+          "beforeScroll": {
+            "visibility": "hidden",
+            "display": "block",
+            "bodyInnerTextContains": false
+          },
+          "afterScroll": {
+            "visibility": "visible",
+            "animatedClass": true,
+            "bodyInnerTextContains": true
+          }
+        },
+        "published": {
+          "domPresent": true,
+          "class": "section-title wow zoomIn",
+          "beforeScroll": {
+            "visibility": "hidden",
+            "display": "block",
+            "bodyInnerTextContains": false
+          },
+          "afterScroll": {
+            "visibility": "visible",
+            "animatedClass": true,
+            "bodyInnerTextContains": true
+          }
+        }
+      },
+      {
+        "text": "We participate with most major PPO insurances.",
+        "local": {
+          "domPresent": true,
+          "class": "wow fadeInUp mb-20",
+          "beforeScroll": {
+            "visibility": "hidden",
+            "display": "block",
+            "bodyInnerTextContains": false
+          },
+          "afterScroll": {
+            "visibility": "visible",
+            "animatedClass": true,
+            "bodyInnerTextContains": true
+          }
+        },
+        "published": {
+          "domPresent": true,
+          "class": "wow fadeInUp mb-20",
+          "beforeScroll": {
+            "visibility": "hidden",
+            "display": "block",
+            "bodyInnerTextContains": false
+          },
+          "afterScroll": {
+            "visibility": "visible",
+            "animatedClass": true,
+            "bodyInnerTextContains": true
+          }
+        }
+      }
     ],
-    "result": "CONTENT DIFFERS: these local Home sections/copy are not present in the inspected published Home text."
+    "result": "MATCH: all three sections are present in the local and published DOM. The previous CONTENT DIFFERS result was a comparison false positive: body.innerText omits WOW elements while visibility is hidden, before scrolling triggers their animation.",
+    "cacheFinding": "No cache-specific difference was observed.",
+    "scopeNote": "Your Trusted Partner for Dental Health is rendered by AboutServicesHomologation; it is distinct from the disabled homeTrustedSection."
+  },
+  "visualValidation": {
+    "localSource": "out-hostinger served from 127.0.0.1:8765",
+    "viewports": [
+      {
+        "page": "home",
+        "viewport": "1440x900",
+        "preloader": "hidden",
+        "bodyScrollWidth": 1617,
+        "result": "Matches the published Home width; the inherited horizontal width is not a local-only regression."
+      },
+      {
+        "page": "home",
+        "viewport": "390x844",
+        "documentClientWidth": 375,
+        "bodyScrollWidth": 375,
+        "result": "No document-wide horizontal overflow. The hero heading is clipped at the right edge in both local and published mobile captures."
+      },
+      {
+        "page": "contact",
+        "viewport": "1440x900",
+        "preloader": "hidden",
+        "bodyScrollWidth": 1425,
+        "result": "Contact hero and navigation rendered; no local-only layout difference was found."
+      },
+      {
+        "page": "contact",
+        "viewport": "390x844",
+        "documentClientWidth": 375,
+        "bodyScrollWidth": 375,
+        "result": "No document-wide horizontal overflow."
+      }
+    ],
+    "navigation": "The visible Home-to-Contact navigation link and the Contact-to-Home link both resolved to the expected static pages.",
+    "consoleAndNetwork": "No new browser console errors were observed. The missing about2.jpg and about3.jpg requests are inherited original defects; the static HTTP audit records five known original missing resources/links and no unexpected failures. The loopback server logged one WinError 10053 when the browser canceled an in-flight transfer during navigation; this was a client abort, not a page-resource failure.",
+    "captureEvidence": {
+      "retainedFiles": [
+        "hostinger-local-home-1440x900.png",
+        "hostinger-local-home-390x844.png",
+        "hostinger-public-home-390x844.png",
+        "hostinger-public-contact-390x844.png"
+      ],
+      "localContact": "Desktop and mobile captures were reviewed inline after the WOW animation settled; unreliable integrated-browser canvas files were discarded."
+    }
   },
   "deployment": "No deployment or Hostinger modification was performed."
 }
