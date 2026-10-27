@@ -610,8 +610,14 @@ quedan referencias al logo de texto como favicon. El título se conserva como
   `d7ecc2161d3b7c1b2a6b89cb3d1491eff76582f26b71900257ca55fb503e8944`.
 - Configured `origin` points to the local bundle
   `C:\z_PTJ_NeuraTec\Projects\WCDA\WCDA_Contact_B_6a639bc.bundle`, not the
-  expected GitHub repository. It was not changed; GitHub push and Vercel
-  Preview remain pending destination confirmation.
+  expected GitHub repository; it was not changed. After a read-only preflight,
+  the branch and `v3.0.0` tag were pushed normally and atomically to
+  `https://github.com/NeuraTec-Corporation/wcda-web.git`. GitHub read-back
+  confirmed both refs at `21deaafa6d7f5a78b8f547d596e392c74f6ca70b`; no force
+  push was used.
+- No explicit Vercel deployment was performed. The Vercel project/preview
+  target was not identified or verified; any automatic GitHub integration
+  effect was not inspected.
 - Notion is not available from this local environment; the canonical WCDA
   Notion record remains pending.
 - Hostinger remains untouched and requires separate manual authorization.
