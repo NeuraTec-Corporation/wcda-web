@@ -3,8 +3,18 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "WCDA exact homologation",
+  title: "West Caldwell Dental Arts | Family & Cosmetic Dentistry",
   description: "Local comparison route for the verified WCDA reference.",
+  icons: {
+    icon: [
+      { url: "/brand/wcda-favicon.ico?v=20261026-2", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { url: "/brand/wcda-favicon-16.png?v=20261026-2", type: "image/png", sizes: "16x16" },
+      { url: "/brand/wcda-favicon-32.png?v=20261026-2", type: "image/png", sizes: "32x32" },
+      { url: "/brand/wcda-favicon-48.png?v=20261026-2", type: "image/png", sizes: "48x48" },
+      { url: "/brand/wcda-favicon-192.png?v=20261026-2", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/brand/wcda-apple-touch-icon.png?v=20261026-2",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

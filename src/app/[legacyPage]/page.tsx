@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LegacyRuntime from "@/components/LegacyRuntime";
 import { originalPageNames, originalPages } from "@/generated/page-registry";
@@ -17,16 +16,6 @@ export function generateStaticParams() {
     .map((legacyPage) => ({
       legacyPage: isHostingerExport ? legacyPage.slice(0, -".html".length) : legacyPage,
     }));
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ legacyPage: string }>;
-}): Promise<Metadata> {
-  const { legacyPage } = await params;
-  const page = originalPages[originalPageName(legacyPage)];
-  return page ? { title: page.title } : {};
 }
 
 export default async function OriginalPageRoute({

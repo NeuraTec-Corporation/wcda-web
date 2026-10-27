@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-10-25T04:33:23.163Z",
+  "generatedAt": "2026-10-27T05:36:34.261Z",
   "outputDirectory": "out-hostinger",
   "server": {
     "host": "127.0.0.1",
-    "port": 52093
+    "port": 49394
   },
   "summary": {
     "pages": 25,
@@ -13,8 +13,8 @@
     "navigationTargets": 34,
     "navigationOk": 32,
     "navigationKnownOriginalDefects": 2,
-    "resourceTargets": 119,
-    "resourcesOk": 114,
+    "resourceTargets": 131,
+    "resourcesOk": 126,
     "resourceKnownOriginalDefects": 5
   },
   "pages": [

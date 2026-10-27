@@ -26,7 +26,27 @@ function team(b,names,home){
  else html(title(s),'Our <span>Team</span>');
  const cards=walk(one(s,n=>cls(n,'owl-carousel')),n=>cls(n,'item'));
  if(cards.length!==6)throw Error('Unexpected team inventory');
- cards.forEach((c,i)=>{if(i>=3)disable(c,home?'homeAdditionalTeam':'aboutAdditionalTeam');else{html(one(c,n=>cls(n,'name')),names[i][0]);html(one(c,n=>cls(n,'position')),names[i][1]);}});
+ cards.forEach((c,i)=>{
+  if(i>=3)disable(c,home?'homeAdditionalTeam':'aboutAdditionalTeam');
+  else{
+   html(one(c,n=>cls(n,'name')),names[i][0]);
+   html(one(c,n=>cls(n,'position')),names[i][1]);
+   if(home&&i===0){
+    const image=one(c,n=>n.tagName==='img');
+    set(image,'src','/brand/wcda-local-004-matute.png');
+    set(image,'style','aspect-ratio:1 / 1;object-fit:cover;');
+   }
+   if(home&&i===1){
+    const image=one(c,n=>n.tagName==='img');
+    set(image,'src','/brand/wcda-local-004-vega.png');
+    set(image,'style','aspect-ratio:1 / 1;object-fit:cover;');
+   }
+   if(!home&&i===0){
+    const image=one(c,n=>n.tagName==='img');
+    set(image,'src','/brand/wcda-local-005-jess-avatar.png');
+   }
+  }
+ });
 }
 export function applyEditorial(b,file){
  // B01: preserve the navigation slot; display the supplied official artwork.
@@ -49,6 +69,12 @@ export function applyEditorial(b,file){
  for(const n of walk(b,n=>cls(n,'call-button'))){for(const s of walk(n,x=>x.tagName==='span'&&cls(x,'text')))html(s,'Emergency');for(const a of walk(n,x=>x.tagName==='a'&&cls(x,'phone'))){html(a,'(973) 575-1507');set(a,'href','tel:+19735751507');}}
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
  for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
+ if(file==='services.html'){
+  const services=one(b,n=>cls(n,'services2'));
+  const card=one(services,n=>cls(n,'item')&&walk(n,x=>x.tagName==='a'&&attr(x,'href')==='services-details-DentalImplantsCranford.html').length===1);
+  html(one(card,n=>n.tagName==='h5'&&text(n).trim()==='Dental Implants - Cranford'),'Dental Implants');
+  html(one(card,n=>n.tagName==='p'&&text(n).trim()==='Restore missing teeth with natural-looking implants at our Cranford location.'),'Restore missing teeth with natural-looking implants.');
+ }
  if(file==='contact.html'){
   const boxes=walk(one(b,n=>cls(n,'contact-box')),n=>cls(n,'item'));
   [address,email,phone].forEach((s,i)=>html(one(boxes[i],n=>n.tagName==='p'),s));html(one(boxes[2],n=>n.tagName==='h5'),'Emergency');
@@ -98,7 +124,13 @@ export function applyEditorial(b,file){
    }
    for(const center of walk(circle,n=>cls(n,'in-circle')))html(center,'<img src="__WCDA_DENTAL_CHAIR__" alt="Dental chair" width="60" height="54" style="width:60px;height:auto;display:block">');
   }
-  const matute=section(b,'Dr. Jonnathan Matute is');const vega=clone(matute);set(vega,'id','dr-vega');html(title(vega),'Dr. Katherine <span>Vega</span>');
+  const matute=section(b,'Dr. Jonnathan Matute is');
+  const matuteImage=one(matute,n=>n.tagName==='img'&&attr(n,'src')==='img/about.jpg');
+  set(matuteImage,'src','/brand/wcda-local-004-matute.png');
+  set(matuteImage,'style','aspect-ratio:10 / 11;object-fit:cover;');
+  const vega=clone(matute);set(vega,'id','dr-vega');html(title(vega),'Dr. Katherine <span>Vega</span>');
+  const vegaImage=one(vega,n=>n.tagName==='img'&&attr(n,'src')==='/brand/wcda-local-004-matute.png');
+  set(vegaImage,'src','/brand/wcda-local-004-vega.png');
   const paragraphs=walk(vega,n=>n.tagName==='p');paragraphs.forEach((p,i)=>{if(i===0)html(p,'Biography pending approval.');else html(p,'');});
   // Preserve the copied layout but never attribute Matute's credentials to Vega.
   for(const n of walk(vega,n=>attr(n,'id')==='textcircle'))set(n,'id','textcircle-vega');

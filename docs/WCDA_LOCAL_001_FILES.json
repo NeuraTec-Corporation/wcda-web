@@ -1,0 +1,1144 @@
+{
+  "changeId": "WCDA-LOCAL-001",
+  "cumulativeChanges": [
+    "WCDA-LOCAL-001",
+    "WCDA-LOCAL-002",
+    "WCDA-LOCAL-001B",
+    "WCDA-LOCAL-003",
+    "WCDA-LOCAL-004",
+    "WCDA-LOCAL-004B",
+    "WCDA-LOCAL-004C",
+    "WCDA-LOCAL-005",
+    "WCDA-V3"
+  ],
+  "latestChangeId": "WCDA-V3",
+  "diagnosticP0": {
+    "date": "2026-10-25T23:03:00-04:00",
+    "cause": "Under output: export, next dev ran against the dynamic [legacyPage] route with WCDA_EXPORT_TARGET unset, so generateStaticParams retained *.html param values. The existing Hostinger export mode sets WCDA_EXPORT_TARGET=hostinger and generates params without the .html suffix; that static build succeeded. The dev error was not reproduced after switching port 3100 to static hosting.",
+    "sourceFilesModifiedByDiagnostic": [],
+    "buildCommand": "npm run build:hostinger",
+    "buildResult": "Passed: Next.js 16.4.2 compiled, TypeScript passed, and 228 static pages generated.",
+    "generatedOutput": {
+      "directory": "out-hostinger/",
+      "flatHtmlPages": 25,
+      "sourceModifications": false,
+      "vercelOutputModified": false
+    },
+    "localServer": {
+      "command": "python -m http.server 3100 --bind 127.0.0.1 --directory \"C:\\\\z_PTJ_NeuraTec\\\\Projects\\\\WCDA\\\\wcda-contact-B-local\\\\out-hostinger\"",
+      "bind": "127.0.0.1:3100",
+      "pid": 33784,
+      "leftRunning": true
+    },
+    "verified": [
+      "GET / returned HTTP 200",
+      "GET /index.html returned HTTP 200 with corporate title and favicon metadata",
+      "GET /services.html returned HTTP 200 with the exact Dental Implants title, preserved description and link, and loaded 770x770 image",
+      "Corporate favicon, image, CSS, JavaScript, Contact, and Dental Implants detail route returned HTTP 200"
+    ],
+    "buildScriptCleanup": {
+      "pathsRemovedByExistingPostprocessor": [
+        "out-hostinger/_not-found.html",
+        "out-hostinger/_not-found.txt",
+        "out-hostinger/homologacion/"
+      ],
+      "existenceBeforeBuildVerified": false,
+      "outVercelModified": false
+    },
+    "pendingEditorialChanges": {
+      "WCDA-LOCAL-001": "Still pending approval; source changes preserved and included in the static export.",
+      "WCDA-LOCAL-002": "Still pending approval; source changes preserved and included in the static export."
+    }
+  },
+  "WCDA-LOCAL-001B": {
+    "status": "provisional; pending approval",
+    "sourceFilesActuallyModified": [
+      {
+        "path": "scripts/approved-editorial.mjs",
+        "line": 56,
+        "role": "Adds the exact description transformation, scoped to the services2 Dental Implants card by its original link and original description."
+      },
+      {
+        "path": "src/generated/pages/ServicesOriginalPage.tsx",
+        "line": 8,
+        "role": "Officially regenerated React page; description updated while retaining the LOCAL-001 title."
+      }
+    ],
+    "exactDescriptionDiff": {
+      "before": "Restore missing teeth with natural-looking implants at our Cranford location.",
+      "after": "Restore missing teeth with natural-looking implants."
+    },
+    "otherCardContent": {
+      "title": "Dental Implants",
+      "image": "/wcda-assets/img/services/04.jpg",
+      "icon": "dental-icon-asset-16",
+      "link": "services-details-DentalImplantsCranford.html",
+      "modified": false
+    },
+    "referenceHtmlModified": false,
+    "generatorCommand": "node scripts/generate-original-pages.mjs",
+    "generatorResult": "Passed; 25 React pages regenerated. The target ServicesOriginalPage content has only the requested description change in addition to the already pending LOCAL-001 title change.",
+    "buildCommand": "npm run build:hostinger",
+    "buildResult": "Passed; Next.js 16.4.2 compiled, TypeScript passed, and 228 static pages were generated.",
+    "B_filesActuallyModifiedByBuild": {
+      "directory": "out-hostinger/",
+      "changedFileCount": 127,
+      "removedFileCount": 3,
+      "flatHtmlFiles": [
+        "404.html",
+        "about.html",
+        "before-after.html",
+        "blog.html",
+        "contact.html",
+        "faq.html",
+        "gallery-image.html",
+        "gallery-video.html",
+        "index.html",
+        "post.html",
+        "pricing.html",
+        "services.html",
+        "services-details.html",
+        "services-details-ChildrensDentistry.html",
+        "services-details-CleaningPrevention.html",
+        "services-details-CosmeticDentistry.html",
+        "services-details-DentalImplantsCranford.html",
+        "services-details-ExtractionsPreservation.html",
+        "services-details-FamilyDentistry.html",
+        "services-details-HolisticServices.html",
+        "services-details-Invisalign.html",
+        "services-details-OralAppliances.html",
+        "services-details-ToothReplacement.html",
+        "team.html",
+        "testimonials.html"
+      ],
+      "flatRouteSnapshotFiles": [
+        "__next.__PAGE__.txt",
+        "__next._full.txt",
+        "__next._tree.txt",
+        "about.txt",
+        "before-after.txt",
+        "blog.txt",
+        "contact.txt",
+        "faq.txt",
+        "gallery-image.txt",
+        "gallery-video.txt",
+        "index.txt",
+        "post.txt",
+        "pricing.txt",
+        "services.txt",
+        "services-details.txt",
+        "services-details-ChildrensDentistry.txt",
+        "services-details-CleaningPrevention.txt",
+        "services-details-CosmeticDentistry.txt",
+        "services-details-DentalImplantsCranford.txt",
+        "services-details-ExtractionsPreservation.txt",
+        "services-details-FamilyDentistry.txt",
+        "services-details-HolisticServices.txt",
+        "services-details-Invisalign.txt",
+        "services-details-OralAppliances.txt",
+        "services-details-ToothReplacement.txt",
+        "team.txt",
+        "testimonials.txt"
+      ],
+      "dynamicRoutePayloads": {
+        "routes": [
+          "about",
+          "before-after",
+          "blog",
+          "contact",
+          "faq",
+          "gallery-image",
+          "gallery-video",
+          "post",
+          "pricing",
+          "services",
+          "services-details",
+          "services-details-ChildrensDentistry",
+          "services-details-CleaningPrevention",
+          "services-details-CosmeticDentistry",
+          "services-details-DentalImplantsCranford",
+          "services-details-ExtractionsPreservation",
+          "services-details-FamilyDentistry",
+          "services-details-HolisticServices",
+          "services-details-Invisalign",
+          "services-details-OralAppliances",
+          "services-details-ToothReplacement",
+          "team",
+          "testimonials"
+        ],
+        "filesPerRoute": [
+          "__next.$d$legacyPage\\__PAGE__.txt",
+          "__next._full.txt",
+          "__next._tree.txt"
+        ],
+        "expandedFileCount": 69
+      },
+      "notFoundPayloadFiles": [
+        "_not-found\\__next._full.txt",
+        "_not-found\\__next._not-found\\__PAGE__.txt",
+        "_not-found\\__next._tree.txt"
+      ],
+      "buildManifestFiles": [
+        "_next\\static\\8BSzpS2xbWDMGJS3ai30_\\_buildManifest.js",
+        "_next\\static\\8BSzpS2xbWDMGJS3ai30_\\_clientMiddlewareManifest.js",
+        "_next\\static\\8BSzpS2xbWDMGJS3ai30_\\_ssgManifest.js"
+      ],
+      "replacedOldBuildManifestFiles": [
+        "_next\\static\\xT3jsSOC6ZgxZBvicNhUN\\_buildManifest.js",
+        "_next\\static\\xT3jsSOC6ZgxZBvicNhUN\\_clientMiddlewareManifest.js",
+        "_next\\static\\xT3jsSOC6ZgxZBvicNhUN\\_ssgManifest.js"
+      ],
+      "filesContainingUpdatedDescription": [
+        "services.html",
+        "services.txt",
+        "services\\__next._full.txt",
+        "services\\__next.$d$legacyPage\\__PAGE__.txt"
+      ],
+      "pathCountCheck": "25 HTML + 27 flat snapshots + 69 dynamic-route payloads + 3 not-found payloads + 3 build manifests = 127 changed/generated files."
+    },
+    "C_provisionalHostingerCandidates": [
+      {
+        "path": "services.html",
+        "classification": "Static HTML displaying the changed card; generated and modified locally."
+      },
+      {
+        "path": "services.txt",
+        "classification": "Local Next static route data containing the updated description; replace only if this deployment uses the export's static route data."
+      },
+      {
+        "path": "services/__next._full.txt",
+        "classification": "Local Next static route payload containing the updated description; replace only if used by the deployment."
+      },
+      {
+        "path": "services/__next.$d$legacyPage/__PAGE__.txt",
+        "classification": "Local Next page payload containing the updated description; replace only if used by the deployment."
+      }
+    ],
+    "publishedHostingerPackageCompared": false,
+    "validation": {
+      "typecheck": "passed",
+      "targetedEslint": "passed",
+      "localBrowserUrl": "http://127.0.0.1:3100/services.html",
+      "http": 200,
+      "title": "Dental Implants",
+      "description": "Restore missing teeth with natural-looking implants.",
+      "imageLoaded": true,
+      "imageDimensions": "770x770",
+      "icon": "dental-icon-asset-16",
+      "link": "services-details-DentalImplantsCranford.html",
+      "corporateBrowserTitleAndFavicon": "verified",
+      "visualReview": "Passed; card screenshot shows the new complete description."
+    },
+    "server": {
+      "command": "python -m http.server 3100 --bind 127.0.0.1 --directory \"C:\\\\z_PTJ_NeuraTec\\\\Projects\\\\WCDA\\\\wcda-contact-B-local\\\\out-hostinger\"",
+      "bind": "127.0.0.1:3100",
+      "pid": 33784,
+      "leftRunning": true
+    },
+    "publication": {
+      "commit": false,
+      "push": false,
+      "vercelDeployment": false,
+      "hostingerModified": false,
+      "pagesModified": false,
+      "approval": "pending"
+    }
+  },
+  "date": "2026-10-25",
+  "status": "provisional; pending approval",
+  "A_source_files_modified": [
+    {
+      "path": "scripts/approved-editorial.mjs",
+      "lines": "52-56",
+      "changeIds": [
+        "WCDA-LOCAL-001",
+        "WCDA-LOCAL-001B"
+      ],
+      "role": "Narrow approved title and description transformations for the Dental Implants card in services.html"
+    },
+    {
+      "path": "src/generated/pages/ServicesOriginalPage.tsx",
+      "line": 8,
+      "component": "ServicesOriginalPage",
+      "changeIds": [
+        "WCDA-LOCAL-001",
+        "WCDA-LOCAL-001B"
+      ],
+      "role": "Generated React source page; target h5 title and following description changed"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "changeId": "WCDA-LOCAL-002",
+      "role": "Defines the shared WCDA document title and favicon metadata"
+    },
+    {
+      "path": "src/app/[legacyPage]/page.tsx",
+      "changeId": "WCDA-LOCAL-002",
+      "role": "Removes per-page legacy title override so legacy pages inherit root metadata"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "changeId": "WCDA-LOCAL-002",
+      "role": "Removes the Home-specific generic title override"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "changeId": "WCDA-LOCAL-002",
+      "role": "Removes the not-found-specific generic title override"
+    },
+    {
+      "path": "src/app/homologacion/about-services/page.tsx",
+      "changeId": "WCDA-LOCAL-002",
+      "role": "Keeps its description while inheriting the shared WCDA title"
+    },
+    {
+      "path": "scripts/approved-editorial.mjs",
+      "changeId": "WCDA-LOCAL-004B",
+      "line": 36,
+      "role": "Uses the already approved Matute portrait only in the first Home doctors card and preserves the square frame."
+    },
+    {
+      "path": "src/generated/pages/IndexOriginalPage.tsx",
+      "changeId": "WCDA-LOCAL-004B",
+      "line": 10,
+      "component": "IndexOriginalPage",
+      "role": "Regenerated Home markup references the approved Matute image in the first doctors card."
+    }
+  ],
+  "B_files_generated_by_build": {
+    "files": [
+      "out-hostinger/index.html",
+      "out-hostinger/brand/wcda-local-004-matute.png",
+      "out-hostinger/index.txt",
+      "out-hostinger/__next._full.txt",
+      "out-hostinger/__next._tree.txt",
+      "out-hostinger/__next.__PAGE__.txt"
+    ],
+    "buildRun": true,
+    "command": "npm run build:hostinger",
+    "result": "Passed; Next.js 16.4.2 generated 228 static pages and 25 flat HTML pages. index.html contains the first Home doctors card reference to the approved Matute image."
+  },
+  "C_potential_Hostinger_updates": [
+    {
+      "path": "services.html",
+      "basis": "Relative page path present in the local out-hostinger export",
+      "status": "Candidate only. This entry refers to earlier dental/title changes; no comparison against the currently published Hostinger package was available."
+    },
+    {
+      "path": "index.html",
+      "basis": "Confirmed in the latest local build; the first Home doctors card references the approved Matute photo.",
+      "status": "Candidate only; the published Hostinger package was not compared."
+    },
+    {
+      "path": "brand/wcda-local-004-matute.png",
+      "basis": "Existing approved resource already included by the local build; reused for the first Home doctors card.",
+      "status": "Candidate only if not already present in the published package; no remote comparison was performed."
+    }
+  ],
+  "WCDA-LOCAL-002": {
+    "status": "provisional; pending approval",
+    "title": {
+      "before": "Denart - Dentist & Dental Clinic HTML Template (plus page-specific Denart titles)",
+      "after": "West Caldwell Dental Arts | Family & Cosmetic Dentistry"
+    },
+    "sourceFilesModified": [
+      "src/app/layout.tsx",
+      "src/app/[legacyPage]/page.tsx",
+      "src/app/page.tsx",
+      "src/app/not-found.tsx",
+      "src/app/homologacion/about-services/page.tsx"
+    ],
+    "favicon": {
+      "filesCreated": [],
+      "filesReplaced": [],
+      "existingResourceUsed": "public/brand/logo-official.png",
+      "resourceModified": false,
+      "existingLocalExportPath": "out-hostinger/brand/logo-official.png"
+    },
+    "B_generatedByBuild": {
+      "filesActuallyGeneratedOrChanged": [],
+      "buildRun": false,
+      "futureHostingerHtmlFilesAffected": [
+        "index.html",
+        "about.html",
+        "services.html",
+        "services-details.html",
+        "services-details-CleaningPrevention.html",
+        "services-details-FamilyDentistry.html",
+        "services-details-ChildrensDentistry.html",
+        "services-details-CosmeticDentistry.html",
+        "services-details-ToothReplacement.html",
+        "services-details-ExtractionsPreservation.html",
+        "services-details-Invisalign.html",
+        "services-details-OralAppliances.html",
+        "services-details-HolisticServices.html",
+        "services-details-DentalImplantsCranford.html",
+        "before-after.html",
+        "team.html",
+        "pricing.html",
+        "testimonials.html",
+        "faq.html",
+        "gallery-image.html",
+        "gallery-video.html",
+        "blog.html",
+        "post.html",
+        "contact.html",
+        "404.html"
+      ]
+    },
+    "C_provisionalHostingerReplacementFiles": [
+      "index.html",
+      "about.html",
+      "services.html",
+      "services-details.html",
+      "services-details-CleaningPrevention.html",
+      "services-details-FamilyDentistry.html",
+      "services-details-ChildrensDentistry.html",
+      "services-details-CosmeticDentistry.html",
+      "services-details-ToothReplacement.html",
+      "services-details-ExtractionsPreservation.html",
+      "services-details-Invisalign.html",
+      "services-details-OralAppliances.html",
+      "services-details-HolisticServices.html",
+      "services-details-DentalImplantsCranford.html",
+      "before-after.html",
+      "team.html",
+      "pricing.html",
+      "testimonials.html",
+      "faq.html",
+      "gallery-image.html",
+      "gallery-video.html",
+      "blog.html",
+      "post.html",
+      "contact.html",
+      "404.html"
+    ],
+    "verification": {
+      "typecheck": "passed",
+      "eslint": "passed",
+      "localBrowserTitle": "West Caldwell Dental Arts | Family & Cosmetic Dentistry",
+      "pageUrlsChecked": 25,
+      "brandedTitleAndIconLinkPresentOnAllCheckedPages": true,
+      "faviconRequest": "HTTP 200 image/png from /brand/logo-official.png",
+      "hostingerExportModified": false
+    },
+    "notes": [
+      "The currently published Hostinger package was not compared; candidate paths are based on the existing local out-hostinger export only.",
+      "The existing logo asset is unchanged and already exists in the local Hostinger export.",
+      "The development server on 127.0.0.1:3100 remains running."
+    ]
+  },
+  "WCDA-LOCAL-003": {
+    "status": "provisional; pending approval",
+    "base": {
+      "folder": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\wcda-contact-B-local",
+      "branch": "experiment/contact-optimized-20261024",
+      "head": "3f04eecf281dd3795e6453797b54aa71779743d1",
+      "date": "2026-10-25"
+    },
+    "title": {
+      "preserved": "West Caldwell Dental Arts | Family & Cosmetic Dentistry",
+      "modified": false
+    },
+    "sourceLogo": {
+      "path": "public/brand/logo-official.png",
+      "modified": false,
+      "extraction": "Dental symbol only; crop left=245, top=150, width=770, height=770; source alpha retained without redrawing, recolored white on the approved blue circle."
+    },
+    "approvedDesign": {
+      "circle": "#002774",
+      "symbol": "#FFFFFF",
+      "outsideCircle": "transparent",
+      "colorSchemeVariants": false,
+      "cacheBustQuery": "v=20261026-2"
+    },
+    "sourceFilesActuallyModified": [
+      {
+        "path": "src/app/layout.tsx",
+        "change": "Replaces the full-logo PNG favicon and Apple icon references with the new multi-resolution favicon resources."
+      }
+    ],
+    "brandResourcesActuallyCreatedOrUpdated": [
+      {
+        "path": "public/brand/wcda-favicon.ico",
+        "status": "updated",
+        "contents": "16x16, 32x32, and 48x48 PNG-encoded ICO frames"
+      },
+      {
+        "path": "public/brand/wcda-favicon-16.png",
+        "status": "updated",
+        "size": "16x16"
+      },
+      {
+        "path": "public/brand/wcda-favicon-32.png",
+        "status": "updated",
+        "size": "32x32"
+      },
+      {
+        "path": "public/brand/wcda-favicon-48.png",
+        "status": "updated",
+        "size": "48x48"
+      },
+      {
+        "path": "public/brand/wcda-favicon-192.png",
+        "status": "created",
+        "size": "192x192"
+      },
+      {
+        "path": "public/brand/wcda-apple-touch-icon.png",
+        "status": "updated",
+        "size": "180x180"
+      }
+    ],
+    "generatedByBuild": {
+      "command": "npm run build:hostinger",
+      "buildResult": "Passed; Next.js 16.4.2 generated 228 static pages.",
+      "outputDirectory": "out-hostinger/",
+      "comparison": "SHA-256 comparison of out-hostinger immediately before and after the final approved-design export; exact generated files enumerated under changedPaths.",
+      "changedFileCount": 133,
+      "removedFileCount": 3,
+      "outVercelModified": false,
+      "changedPaths": {
+        "flatHtmlPages": [
+          "404.html",
+          "about.html",
+          "before-after.html",
+          "blog.html",
+          "contact.html",
+          "faq.html",
+          "gallery-image.html",
+          "gallery-video.html",
+          "index.html",
+          "post.html",
+          "pricing.html",
+          "services.html",
+          "services-details.html",
+          "services-details-ChildrensDentistry.html",
+          "services-details-CleaningPrevention.html",
+          "services-details-CosmeticDentistry.html",
+          "services-details-DentalImplantsCranford.html",
+          "services-details-ExtractionsPreservation.html",
+          "services-details-FamilyDentistry.html",
+          "services-details-HolisticServices.html",
+          "services-details-Invisalign.html",
+          "services-details-OralAppliances.html",
+          "services-details-ToothReplacement.html",
+          "team.html",
+          "testimonials.html"
+        ],
+        "brandResources": [
+          "brand/wcda-favicon.ico",
+          "brand/wcda-favicon-16.png",
+          "brand/wcda-favicon-32.png",
+          "brand/wcda-favicon-48.png",
+          "brand/wcda-favicon-192.png",
+          "brand/wcda-apple-touch-icon.png"
+        ],
+        "flatRouteSnapshots": [
+          "__next.__PAGE__.txt",
+          "__next._full.txt",
+          "__next._tree.txt",
+          "about.txt",
+          "before-after.txt",
+          "blog.txt",
+          "contact.txt",
+          "faq.txt",
+          "gallery-image.txt",
+          "gallery-video.txt",
+          "index.txt",
+          "post.txt",
+          "pricing.txt",
+          "services-details-ChildrensDentistry.txt",
+          "services-details-CleaningPrevention.txt",
+          "services-details-CosmeticDentistry.txt",
+          "services-details-DentalImplantsCranford.txt",
+          "services-details-ExtractionsPreservation.txt",
+          "services-details-FamilyDentistry.txt",
+          "services-details-HolisticServices.txt",
+          "services-details-Invisalign.txt",
+          "services-details-OralAppliances.txt",
+          "services-details-ToothReplacement.txt",
+          "services-details.txt",
+          "services.txt",
+          "team.txt",
+          "testimonials.txt"
+        ],
+        "dynamicRoutePayloads": {
+          "routes": [
+            "about",
+            "before-after",
+            "blog",
+            "contact",
+            "faq",
+            "gallery-image",
+            "gallery-video",
+            "post",
+            "pricing",
+            "services",
+            "services-details",
+            "services-details-ChildrensDentistry",
+            "services-details-CleaningPrevention",
+            "services-details-CosmeticDentistry",
+            "services-details-DentalImplantsCranford",
+            "services-details-ExtractionsPreservation",
+            "services-details-FamilyDentistry",
+            "services-details-HolisticServices",
+            "services-details-Invisalign",
+            "services-details-OralAppliances",
+            "services-details-ToothReplacement",
+            "team",
+            "testimonials"
+          ],
+          "filesPerRoute": [
+            "__next.$d$legacyPage\\__PAGE__.txt",
+            "__next._full.txt",
+            "__next._tree.txt"
+          ],
+          "expandedFileCount": 69
+        },
+        "notFoundPayloads": [
+          "_not-found\\__next._full.txt",
+          "_not-found\\__next._not-found\\__PAGE__.txt",
+          "_not-found\\__next._tree.txt"
+        ],
+        "buildManifests": [
+          "_next\\static\\kbEh0yBDmXOrEKDzjD4SZ\\_buildManifest.js",
+          "_next\\static\\kbEh0yBDmXOrEKDzjD4SZ\\_clientMiddlewareManifest.js",
+          "_next\\static\\kbEh0yBDmXOrEKDzjD4SZ\\_ssgManifest.js"
+        ]
+      },
+      "removedPaths": [
+        "_next\\static\\6m1LqgQjIZhggLlK9AUJO\\_buildManifest.js",
+        "_next\\static\\6m1LqgQjIZhggLlK9AUJO\\_clientMiddlewareManifest.js",
+        "_next\\static\\6m1LqgQjIZhggLlK9AUJO\\_ssgManifest.js"
+      ]
+    },
+    "potentialHostingerReplacementFiles": {
+      "basis": "Exact output paths changed by the local Hostinger export; the published package was not available for comparison, so destinations and whether Next static data is deployed remain unconfirmed.",
+      "html": "All paths in generatedByBuild.changedPaths.flatHtmlPages.",
+      "faviconAssets": "All paths in generatedByBuild.changedPaths.brandResources.",
+      "runtimeExportData": "All flat snapshots, dynamic route payloads, not-found payloads, and build manifests listed in generatedByBuild.changedPaths if the deployment includes Next static runtime data.",
+      "obsoleteBuildManifests": "The three generatedByBuild.removedPaths are absent locally after export; remove remotely only if an authorized package comparison confirms they are stale.",
+      "publishedHostingerPackageCompared": false
+    },
+    "publishedHostingerPackageCompared": false,
+    "validation": {
+      "typecheck": "passed",
+      "targetedEslint": "passed",
+      "iconPreview": "approved-design renders circular #002774 background, original dental mark in white, and transparent exterior; 16x16 through 192x192 visually inspected.",
+      "icoFrameValidation": "passed: 16x16, 32x32, 48x48; standalone PNGs include 16x16, 32x32, 48x48, 192x192, and 180x180 Apple icon.",
+      "brandVerification": "passed for all 25 pages",
+      "browserTab": "Final fresh Services navigation uses v=20261026-2 icon URLs; title preserved; all six metadata references verified; 48px favicon preview visually inspected in Chromium with a unique cache-busting URL.",
+      "httpResources": "All six versioned favicon URLs returned HTTP 200 from 127.0.0.1:3100.",
+      "hostingerExport": "passed; 228 pages; 133 changed files and 3 prior manifests removed; Vercel out/ unchanged.",
+      "localServer": "Python HTTP server remains active on 127.0.0.1:3100 serving out-hostinger."
+    }
+  },
+  "documentation": [
+    "docs/WCDA_CHANGELOG_PENDING.md",
+    "docs/WCDA_LOCAL_001_FILES.json"
+  ],
+  "visualEvidence": [
+    {
+      "path": "evidence/pages/wcda-local-001-dental-implants-desktop.png",
+      "viewport": "1440x900",
+      "sha256": "81db2678fd207ca56c7a48d2ee6900b141c4c7177ca2cb70ff206c69516722a1"
+    },
+    {
+      "path": "evidence/pages/wcda-local-001-dental-implants-mobile.png",
+      "viewport": "390x844",
+      "sha256": "5c48bc0e8ca48fe206efd50412c51d233ccbbff433edd3610fc631919fed7ed2"
+    }
+  ],
+  "notes": [
+    "The source reference HTML is unchanged.",
+    "Existing out-hostinger/services.html remains untouched and retains the previous title.",
+    "No production package comparison was available; do not treat the candidate path as an authorized or confirmed upload path.",
+    "The canonical Notion record was not updated from this local environment and remains pending.",
+    "No commit, push, Vercel deployment, or Hostinger modification was made."
+  ],
+  "WCDA-LOCAL-004": {
+    "status": "provisional; pending visual approval",
+    "date": "2026-10-27",
+    "base": {
+      "folder": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\wcda-contact-B-local",
+      "branch": "experiment/contact-optimized-20261024",
+      "head": "3f04eecf281dd3795e6453797b54aa71779743d1"
+    },
+    "sourceFilesActuallyModified": [
+      {
+        "path": "scripts/approved-editorial.mjs",
+        "role": "Persistent, page-scoped transformations for Home Vega and About Matute/Vega photos."
+      },
+      {
+        "path": "src/generated/pages/IndexOriginalPage.tsx",
+        "role": "Generated Home page; Vega photo changed, Matute card source retained."
+      },
+      {
+        "path": "src/generated/pages/AboutOriginalPage.tsx",
+        "role": "Generated About page; separate approved photos assigned to Matute and Vega."
+      }
+    ],
+    "approvedImagesCopiedByteForByte": [
+      {
+        "source": "C:\\Users\\NeuraTec IT01\\Downloads\\WCDA_Dr_Matute_III_luminosa.png",
+        "destination": "public/brand/wcda-local-004-matute.png",
+        "bytes": 462686,
+        "sha256": "1b185e8ac0827cd3d64fa2becf999151a974751e3b5ae1902b4d840662153579"
+      },
+      {
+        "source": "C:\\Users\\NeuraTec IT01\\Downloads\\WCDA_Dra_Vega_luminosa.png",
+        "destination": "public/brand/wcda-local-004-vega.png",
+        "bytes": 477624,
+        "sha256": "80e242bb3110c2f4b4b2cca86a50b88f60f8023a51de4ccbda4c8ecd86d030c8"
+      }
+    ],
+    "assignments": [
+      {
+        "page": "Home",
+        "person": "Dr. Jonnathan Matute",
+        "previous": "/wcda-assets/img/team/a.jpg",
+        "current": "/wcda-assets/img/team/a.jpg",
+        "changed": false,
+        "homeBiographyImage": "reference-html/img/about.jpg remains unchanged."
+      },
+      {
+        "page": "Home",
+        "person": "Dr. Katherine Vega",
+        "previous": "/wcda-assets/img/team/b.jpg",
+        "current": "/brand/wcda-local-004-vega.png",
+        "displayRatio": "1:1"
+      },
+      {
+        "page": "About",
+        "person": "Dr. Jonnathan Matute",
+        "previous": "/wcda-assets/img/about.jpg",
+        "current": "/brand/wcda-local-004-matute.png",
+        "displayRatio": "10:11"
+      },
+      {
+        "page": "About",
+        "person": "Dr. Katherine Vega",
+        "previous": "/wcda-assets/img/about.jpg in the pre-existing cloned biography",
+        "current": "/brand/wcda-local-004-vega.png",
+        "displayRatio": "10:11"
+      }
+    ],
+    "untouched": [
+      "reference-html/ and all original photos",
+      "Home photo of Dr. Matute",
+      "Jennifer Oliveira and other team-member photos",
+      "Team page generic template",
+      "PAGES navigation",
+      "Hostinger and Vercel"
+    ],
+    "generatedOutput": {
+      "command": "npm run build:hostinger",
+      "result": "Passed; Next.js 16.4.2 generated 228 static pages and 25 flat HTML pages.",
+      "newImagesCopiedTo": [
+        "out-hostinger/brand/wcda-local-004-matute.png",
+        "out-hostinger/brand/wcda-local-004-vega.png"
+      ],
+      "filesContainingNewImageReferences": [
+        "out-hostinger/about/__next.$d$legacyPage/__PAGE__.txt",
+        "out-hostinger/about/__next._full.txt",
+        "out-hostinger/about.html",
+        "out-hostinger/about.txt",
+        "out-hostinger/index.html",
+        "out-hostinger/index.txt",
+        "out-hostinger/__next._full.txt",
+        "out-hostinger/__next._tree.txt",
+        "out-hostinger/__next.__PAGE__.txt"
+      ],
+      "preBuildHashSnapshotAvailable": false
+    },
+    "potentialHostingerUpdates": {
+      "candidatesOnly": [
+        "index.html",
+        "about.html",
+        "brand/wcda-local-004-matute.png",
+        "brand/wcda-local-004-vega.png"
+      ],
+      "conditionalNextStaticData": [
+        "about/__next.$d$legacyPage/__PAGE__.txt",
+        "about/__next._full.txt",
+        "about.txt",
+        "index.txt",
+        "__next._full.txt",
+        "__next._tree.txt",
+        "__next.__PAGE__.txt"
+      ],
+      "publishedPackageCompared": false,
+      "remoteDestinationsConfirmed": false
+    },
+    "validation": {
+      "generator": "passed; generated 25 pages",
+      "immutableReferenceHashes": "passed; protected original files unchanged",
+      "photoPlacementAssertions": "passed; Home Matute unchanged, Home Vega updated, About Matute/Vega use separate assets, Team unchanged",
+      "typecheck": "passed",
+      "eslint": "passed",
+      "editorialVerification": "passed; 25 pages, zero original-content mismatches",
+      "brandVerification": "passed; 25 pages",
+      "hostingerBuild": "passed; 228 static pages",
+      "http": "index.html, about.html, services.html and both new photo resources returned HTTP 200 on 127.0.0.1:3100",
+      "browser": "Home screenshot shows unchanged Matute photo and approved Vega photo. About images loaded at 639x615 and rendered using the established section ratios. No page-image failure for the two new assets.",
+      "inherited404": "about2.jpg and about3.jpg are absent from both reference-html/img and out-hostinger; About requests them and receives 404. These unrelated original references were not changed or replaced.",
+      "localServer": "Python server PID 33784 remains listening on 127.0.0.1:3100 and serves out-hostinger."
+    },
+    "visualEvidence": [
+      {
+        "path": "evidence/pages/wcda-local-004-home-team-desktop.png",
+        "dimensions": "951x762",
+        "sha256": "fdc84c3d7fd816d03bf166c75f843f0149727713ee84093d8c3536a4dd27110c"
+      },
+      {
+        "path": "evidence/pages/wcda-local-004-home-team-mobile.png",
+        "dimensions": "174x175",
+        "sha256": "4beb11bf8f28e94d5aac0254fb9e633a27e8eb30487415ab748221f33e7a8083",
+        "note": "Mobile capture of the Vega image element, not a full-page screenshot."
+      },
+      {
+        "path": "evidence/pages/wcda-local-004-about-matute-desktop.png",
+        "dimensions": "1425x1551",
+        "sha256": "942fe8f677168e4d1bb5d2d213198c2b920153b48f154445b8d1c3f4520aab14"
+      },
+      {
+        "path": "evidence/pages/wcda-local-004-about-matute-mobile.png",
+        "dimensions": "214x236",
+        "sha256": "bc3688bb715dafcd7db25720b9ad30dd0b490f0c595430620b1724708a7dbe55",
+        "note": "Mobile capture of the Matute image element, not a full-page screenshot."
+      },
+      {
+        "path": "evidence/pages/wcda-local-004-about-vega-desktop.png",
+        "dimensions": "863x515",
+        "sha256": "e489d4ad39ba7aa2998b5f87b61aae4139b90b7db3d280129a60b4e6d944b23c"
+      },
+      {
+        "path": "evidence/pages/wcda-local-004-about-vega-mobile.png",
+        "dimensions": "390x844",
+        "sha256": "9814cd61ef0d0e8a00db95737f9a88aeb986e8226bd2f0db98646466e031b5ed"
+      }
+    ],
+    "publication": {
+      "commitCreated": false,
+      "push": false,
+      "vercelDeployment": false,
+      "hostingerModified": false,
+      "pagesModified": false
+    }
+  },
+  "WCDA-LOCAL-004B": {
+      "status": "provisional; pending visual approval",
+      "date": "2026-10-26",
+      "scope": "Only the first Home OUR EXPERT DOCTORS card for Dr. Jonnathan Matute.",
+      "sourceFilesActuallyModified": [
+        {
+          "path": "scripts/approved-editorial.mjs",
+          "line": 36,
+          "change": "For index.html only, sets the first doctor's image src to /brand/wcda-local-004-matute.png and retains the square image frame."
+        },
+        {
+          "path": "src/generated/pages/IndexOriginalPage.tsx",
+          "line": 10,
+          "component": "IndexOriginalPage",
+          "change": "Officially regenerated Home JSX; first Matute card uses the approved image."
+        }
+      ],
+      "image": {
+        "before": "/wcda-assets/img/team/a.jpg",
+        "beforeSource": "reference-html/img/team/a.jpg",
+        "after": "/brand/wcda-local-004-matute.png",
+        "projectResource": "public/brand/wcda-local-004-matute.png",
+        "requestedDownloadName": "WCDA_Dr_Matute_III_luminosa(1).png",
+        "requestedDownloadNameFound": false,
+        "availableApprovedDownload": "C:\\Users\\NeuraTec IT01\\Downloads\\WCDA_Dr_Matute_III_luminosa.png",
+        "availableDownloadAndExistingProjectResourceAreByteIdentical": true,
+        "sha256": "1b185e8ac0827cd3d64fa2becf999151a974751e3b5ae1902b4d840662153579",
+        "createdOrReplacedByThisChange": false
+      },
+      "preserved": [
+        "Matute's separate Home About-section photo",
+        "Matute's name and General Dentistry specialty",
+        "Matute card team.html link and info button",
+        "Katherine Vega card and approved photo",
+        "Jennifer Oliveira card and original photo",
+        "All other pages, including About and Team",
+        "reference-html/ and PAGES"
+      ],
+      "generatedOutput": {
+        "command": "npm run build:hostinger",
+        "result": "Passed; 228 static pages and 25 flat HTML pages generated.",
+        "confirmedHtml": "out-hostinger/index.html",
+        "confirmedResource": "out-hostinger/brand/wcda-local-004-matute.png",
+        "otherOutputFilesContainingTheNewReference": [
+          "out-hostinger/index.txt",
+          "out-hostinger/__next._full.txt",
+          "out-hostinger/__next._tree.txt",
+          "out-hostinger/__next.__PAGE__.txt",
+          "out-hostinger/about.html",
+          "out-hostinger/about.txt",
+          "out-hostinger/about/__next._full.txt",
+          "out-hostinger/about/__next.$d$legacyPage/__PAGE__.txt"
+        ],
+        "note": "The About entries already referenced this resource from WCDA-LOCAL-004 and are not changed by 004B."
+      },
+      "potentialHostingerUpdates": {
+        "candidatesOnly": [
+          "index.html",
+          "brand/wcda-local-004-matute.png"
+        ],
+        "conditionalNextStaticData": [
+          "index.txt",
+          "__next._full.txt",
+          "__next._tree.txt",
+          "__next.__PAGE__.txt"
+        ],
+        "publishedPackageCompared": false,
+        "remoteDestinationsConfirmed": false
+      },
+      "validation": {
+        "generator": "passed; generated 25 React pages",
+        "targetedEslint": "passed",
+        "editorialVerification": "passed; 25 pages and zero original-content mismatches",
+        "hostingerBuild": "passed; Next.js 16.4.2 exported 228 static pages and 25 flat HTML pages",
+        "browserDesktop": "Matute card image loaded from the approved asset at native 639x615 and rendered 298x298 CSS; name, specialty, team.html link and button remained.",
+        "browserMobile": "Reviewed responsive Matute card and its square image framing; the image loaded successfully.",
+        "http": "GET /index.html and GET /brand/wcda-local-004-matute.png returned HTTP 200 on 127.0.0.1:3100.",
+        "screenshotEvidence": [
+          {
+            "path": "evidence/pages/wcda-local-004b-matute-home-desktop.png",
+            "dimensions": "339x408",
+            "sha256": "62d3d8cfb138044ea9c498508d4899d681a0dec4fb1437777c7906039453b515"
+          },
+          {
+            "path": "evidence/pages/wcda-local-004b-matute-home-mobile.png",
+            "dimensions": "174x175",
+            "sha256": "8fb839687e30c1a534bfda2db8134252ab22cf4e0a4f9c9a607253289684fca3"
+          }
+        ],
+        "server": "Existing Python static server remains on 127.0.0.1:3100, PID 33784, serving out-hostinger."
+      },
+      "publication": {
+        "commitCreated": false,
+        "push": false,
+        "vercelDeployment": false,
+        "hostingerModified": false,
+        "pagesModified": false
+      }
+  },
+  "WCDA-LOCAL-004C": {
+    "date": "2026-10-26",
+    "status": "Pending visual approval",
+    "changeType": "Replacement of a shared image resource; component and resource references unchanged.",
+    "requestedFilename": "WCDA_Dr_Matute_III_luminosa(1).png",
+    "requestedFilenameFound": false,
+    "updatedSourceImage": "C:\\Users\\NeuraTec IT01\\Downloads\\WCDA_Dr_Matute_III_luminosa.png",
+    "updatedSourceImageBytes": 541472,
+    "updatedSourceImageSha256": "be7b6aa0809e6e46e6ed0a52f1ce0f32e120ca73473e0142bcf80595446a9308",
+    "previousResourceSha256": "1b185e8ac0827cd3d64fa2becf999151a974751e3b5ae1902b4d840662153579",
+    "modifiedResourceCopies": [
+      {
+        "path": "public/brand/wcda-local-004-matute.png",
+        "sha256": "be7b6aa0809e6e46e6ed0a52f1ce0f32e120ca73473e0142bcf80595446a9308"
+      },
+      {
+        "path": "out-hostinger/brand/wcda-local-004-matute.png",
+        "sha256": "be7b6aa0809e6e46e6ed0a52f1ce0f32e120ca73473e0142bcf80595446a9308"
+      }
+    ],
+    "sourceComponentsModified": [],
+    "referencesChecked": [
+      "scripts/approved-editorial.mjs",
+      "src/generated/pages/AboutOriginalPage.tsx",
+      "src/generated/pages/IndexOriginalPage.tsx",
+      "out-hostinger/about.html",
+      "out-hostinger/index.html"
+    ],
+    "affectedExportedHtml": [],
+    "exportedResource": "out-hostinger/brand/wcda-local-004-matute.png",
+    "hostingerCandidatesOnly": [
+      "brand/wcda-local-004-matute.png"
+    ],
+    "remoteDestinationsConfirmed": false,
+    "visualAndHttpVerification": {
+      "homeDesktop": "Updated portrait loaded; natural 639x605; square card frame preserved.",
+      "homeMobile": "Updated portrait loaded; natural 639x605; square responsive card frame preserved.",
+      "about": "Shared updated portrait loaded at its existing About location.",
+      "http": "GET /index.html, /about.html and /brand/wcda-local-004-matute.png returned HTTP 200 from 127.0.0.1:3100.",
+      "server": "Existing Python static server remains on 127.0.0.1:3100, PID 33784, serving out-hostinger."
+    },
+    "publication": {
+      "commitCreated": false,
+      "push": false,
+      "vercelDeployment": false,
+      "hostingerModified": false,
+      "pagesModified": false
+    }
+  },
+  "WCDA-LOCAL-005": {
+    "date": "2026-10-27",
+    "status": "Reactivated with a generated provisional avatar; pending approval",
+    "page": "about.html",
+    "component": "AboutOriginalPage",
+    "card": "Jessica Matute — Office Manager",
+    "imageIsGeneratedProvisionalAvatarNotRealPhotograph": true,
+    "sourceImage": "C:\\Users\\NeuraTec IT01\\Downloads\\jess_avatar.png",
+    "sourceImageBytes": 1835091,
+    "sourceImageDimensions": [1254, 1254],
+    "sourceImageSha256": "1ab6760e4b0cc5b843be16b236432cb4a20b41d2dfd532fe50c8cd488591c638",
+    "previousImageReference": "/wcda-assets/img/team/a.jpg",
+    "currentImageReference": "/brand/wcda-local-005-jess-avatar.png",
+    "originalBackup": {
+      "sourcePath": "reference-html/img/team/a.jpg",
+      "exportedPath": "out-hostinger/wcda-assets/img/team/a.jpg",
+      "sha256": "9f53e788725dd2022a5794f6f31c906fd7c9020054396ff34c5ed00affdfd3b9",
+      "modified": false
+    },
+    "sourceFilesActuallyModified": [
+      {
+        "path": "scripts/approved-editorial.mjs",
+        "change": "Only the first About team card image src now uses the provisional /brand/wcda-local-005-jess-avatar.png; existing styling and framing are untouched."
+      },
+      {
+        "path": "src/generated/pages/AboutOriginalPage.tsx",
+        "component": "AboutOriginalPage",
+        "change": "Officially regenerated About JSX for the avatar src."
+      },
+      {
+        "path": "public/brand/wcda-local-005-jess-avatar.png",
+        "change": "New exact copy of the supplied generated provisional avatar; not a real photo."
+      }
+    ],
+    "sourceAssetCopies": [
+      {
+        "path": "public/brand/wcda-local-005-jess-avatar.png",
+        "bytes": 1835091,
+        "sha256": "1ab6760e4b0cc5b843be16b236432cb4a20b41d2dfd532fe50c8cd488591c638"
+      }
+    ],
+    "exportedFilesConfirmedByBuild": [
+      "out-hostinger/about.html",
+      "out-hostinger/brand/wcda-local-005-jess-avatar.png",
+      "out-hostinger/about.txt",
+      "out-hostinger/about/__next._tree.txt",
+      "out-hostinger/about/__next._full.txt",
+      "out-hostinger/about/__next.$d$legacyPage/__PAGE__.txt"
+    ],
+    "hostingerCandidatesOnly": [
+      "about.html",
+      "brand/wcda-local-005-jess-avatar.png"
+    ],
+    "conditionalStaticData": [
+      "about.txt",
+      "about/__next._tree.txt",
+      "about/__next._full.txt",
+      "about/__next.$d$legacyPage/__PAGE__.txt"
+    ],
+    "publishedPackageCompared": false,
+    "remoteDestinationsConfirmed": false,
+    "verification": {
+      "generator": "Passed; generated 25 React pages.",
+      "eslint": "Passed for scripts/approved-editorial.mjs and src/generated/pages/AboutOriginalPage.tsx.",
+      "editorialVerification": "Passed; 25 pages and zero original-content mismatches.",
+      "hostingerBuild": "Passed; Next.js 16.4.2 generated 228 static pages.",
+      "desktop": "At 1440x900 the generated 1254x1254 provisional avatar displays in the existing 298x298 CSS square frame and matches the blue hexagon card treatment.",
+      "mobile": "At 390x844 the generated 1254x1254 provisional avatar displays in the existing responsive square card frame.",
+      "preservedCardContent": "Jessica Matute, Office Manager, and team.html link unchanged.",
+      "http": "about.html, the new avatar, and original team/a.jpg returned HTTP 200 on 127.0.0.1:3100.",
+      "server": "Existing Python static server remains on 127.0.0.1:3100, PID 33784, serving out-hostinger."
+    },
+    "publication": {
+      "commitCreated": false,
+      "push": false,
+      "vercelDeployment": false,
+      "hostingerModified": false,
+      "pagesModified": false
+    },
+    "previousAttemptReversion": {
+      "date": "2026-10-27",
+      "status": "The earlier JessII.png implementation was canceled and reverted before this distinct avatar implementation.",
+      "transformationRemovedFrom": "scripts/approved-editorial.mjs",
+      "generatedPageRegenerated": "src/generated/pages/AboutOriginalPage.tsx",
+      "restoredImageReference": "/wcda-assets/img/team/a.jpg",
+      "restoredImageSha256": "9f53e788725dd2022a5794f6f31c906fd7c9020054396ff34c5ed00affdfd3b9",
+      "removedFilesCreatedOnlyByLocal005": [
+        "public/brand/wcda-local-005-jessica.png",
+        "out-hostinger/brand/wcda-local-005-jessica.png"
+      ],
+      "priorSourceImage": "C:\\Users\\NeuraTec IT01\\Downloads\\JessII.png",
+      "priorSourceImageSha256": "4c84eb48398d1641f01d82534b096b913fc0c3298bf5e0849707e21188cf8892"
+    }
+  },
+  "WCDA-V3": {
+    "date": "2026-10-27",
+    "status": "Approved for local V3 baseline by explicit user confirmation",
+    "branch": "experiment/contact-optimized-20261024",
+    "baseHead": "3f04eecf281dd3795e6453797b54aa71779743d1",
+    "approvedChangesIncluded": [
+      "WCDA-LOCAL-001",
+      "WCDA-LOCAL-002",
+      "WCDA-LOCAL-001B",
+      "WCDA-LOCAL-003",
+      "WCDA-LOCAL-004",
+      "WCDA-LOCAL-004B",
+      "WCDA-LOCAL-004C",
+      "WCDA-LOCAL-005 avatar provisional variant"
+    ],
+    "cancelledChangePreservedAsCancelled": "The earlier JessII.png attempt for WCDA-LOCAL-005 was reverted; current avatar variant is not a real photograph.",
+    "verification": {
+      "typecheck": "Passed",
+      "lint": "Passed",
+      "build": "Passed; complete static export in out/",
+      "buildHostinger": "Passed; flat export in out-hostinger/",
+      "editorial": "Passed; 25 pages",
+      "brand": "Passed; 25 pages",
+      "hostingerHttpBaseline": {
+        "htmlPages": "25/25",
+        "pageParity": "25/25",
+        "navigationLinks": "32/34 responded; 2 absent source links confirmed inherited",
+        "resources": "126/131 responded; 5 absent reference resources confirmed inherited"
+      }
+    },
+    "master": {
+      "completeExport": "out/",
+      "flatExport": "out-hostinger/",
+      "pagesNavigationRetained": true,
+      "directPageRoutesRetained": true,
+      "sourceModifiedForHostingerVariant": false
+    },
+    "hostingerPackage": {
+      "zip": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\WCDA_V3_DELIVERY_20261027\\WCDA_V3_HOSTINGER_NO_PAGES.zip",
+      "manifest": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\WCDA_V3_DELIVERY_20261027\\WCDA_V3_HOSTINGER_NO_PAGES.manifest.json",
+      "zipSha256": "1841035af1886ebe4ff87b468905a9a0796bb2fe70d3350b48d4859e6b109f67",
+      "totalFiles": 363,
+      "flatHtmlPages": 25,
+      "packageRootHasEnclosingFolder": false,
+      "packageOnlyTransformation": "Inline CSS selector in the independent copy hides ul.navbar-nav > li.nav-item.dropdown:has(> a.nav-link.dropdown-toggle[href=\"#\"][data-bs-toggle=\"dropdown\"]); source, out/, and out-hostinger/ are unchanged by this transformation.",
+      "nonHtmlFilesByteIdenticalToOutHostinger": 338,
+      "htmlFilesWithOnlyInjectedStyle": 25,
+      "http": "All 25 flat HTML pages returned HTTP 200; sampled direct routes and key brand assets returned HTTP 200.",
+      "browser": {
+        "desktop": "1440x900; Pages computed display:none; remaining main navigation visible.",
+        "mobile": "390x844; opened navigation shows Home, About, Services, Contact; Pages hidden.",
+        "homeConsoleErrors": 0,
+        "homePageErrors": 0,
+        "homeFailedResponses": 0
+      }
+    },
+    "localVersioning": {
+      "commitMessage": "WCDA V3 — Approved website baseline",
+      "tag": "v3.0.0",
+      "commitCreated": false,
+      "tagCreated": false
+    },
+    "remoteAndDocumentation": {
+      "origin": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\WCDA_Contact_B_6a639bc.bundle",
+      "expectedGithubRepository": "NeuraTec-Corporation/wcda-web",
+      "githubDestinationVerified": false,
+      "githubPush": false,
+      "vercelDeployment": false,
+      "hostingerModified": false,
+      "notionCanonicalRecord": "Pending; Notion unavailable from this local environment."
+    }
+  }
+}
