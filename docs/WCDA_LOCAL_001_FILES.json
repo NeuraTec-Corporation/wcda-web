@@ -1109,11 +1109,12 @@
     "hostingerPackage": {
       "zip": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\WCDA_V3_DELIVERY_20261027\\WCDA_V3_HOSTINGER_NO_PAGES.zip",
       "manifest": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\WCDA_V3_DELIVERY_20261027\\WCDA_V3_HOSTINGER_NO_PAGES.manifest.json",
-      "zipSha256": "1841035af1886ebe4ff87b468905a9a0796bb2fe70d3350b48d4859e6b109f67",
+      "zipSha256": "6d7665eee2d3c8c35b1064abba727df24300c8d6e7aec379bcbd2680ddbb086e",
       "totalFiles": 363,
       "flatHtmlPages": 25,
       "packageRootHasEnclosingFolder": false,
       "packageOnlyTransformation": "Inline CSS selector in the independent copy hides ul.navbar-nav > li.nav-item.dropdown:has(> a.nav-link.dropdown-toggle[href=\"#\"][data-bs-toggle=\"dropdown\"]); source, out/, and out-hostinger/ are unchanged by this transformation.",
+      "portableZipEntryPaths": "Forward slash separators; every ZIP entry was compared byte-for-byte with the package staging file.",
       "nonHtmlFilesByteIdenticalToOutHostinger": 338,
       "htmlFilesWithOnlyInjectedStyle": 25,
       "http": "All 25 flat HTML pages returned HTTP 200; sampled direct routes and key brand assets returned HTTP 200.",
@@ -1127,9 +1128,25 @@
     },
     "localVersioning": {
       "commitMessage": "WCDA V3 — Approved website baseline",
+      "initialConsolidationCommit": "4c88d2c00c465e79fb2e97cd40db0e55b0f557ad",
       "tag": "v3.0.0",
-      "commitCreated": false,
-      "tagCreated": false
+      "commitCreated": true,
+      "tagCreated": true
+    },
+    "backup": {
+      "directory": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\wcda-contact-B-local-v3-backup-20261027-015100",
+      "zip": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\wcda-contact-B-local-v3-backup-20261027-015100.zip",
+      "zipSha256": "948a7f572c065e38e3365fab6ed2ea1329fdc70c8f69d81b717fbca95613a957",
+      "aggregateTreeSha256": "d7ecc2161d3b7c1b2a6b89cb3d1491eff76582f26b71900257ca55fb503e8944",
+      "verifiedFiles": 524,
+      "gitIncluded": true,
+      "excludedRegenerableDirectories": [
+        "node_modules",
+        ".next",
+        "out",
+        "out-hostinger"
+      ],
+      "allArchiveEntriesPortableAndHashVerified": true
     },
     "remoteAndDocumentation": {
       "origin": "C:\\z_PTJ_NeuraTec\\Projects\\WCDA\\WCDA_Contact_B_6a639bc.bundle",

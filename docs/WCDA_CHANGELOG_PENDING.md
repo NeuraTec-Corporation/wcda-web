@@ -571,9 +571,11 @@ quedan referencias al logo de texto como favicon. El título se conserva como
 
 - **ZIP:** `C:\z_PTJ_NeuraTec\Projects\WCDA\WCDA_V3_DELIVERY_20261027\WCDA_V3_HOSTINGER_NO_PAGES.zip`
 - **Content manifest:** `C:\z_PTJ_NeuraTec\Projects\WCDA\WCDA_V3_DELIVERY_20261027\WCDA_V3_HOSTINGER_NO_PAGES.manifest.json`
-- **ZIP SHA-256:** `1841035af1886ebe4ff87b468905a9a0796bb2fe70d3350b48d4859e6b109f67`
+- **ZIP SHA-256:** `6d7665eee2d3c8c35b1064abba727df24300c8d6e7aec379bcbd2680ddbb086e`
 - The archive contains 363 files, including 25 flat HTML files at the ZIP root,
   route payloads and static resources. It has no enclosing directory.
+- ZIP entries use portable `/` separators. The initial Windows archive with
+  backslash entries was replaced before delivery.
 - Only the independent staging copy was changed: a package-only inline CSS
   selector hides the Pages dropdown and nested submenu in the navbar at desktop
   and mobile widths. All 338 non-HTML files are byte-identical to
@@ -595,6 +597,17 @@ quedan referencias al logo de texto como favicon. El título se conserva como
 - The local consolidation commit and `v3.0.0` tag are created from this
   approved tree on `experiment/contact-optimized-20261024`; no history was
   rewritten. The exact commit is reported in the final audit.
+- **Initial consolidation commit:** `4c88d2c00c465e79fb2e97cd40db0e55b0f557ad`
+- A documentation-only follow-up records the portable archive paths and final
+  checksums; `v3.0.0` points to the final verified tree.
+- **Verified backup directory:** `C:\z_PTJ_NeuraTec\Projects\WCDA\wcda-contact-B-local-v3-backup-20261027-015100`
+- **Verified backup ZIP:** `C:\z_PTJ_NeuraTec\Projects\WCDA\wcda-contact-B-local-v3-backup-20261027-015100.zip`
+- **Backup ZIP SHA-256:** `948a7f572c065e38e3365fab6ed2ea1329fdc70c8f69d81b717fbca95613a957`
+- The backup contains 524 files, including `.git`; every file path, size, and
+  SHA-256 was compared against the source tree. Only `node_modules/`, `.next/`,
+  `out/`, and `out-hostinger/` were excluded as dependencies/regenerable output.
+- Its verified aggregate tree SHA-256 is
+  `d7ecc2161d3b7c1b2a6b89cb3d1491eff76582f26b71900257ca55fb503e8944`.
 - Configured `origin` points to the local bundle
   `C:\z_PTJ_NeuraTec\Projects\WCDA\WCDA_Contact_B_6a639bc.bundle`, not the
   expected GitHub repository. It was not changed; GitHub push and Vercel
