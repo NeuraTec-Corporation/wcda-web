@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-10-27T05:36:34.261Z",
+  "generatedAt": "2026-12-14T04:32:50.135Z",
   "outputDirectory": "out-hostinger",
   "server": {
     "host": "127.0.0.1",
-    "port": 49394
+    "port": 44767
   },
   "summary": {
     "pages": 25,
@@ -13,8 +13,8 @@
     "navigationTargets": 34,
     "navigationOk": 32,
     "navigationKnownOriginalDefects": 2,
-    "resourceTargets": 131,
-    "resourcesOk": 126,
+    "resourceTargets": 130,
+    "resourcesOk": 125,
     "resourceKnownOriginalDefects": 5
   },
   "pages": [
@@ -328,7 +328,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\services-2.html"
+      "sourceFile": "reference-html/services-2.html"
     },
     {
       "kind": "navigation",
@@ -336,7 +336,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\services-3.html"
+      "sourceFile": "reference-html/services-3.html"
     },
     {
       "kind": "resource",
@@ -344,7 +344,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\img\\about2.jpg"
+      "sourceFile": "reference-html/img/about2.jpg"
     },
     {
       "kind": "resource",
@@ -352,7 +352,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\img\\about3.jpg"
+      "sourceFile": "reference-html/img/about3.jpg"
     },
     {
       "kind": "resource",
@@ -360,7 +360,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\img\\about2.jpg"
+      "sourceFile": "reference-html/img/about2.jpg"
     },
     {
       "kind": "resource",
@@ -368,7 +368,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\img\\about3.jpg"
+      "sourceFile": "reference-html/img/about3.jpg"
     },
     {
       "kind": "resource",
@@ -376,7 +376,7 @@
       "status": 404,
       "originalReference": true,
       "originalSourceExists": false,
-      "sourceFile": "reference-html\\css\\plugins\\owl.video.play.png"
+      "sourceFile": "reference-html/css/plugins/owl.video.play.png"
     }
   ],
   "unexpectedNavigationFailures": [],

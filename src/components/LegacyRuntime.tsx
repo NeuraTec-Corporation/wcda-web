@@ -51,6 +51,15 @@ export default function LegacyRuntime({ children }: { children: ReactNode }) {
       // Run after the original ready handler; preserve its mobile behavior.
       $(() => {
         if (disposed) return;
+        // The approved membership inventory has two plans; avoid a cloned third card.
+        $('.pricing .owl-carousel').each(function (_index, element) {
+          const carousel = $(element);
+          const instance = carousel.data('owl.carousel') as { options: Record<string, unknown> } | undefined;
+          if (!instance) return;
+          instance.options.loop = false;
+          instance.options.responsive = { 0: { items: 1 }, 600: { items: 2 }, 1000: { items: 2 } };
+          carousel.trigger('refresh.owl.carousel');
+        });
         // Smooth services carousel; keep the original cards and responsive counts.
         $('.services3 .owl-carousel').each(function (_index, element) {
           const carousel = $(element);

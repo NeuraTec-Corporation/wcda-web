@@ -19,6 +19,40 @@ const hours='<ul>'+schedule.map(([d,t])=>`<li style="display:block;margin-bottom
 const email='<a href="mailto:frontdesk@wcaldwelldentalarts.com">frontdesk@wcaldwelldentalarts.com</a>';
 const phone='<a href="tel:+19735751507">(973) 575-1507</a>';
 const address='555 Passaic Ave. Suite 203<br>West Caldwell NJ 07068';
+const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const matuteBio=[
+ 'Dr. Jonnathan Matute is a dedicated and compassionate general dentist committed to delivering high-quality, patient-centered care. He earned his Doctor of Dental Medicine degree from the Rutgers School of Dental Medicine in 2020, where he refined his clinical skills and strengthened his passion for serving diverse communities.',
+ 'Originally born and raised in Ecuador, Dr. Matute moved to the United States in 2010 to pursue his academic and professional goals. He enrolled at Kean University, earning his Bachelor’s degree in Biology. His passion for education led him to serve as an Anatomy and Spanish instructor in 2015, reflecting his commitment to mentorship and lifelong learning.',
+ 'After Dental school, Dr. Matute completed a General Practice Residency at Mountainside Hospital in Montclair, NJ, graduating in July 2021. This advanced training provided him with comprehensive experience in all aspects of general dentistry, including restorative, surgical, and emergency care. He has since served in leadership roles as both a primary dentist and managing doctor, consistently striving to elevate the standard of care within his practices.',
+ 'Dr. Matute is deeply committed to continuing education and professional growth. He has completed extensive advanced training in implant dentistry, clear aligner therapy, and esthetic dentistry, allowing him to offer modern, minimally invasive, and results-driven treatment options tailored to each patient’s needs.',
+ 'Service to the community remains at the heart of his mission. Dr. Matute participates annually in outreach initiatives providing dental care to underserved communities in the Dominican Republic. He currently serves as a Board Member of World of Smiles and is actively involved in multiple committees with the New York Academy of Dentistry.',
+ 'As the first in his family to pursue a career in dentistry, Dr. Matute embodies perseverance, leadership, and gratitude. Outside the office, he enjoys spending time with his wife and children, attending sporting events, and cheering for their favorite teams—the New York Red Bulls and the Seattle Seahawks. He also enjoys playing soccer and golf, appreciating and working on classic cars with Lucas, and trying new restaurants with Jessica.',
+ 'Dr. Matute’s combination of clinical excellence, leadership, and genuine care for others makes him a trusted provider and valued member of the community.',
+];
+const vegaBio=[
+ 'Dr. Katherine Vega earned her Bachelor of Science in Biology with a minor in Psychology from Rutgers University, before receiving her Doctor of Dental Surgery degree from University at Buffalo School of Dental Medicine.',
+ 'She is passionate about providing compassionate, patient-centered care and believes that exceptional dentistry starts with truly listening to her patients, understanding their needs, and building a relationship based on trust. Her goal is to make every patient feel comfortable, heard, and confident in their care.',
+ 'Dr. Vega enjoys building long-lasting relationships with her patients and helping them and their families keep their smiles healthy and happy for years to come. With her gentle approach and attention to detail, she strives to make every visit a positive and comfortable experience, whether you’re coming in for a routine cleaning or more comprehensive treatment.',
+ 'Outside of the office, Dr. Vega loves spending time with family and friends, going on hikes, waffles, and trying new food!',
+];
+const setBio=(doctor,paragraphs)=>{
+ const body=one(doctor,n=>cls(n,'mb-25')&&walk(n,x=>x.tagName==='p').length>=3);
+ html(body,paragraphs.map((p,i)=>`<p class="${i===paragraphs.length-1?'mb-0':'mb-20'}">${escapeHtml(p)}</p>`).join(''));
+};
+const membershipFeatures={
+ adult:['2 Professional Dental Cleanings','2 Routine Dental Exams','Digital Dental Scan','All Necessary Routine X-Rays','1 Emergency Exam','Panoramic X-Ray'],
+ kids:['2 Professional Dental Cleanings','2 Routine Dental Exams','Fluoride (Optional)','All Necessary Routine X-Rays','1 Emergency Exam','Panoramic X-Ray'],
+};
+const membershipExclusion='The 15% membership discount does not apply to Full CT/CBCT Scans, Invisalign® treatment, Dental Implants, or Veneers.';
+function membershipCard(card,name,price,kind){
+ html(one(card,n=>cls(n,'title')),name);
+ html(one(card,n=>cls(n,'price')),String(price));
+ html(one(card,n=>cls(n,'frequency')),kind==='adult'?'per adult / year':'per child / year');
+ const benefits=kind==='adult'?'Fillings • Crowns • Root Canals • Dentures • Extractions':'Fillings • Sealants • Extractions';
+ const rows=membershipFeatures[kind].map(feature=>`<div class="price-line"><i class="ti-check"></i>${escapeHtml(feature)}</div>`).join('');
+ const content=one(card,n=>cls(n,'content'));
+ html(content,`${rows}<div class="price-line membership-discount"><strong>Members also receive 15% off</strong><br>${benefits}</div><p class="membership-exclusions"><strong>Exclusions:</strong> ${membershipExclusion}</p><div class="button-wrap"><a href="contact.html" class="durubtn2"><span class="text-wrapper"><span class="text slide-up">Contact us</span><span class="text slide-down">Contact us</span></span></a></div>`);
+}
 function team(b,names,home){
  const s=one(b,n=>cls(n,'team'));
  set(s,'data-approved-team','three');
@@ -49,6 +83,8 @@ function team(b,names,home){
  });
 }
 export function applyEditorial(b,file){
+ // The original cursor script starts only when its .js-cursor element exists.
+ for(const cursor of walk(b,n=>cls(n,'js-cursor')))disable(cursor,'customCursor');
  // B01: preserve the navigation slot; display the supplied official artwork.
  for(const a of walk(b,n=>n.tagName==='a'&&cls(n,'logo'))){
   html(a,'<span class="brand-logo-frame"><img src="/brand/logo-official.png" class="logo-img" alt="West Caldwell Dental Arts"></span>');
@@ -57,11 +93,15 @@ export function applyEditorial(b,file){
  // Navigation only; retain the Blog page, posts and Home articles.
  for(const root of walk(b,n=>n.tagName==='nav'||n.tagName==='footer')){
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='blog.html'))disable(a.parentNode,'blogNavigation');
+  for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='about.html'&&text(n).trim()==='About'))html(a,'About Us');
+  for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='contact.html'&&text(n).trim()==='Contact'))html(a,'Contact Us');
  }
  // Contact corrections are scoped to real contact elements, not prose/testimonials.
  for(const f of walk(b,n=>n.tagName==='footer')){
   const item=walk(f,n=>cls(n,'item')).find(n=>walk(n,x=>x.tagName==='h3'&&text(x)==='Contact').length);
   if(item){html(walk(item,n=>n.tagName==='p')[0],address);const p=one(item,n=>cls(n,'phone'));html(p,`<small>Emergency</small><br>${phone}`);for(const old of walk(item,n=>n.tagName==='p'&&text(n)==='Emergency phone'))disable(old,'duplicateEmergencyLabel');html(one(item,n=>cls(n,'mail')),email);}
+  for(const heading of walk(f,n=>n.tagName==='h3'&&text(n).trim()==='Work Time'))html(heading,'Office Hours');
+  for(const heading of walk(f,n=>n.tagName==='h3'&&text(n).trim()==='Subscribe'))disable(one(f,n=>cls(n,'item')&&walk(n,x=>x===heading).length>0).parentNode,'footerSubscribe');
  }
  for(const n of walk(b,n=>cls(n,'opening')||cls(n,'worktime')))html(n,hours);
  for(const n of walk(b,n=>n.tagName==='p'&&text(n).trim()==='Book appointment'))html(n,'Emergency contact');
@@ -75,7 +115,31 @@ export function applyEditorial(b,file){
   html(one(card,n=>n.tagName==='h5'&&text(n).trim()==='Dental Implants - Cranford'),'Dental Implants');
   html(one(card,n=>n.tagName==='p'&&text(n).trim()==='Restore missing teeth with natural-looking implants at our Cranford location.'),'Restore missing teeth with natural-looking implants.');
  }
+ if(file==='pricing.html'){
+  const banner=one(b,n=>cls(n,'banner-header'));
+  for(const heading of walk(banner,n=>/^h[1-6]$/.test(n.tagName??'')&&/pricing plan/i.test(text(n))))html(heading,'In House Plans');
+  const pricing=one(b,n=>cls(n,'pricing')&&n.parentNode===b);
+  const cards=walk(pricing,n=>cls(n,'item')&&walk(n,x=>cls(x,'price-wrapper')).length===1);
+  if(cards.length!==3)throw Error('Unexpected Pricing page card inventory');
+  const wrappers=cards.map(card=>card.parentNode);
+  wrappers.forEach((wrapper,i)=>disable(wrapper,['legacyPricingPageBasic','legacyPricingPageLarge','legacyPricingPageBig'][i]));
+  const row=wrappers[0].parentNode;
+  for(const [template,name,price,kind] of [[wrappers[1],'Adult Dental Membership Plan',499,'adult'],[wrappers[2],'Kids Dental Membership Plan',399,'kids']]){
+   const wrapper=clone(template);
+   set(wrapper,'class',(attr(wrapper,'class')??'').replace('col-lg-4','col-lg-5'));
+   membershipCard(one(wrapper,n=>cls(n,'item')),name,price,kind);
+   wrapper.parentNode=row;row.childNodes.push(wrapper);
+  }
+  disable(one(b,n=>cls(n,'pricing2')&&n.parentNode===b),'pricingPageUnapprovedPrices');
+ }
  if(file==='contact.html'){
+  const banner=one(b,n=>cls(n,'banner-header'));
+  for(const h of walk(banner,n=>/^h[1-6]$/.test(n.tagName??'')&&text(n).trim()==='Contact'))html(h,'Contact Us');
+  const form=one(b,n=>cls(n,'contact-form'));
+  for(const [label,key] of [['Select Department','contactDepartmentField'],['Select Doctor','contactDoctorField']]){
+   const select=one(form,n=>n.tagName==='select'&&text(n).includes(label));
+   disable(one(form,n=>cls(n,'col-md-6')&&walk(n,x=>x===select).length>0),key);
+  }
   const boxes=walk(one(b,n=>cls(n,'contact-box')),n=>cls(n,'item'));
   [address,email,phone].forEach((s,i)=>html(one(boxes[i],n=>n.tagName==='p'),s));html(one(boxes[2],n=>n.tagName==='h5'),'Emergency');
   disable(one(b,n=>cls(n,'contact-box')),'contactTopBoxes');
@@ -93,6 +157,14 @@ export function applyEditorial(b,file){
   team(b,[['Dr. Jonnathan Matute','General Dentistry'],['Dr. Katherine Vega','General Dentistry'],['Jennifer Oliveira, RDH','Hygienist']],true);
   const trusted=section(b,'A Trusted Dental');disable(trusted,'homeTrustedSection');
   const pricing=one(b,n=>cls(n,'pricing'));html(title(pricing),'In House <span>Plans</span>');remove(pricing);insertBefore(trusted,pricing);
+  const carousel=one(pricing,n=>cls(n,'owl-carousel'));
+  const oldCards=walk(carousel,n=>cls(n,'item'));
+  if(oldCards.length!==3)throw Error('Unexpected pricing inventory');
+  oldCards.forEach((card,i)=>disable(card,['legacySilverPlan','legacyGoldPlan','legacyPlatinumPlan'][i]));
+  const adult=clone(oldCards[1]),kids=clone(oldCards[2]);
+  membershipCard(adult,'Adult Dental Membership Plan',499,'adult');
+  membershipCard(kids,'Kids Dental Membership Plan',399,'kids');
+  for(const card of [adult,kids]){card.parentNode=carousel;carousel.childNodes.push(card);}
   const core=section(b,'The core values');
   const call=one(core,n=>cls(n,'call-button'));disable(call.parentNode.parentNode,'homeCoreAppointment');
   const insurance=clone(core);set(insurance,'id','insurances');
@@ -109,13 +181,15 @@ export function applyEditorial(b,file){
   const services=one(b,n=>n.parentNode===b&&cls(n,'services3'));
   const doctors=one(b,n=>n.parentNode===b&&cls(n,'team'));
   const faq=one(b,n=>n.parentNode===b&&cls(n,'faqs'));
-  const articles=one(b,n=>n.parentNode===b&&cls(n,'blog'));
+  const articles=one(b,n=>n.parentNode===b&&cls(n,'blog'));disable(articles,'homeRecentArticles');
   let previous=hero;
   for(const block of [core,about,services,pricing,insurance,doctors,faq,articles]){
     remove(block);insertAfter(previous,block);previous=block;
   }
  }
  if(file==='about.html'){
+  const banner=one(b,n=>cls(n,'banner-header'));
+  disable(one(banner,n=>/^h[1-6]$/.test(n.tagName??'')&&text(n).trim().toLowerCase()==='how are we'),'aboutHowAreWe');
   // Match the approved Home badge before duplicating the physician section.
   for(const circle of walk(b,n=>cls(n,'circle-button'))){
    for(const label of walk(circle,n=>n.tagName?.toLowerCase()==='textpath')){
@@ -128,15 +202,17 @@ export function applyEditorial(b,file){
   const matuteImage=one(matute,n=>n.tagName==='img'&&attr(n,'src')==='img/about.jpg');
   set(matuteImage,'src','/brand/wcda-local-004-matute.png');
   set(matuteImage,'style','aspect-ratio:10 / 11;object-fit:cover;');
+  setBio(matute,matuteBio);
   const vega=clone(matute);set(vega,'id','dr-vega');html(title(vega),'Dr. Katherine <span>Vega</span>');
   const vegaImage=one(vega,n=>n.tagName==='img'&&attr(n,'src')==='/brand/wcda-local-004-matute.png');
   set(vegaImage,'src','/brand/wcda-local-004-vega.png');
-  const paragraphs=walk(vega,n=>n.tagName==='p');paragraphs.forEach((p,i)=>{if(i===0)html(p,'Biography pending approval.');else html(p,'');});
+  setBio(vega,vegaBio);
   // Preserve the copied layout but never attribute Matute's credentials to Vega.
   for(const n of walk(vega,n=>attr(n,'id')==='textcircle'))set(n,'id','textcircle-vega');
   for(const n of walk(vega,n=>n.tagName?.toLowerCase()==='textpath')){for(const a of n.attrs)if(a.value==='#textcircle')a.value='#textcircle-vega';}
   insertAfter(matute,vega);
   disable(section(b,'A Trusted Dental'),'aboutTrustedSection');disable(one(b,n=>n.parentNode===b&&cls(n,'faqs')),'aboutFaqSection');
   team(b,[['Jessica Matute','Office Manager'],['Caren Pino','Front Desk'],['Katie Calandriello','Dental Assistant']],false);
+  disable(one(b,n=>n.parentNode===b&&cls(n,'team')),'aboutSpecialistTeam');
  }
 }

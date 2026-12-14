@@ -6544,3 +6544,10 @@ body.mfp-zoom-out-cur {
 }
 .servicessss .contact-emergency-link { color: inherit; white-space: nowrap; }
 .servicessss .contact-emergency-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Membership copy occupies the existing pricing cards without clipping titles or exclusions. */
+.pricing .item .head .title { line-height: 1.2; }
+.pricing .item .head .price-wrapper { flex-wrap: wrap; }
+.pricing .item .content .membership-discount { margin-top: 16px; }
+.pricing .item .content .membership-exclusions { font-size: 13px; line-height: 1.5; margin: 16px 0 0; color: var(--wcda-navy); }
+.pricing .item.price-active .content .membership-exclusions { color: var(--wcda-beige); }
