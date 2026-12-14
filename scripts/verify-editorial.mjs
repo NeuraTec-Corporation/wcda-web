@@ -15,6 +15,10 @@ const integrity=manifest.files.map(f=>{const b=fs.readFileSync('reference-html/'
 assert(!integrity.some(x=>x.status==='MISMATCH'));
 const files=manifest.files.filter(f=>f.path.endsWith('.html')).map(f=>f.path);
 for(const f of files){const d=page(f);for(const nav of walk(d,n=>n.tagName==='nav'||n.tagName==='footer'))assert(!walk(nav,n=>n.tagName==='a'&&attr(n,'href')==='blog.html').length,`${f}: blog navigation`);assert(!/444 2525|0665 Broadway|info@denartclinic|123 456 7890|123 567 8910/.test(txt(d)),`${f}: stale contact`);assert.equal(walk(d,n=>cls(n,'js-cursor')).length,0,`${f}: custom cursor`);for(const foot of walk(d,n=>n.tagName==='footer')){assert(txt(foot).includes('frontdesk@wcaldwelldentalarts.com'));assert(txt(foot).includes('Office Hours'));assert(!txt(foot).includes('Subscribe'));for(const s of ['Tuesday','Every other Wednesday','Thursday','One Friday per month','Second Saturday'])assert(txt(foot).includes(s));}}
+for(const f of files){
+ const groups=walk(page(f),n=>cls(n,'social-list')||cls(n,'social-icon'));
+ for(const group of groups)assert.deepEqual(walk(group,n=>n.tagName==='a').map(n=>attr(n,'href')),['https://www.instagram.com/westcaldwelldentalarts/','https://www.facebook.com/people/West-Caldwell-Dental-Arts/100078420296133/'],f);
+}
 const h=page('index.html'),a=page('about.html');
 const ht=txt(h).replace(/\s+/g,' '),at=txt(a).replace(/\s+/g,' ');
 for(const s of ['Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.','In House Plans','Insurances','We participate with most major PPO insurances.',"If you don't have insurance, we offer in-house financing.",'Dr. Jonnathan Matute','Dr. Katherine Vega','Jennifer Oliveira, RDH','Hygienist','Oral Surgery'])assert(ht.includes(s),s);
@@ -46,5 +50,5 @@ assert.equal(chair.length,1,'One approved chair in Home');
 const chairOutput=path.join(outputRoot,attr(chair[0],'src').replace(/^\/+/, ''));
 assert(fs.readFileSync(chairOutput).equals(fs.readFileSync('src/assets/wcda-01-01.png')),'Chair exported byte-for-byte');
 assert(!walk(h,n=>cls(n,'in-circle')&&walk(n,c=>cls(c,'dental-icon-asset-8')).length).length,'Old center icon replaced');
-const report={baseline:'7568450f5c3af34b1ccc3f899f881e2a66a712ec',pages:files.length,homeSectionOrder:expectedOrder,assertions:'PASS',original:{exact:integrity.filter(x=>x.status==='exact').length,gitLineEndingsOnly:integrity.filter(x=>x.status==='git-lf-normalization').length,mismatch:0},pending:['Service and About photos','Facebook and Instagram URLs','Book Online label/destination','Pricing page individual service prices await approval','Browser visual and interaction verification'],integrity};
+const report={baseline:'7568450f5c3af34b1ccc3f899f881e2a66a712ec',pages:files.length,homeSectionOrder:expectedOrder,assertions:'PASS',original:{exact:integrity.filter(x=>x.status==='exact').length,gitLineEndingsOnly:integrity.filter(x=>x.status==='git-lf-normalization').length,mismatch:0},pending:['Service and About photos','Book Online label/destination','Pricing page individual service prices await approval','Browser visual and interaction verification'],integrity};
 fs.mkdirSync('evidence/editorial-20261021',{recursive:true});fs.writeFileSync('evidence/editorial-20261021/static-checks.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({...report,integrity:undefined},null,2));

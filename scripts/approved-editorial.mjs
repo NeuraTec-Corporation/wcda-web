@@ -89,6 +89,9 @@ function team(b,names,home){
  });
 }
 export function applyEditorial(b,file){
+ for(const group of walk(b,n=>cls(n,'social-list')||cls(n,'social-icon'))){
+  html(group,'<a href="https://www.instagram.com/westcaldwelldentalarts/" aria-label="West Caldwell Dental Arts on Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a> <a href="https://www.facebook.com/people/West-Caldwell-Dental-Arts/100078420296133/" aria-label="West Caldwell Dental Arts on Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>');
+ }
  // The original cursor script starts only when its .js-cursor element exists.
  for(const cursor of walk(b,n=>cls(n,'js-cursor')))disable(cursor,'customCursor');
  // B01: preserve the navigation slot; display the supplied official artwork.
