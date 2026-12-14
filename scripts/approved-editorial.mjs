@@ -37,7 +37,13 @@ const vegaBio=[
 ];
 const setBio=(doctor,paragraphs)=>{
  const body=one(doctor,n=>cls(n,'mb-25')&&walk(n,x=>x.tagName==='p').length>=3);
- html(body,paragraphs.map((p,i)=>`<p class="${i===paragraphs.length-1?'mb-0':'mb-20'}">${escapeHtml(p)}</p>`).join(''));
+ const continuation=one(doctor,n=>cls(n,'col-lg-10')&&walk(n,x=>x.tagName==='p').length>=3);
+ const bottom=one(continuation,n=>cls(n,'fadeInUp'));
+ const render=part=>part.map((p,i)=>`<p class="${i===part.length-1?'mb-0':'mb-20'}">${escapeHtml(p)}</p>`).join('');
+ // The original biography spans two rows. Replace both, or its old second row
+ // remains visible underneath the approved text (and is copied for Dr. Vega).
+ html(body,render(paragraphs.slice(0,3)));
+ html(bottom,render(paragraphs.slice(3)));
 };
 const membershipFeatures={
  adult:['2 Professional Dental Cleanings','2 Routine Dental Exams','Digital Dental Scan','All Necessary Routine X-Rays','1 Emergency Exam','Panoramic X-Ray'],

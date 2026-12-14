@@ -21,6 +21,14 @@ for(const s of ['Modern, compassionate care - building on a foundation of trust 
 assert(!ht.includes('A Trusted Dental You Can Trust'));assert(!at.includes('A Trusted Dental You Can Trust'));assert(!at.includes('Popular Questions'));assert(!at.includes('Biography pending approval.'));
 assert(!ht.includes('Recent Articles'));assert(!at.includes('How are we'));assert.equal(walk(a,n=>cls(n,'team')).length,0);
 for(const s of ['Rutgers School of Dental Medicine in 2020','Mountainside Hospital','University at Buffalo School of Dental Medicine','waffles, and trying new food!'])assert(at.includes(s),s);
+const matuteSection=walk(a,n=>cls(n,'about')&&txt(n).includes('Dr. Jonnathan Matute is a dedicated'))[0];
+const vegaSection=walk(a,n=>attr(n,'id')==='dr-vega')[0];
+assert(matuteSection&&vegaSection,'Both doctor sections are present');
+const count=(s,needle)=>s.split(needle).length-1;
+assert.equal(count(txt(matuteSection),'He has since served in leadership roles'),1,'Matute biography is not repeated');
+assert.equal(count(txt(vegaSection),'He has since served in leadership roles'),0,'Vega does not contain Matute biography');
+assert(!at.includes('mentoring high school and college students'),'Old biography removed from visible About');
+assert.equal(count(txt(vegaSection),'Outside of the office, Dr. Vega loves'),1,'Vega biography is not repeated');
 for(const s of ['Adult Dental Membership Plan','Kids Dental Membership Plan','499','399','Full CT/CBCT Scans'])assert(ht.includes(s),s);
 assert(!ht.includes('Gold Plan')&&!ht.includes('Platinum Plan')&&!ht.includes('Silver Plan'));
 const contact=page('contact.html');assert(!txt(contact).includes('Select Department'));assert(!txt(contact).includes('Select Doctor'));
