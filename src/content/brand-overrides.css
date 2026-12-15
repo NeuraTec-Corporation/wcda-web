@@ -67,13 +67,30 @@
 .servicessss .contact-emergency-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* Membership copy occupies the existing pricing cards without clipping titles or exclusions. */
-.pricing .owl-carousel .item:has(.membership-exclusions)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.pricing .owl-stage:has(.membership-exclusions) { display: flex; }
+.pricing .owl-item:has(.membership-exclusions) { display: flex; flex: none; }
+.pricing .owl-carousel .item:has(.membership-exclusions) {
+  width: 100%;
+  box-shadow: inset 0 0 0 1px var(--wcda-navy);
+}
+/* Follow the original button recess, including its two lower curves. */
+.pricing .owl-carousel .membership-exclusions + .button-wrap {
+  padding: 14px 14px 0;
   border: 1px solid var(--wcda-navy);
-  border-radius: inherit;
-  pointer-events: none;
+  border-bottom: 0;
+}
+.pricing .owl-carousel .membership-exclusions + .button-wrap::before,
+.pricing .owl-carousel .membership-exclusions + .button-wrap::after {
+  border-bottom: 1px solid var(--wcda-navy);
+  box-shadow: 0 15px 0 1px var(--wcda-beige);
+}
+.pricing .owl-carousel .membership-exclusions + .button-wrap::before {
+  right: 100%;
+  border-right: 1px solid var(--wcda-navy);
+}
+.pricing .owl-carousel .membership-exclusions + .button-wrap::after {
+  left: 100%;
+  border-left: 1px solid var(--wcda-navy);
 }
 .pricing .item .head .title { line-height: 1.2; }
 .pricing .item .head .price-wrapper { flex-wrap: wrap; }
