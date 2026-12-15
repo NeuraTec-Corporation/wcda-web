@@ -19,7 +19,7 @@ const schedule=[['Tuesday','8:00 AM – 5:00 PM'],['Every other Wednesday','10:0
 const hours='<ul>'+schedule.map(([d,t])=>`<li style="display:block;margin-bottom:10px"><div class="tit" style="display:block">${d}</div><span style="display:block">${t}</span></li>`).join('')+'</ul>';
 const email='<a href="mailto:frontdesk@wcaldwelldentalarts.com">frontdesk@wcaldwelldentalarts.com</a>';
 const phone='<a href="tel:+19735751507">(973) 575-1507</a>';
-const address='555 Passaic Ave. Suite 203<br>West Caldwell NJ 07068';
+const address='555 Passaic Ave. Suite 203<br>West Caldwell NJ 07006';
 const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const matuteBio=[
  'Dr. Jonnathan Matute is a dedicated and compassionate general dentist committed to delivering high-quality, patient-centered care. He earned his Doctor of Dental Medicine degree from the Rutgers School of Dental Medicine in 2020, where he refined his clinical skills and strengthened his passion for serving diverse communities.',
@@ -156,7 +156,7 @@ export function applyEditorial(b,file){
  // Contact corrections are scoped to real contact elements, not prose/testimonials.
  for(const f of walk(b,n=>n.tagName==='footer')){
   const item=walk(f,n=>cls(n,'item')).find(n=>walk(n,x=>x.tagName==='h3'&&text(x)==='Contact').length);
-  const destination=encodeURIComponent('555 Passaic Ave Suite 203, West Caldwell, NJ 07068, USA');
+  const destination=encodeURIComponent('555 Passaic Ave Suite 203, West Caldwell, NJ 07006, USA');
   const map=parseFragment(`<div class="wcda-location"><iframe title="West Caldwell Dental Arts location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${destination}&amp;z=15&amp;output=embed"></iframe><div class="wcda-directions"><strong>Clinic Location</strong><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div></div>`).childNodes[0];
   insertBefore(one(f,n=>cls(n,'footer-top')),map);
   set(item.parentNode,'class','wcda-contact');
