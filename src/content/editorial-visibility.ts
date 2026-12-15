@@ -10,6 +10,7 @@ export const editorialVisibility: Record<string, boolean> = {
   insuranceAppointment: false,
   aboutTrustedSection: false,
   aboutFaqSection: false,
+  pagesNavigation: process.env.WCDA_EXPORT_TARGET !== "hostinger",
   blogNavigation: false,
   duplicateEmergencyLabel: false,
   contactTopBoxes: false,

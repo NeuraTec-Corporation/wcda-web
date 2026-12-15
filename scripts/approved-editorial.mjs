@@ -164,6 +164,7 @@ export function applyEditorial(b,file){
    if(root.tagName==='nav')set(link,'class',file==='outreach.html'?'nav-link active':'nav-link');
    insertBefore(a.parentNode,li);
   }
+  for(const a of walk(root,n=>n.tagName==='a'&&text(n).trim()==='Pages'&&n.parentNode.tagName==='li'))disable(a.parentNode,'pagesNavigation');
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='blog.html'))disable(a.parentNode,'blogNavigation');
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='about.html'&&text(n).trim()==='About'))html(a,'About Us');
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='contact.html'&&text(n).trim()==='Contact'))html(a,'Contact Us');

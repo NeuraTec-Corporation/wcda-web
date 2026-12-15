@@ -152,9 +152,20 @@ function findBody(node) {
   return undefined;
 }
 
-function pageFacts(html) {
+function pageFacts(html, development = false) {
   const body = findBody(parse(html));
   assert(body, "Expected exported HTML to contain a body");
+  // Only the development navigation includes the Pages dropdown.
+  const menus = [];
+  walkPageBody(body, node => {
+    if (node.tagName === "a" && node.parentNode?.tagName === "li" &&
+        node.childNodes.some(child => child.value?.trim() === "Pages")) menus.push(node.parentNode);
+  });
+  assert.equal(menus.length, development ? 1 : 0, "Unexpected Pages menu");
+  for (const menu of menus) {
+    const siblings = menu.parentNode.childNodes;
+    siblings.splice(siblings.indexOf(menu), 1);
+  }
   const counts = Object.fromEntries(comparedTags.map((tagName) => [tagName, 0]));
   const text = [];
   const links = [];
@@ -243,7 +254,7 @@ try {
       readFile(hostingerPath, "utf8"),
       readFile(vercelPagePath(pageFile), "utf8"),
     ]);
-    const [hostingerFacts, vercelFacts] = [pageFacts(hostingerHtml), pageFacts(vercelHtml)];
+    const [hostingerFacts, vercelFacts] = [pageFacts(hostingerHtml), pageFacts(vercelHtml, true)];
     exportParityChecks.push({
       page: pageFile,
       textMatches: hostingerFacts.textSha256 === vercelFacts.textSha256,
