@@ -50,6 +50,18 @@ const membershipFeatures={
  kids:['2 Professional Dental Cleanings','2 Routine Dental Exams','Fluoride (Optional)','All Necessary Routine X-Rays','1 Emergency Exam','Panoramic X-Ray'],
 };
 const membershipExclusion='The 15% membership discount does not apply to Full CT/CBCT Scans, Invisalign® treatment, Dental Implants, or Veneers.';
+function inHousePlans(b){
+  const pricing=one(b,n=>cls(n,'pricing'));html(title(pricing),'In House <span>Plans</span>');
+  const carousel=one(pricing,n=>cls(n,'owl-carousel'));
+  const oldCards=walk(carousel,n=>cls(n,'item'));
+  if(oldCards.length!==3)throw Error('Unexpected pricing inventory');
+  oldCards.forEach((card,i)=>disable(card,['legacySilverPlan','legacyGoldPlan','legacyPlatinumPlan'][i]));
+  const adult=clone(oldCards[2]),kids=clone(oldCards[2]);
+  membershipCard(adult,'Adult Dental Membership Plan',499,'adult');
+  membershipCard(kids,'Kids Dental Membership Plan',399,'kids');
+  for(const card of [adult,kids]){card.parentNode=carousel;carousel.childNodes.push(card);}
+  return pricing;
+}
 function membershipCard(card,name,price,kind){
  html(one(card,n=>cls(n,'title')),name);
  html(one(card,n=>cls(n,'price')),String(price));
@@ -119,6 +131,7 @@ export function applyEditorial(b,file){
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
  for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
  if(file==='services.html'){
+  inHousePlans(b);
   const services=one(b,n=>cls(n,'services2'));
   const card=one(services,n=>cls(n,'item')&&walk(n,x=>x.tagName==='a'&&attr(x,'href')==='services-details-DentalImplantsCranford.html').length===1);
   html(one(card,n=>n.tagName==='h5'&&text(n).trim()==='Dental Implants - Cranford'),'Dental Implants');
@@ -166,15 +179,7 @@ export function applyEditorial(b,file){
   const hero=one(b,n=>n.tagName==='header');disable(one(hero,n=>n.tagName==='h5'),'homeDentalClinicLabel');html(one(hero,n=>n.tagName==='p'),'Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.');
   team(b,[['Dr. Jonnathan Matute','General Dentistry'],['Dr. Katherine Vega','General Dentistry'],['Jennifer Oliveira, RDH','Hygienist']],true);
   const trusted=section(b,'A Trusted Dental');disable(trusted,'homeTrustedSection');
-  const pricing=one(b,n=>cls(n,'pricing'));html(title(pricing),'In House <span>Plans</span>');remove(pricing);insertBefore(trusted,pricing);
-  const carousel=one(pricing,n=>cls(n,'owl-carousel'));
-  const oldCards=walk(carousel,n=>cls(n,'item'));
-  if(oldCards.length!==3)throw Error('Unexpected pricing inventory');
-  oldCards.forEach((card,i)=>disable(card,['legacySilverPlan','legacyGoldPlan','legacyPlatinumPlan'][i]));
-  const adult=clone(oldCards[1]),kids=clone(oldCards[2]);
-  membershipCard(adult,'Adult Dental Membership Plan',499,'adult');
-  membershipCard(kids,'Kids Dental Membership Plan',399,'kids');
-  for(const card of [adult,kids]){card.parentNode=carousel;carousel.childNodes.push(card);}
+  const pricing=inHousePlans(b);remove(pricing);insertBefore(trusted,pricing);
   const core=section(b,'The core values');
   const call=one(core,n=>cls(n,'call-button'));disable(call.parentNode.parentNode,'homeCoreAppointment');
   const insurance=clone(core);set(insurance,'id','insurances');
