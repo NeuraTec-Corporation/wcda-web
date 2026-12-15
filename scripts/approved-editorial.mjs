@@ -121,9 +121,9 @@ function serviceDetails(b,service){
  for(const entry of catalog){
   const item=clone(template);
   const link=one(item,n=>n.tagName==='a');
-  set(link,'href',entry.href);set(link,'aria-label',entry.title);
+  set(link,'href',entry.href);set(link,'aria-label',entry.titleSEO);
   set(one(item,n=>n.tagName==='img'),'src','img/services/'+entry.image);
-  html(one(item,n=>n.tagName==='h3'),escapeHtml(entry.title));
+  html(one(item,n=>n.tagName==='h3'),escapeHtml(entry.titleSEO));
   disable(one(item,n=>cls(n,'cat')),'legacyServiceCatalog');
   item.parentNode=carousel;carousel.childNodes.push(item);
  }

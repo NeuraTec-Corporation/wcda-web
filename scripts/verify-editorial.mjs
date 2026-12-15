@@ -37,6 +37,8 @@ for(const file of files){
  }
  const entry=catalog.find(x=>x.href===file);
  if(entry){
+  const related=walk(doc,n=>cls(n,'services'))[0];
+  assert.deepEqual(walk(related,n=>n.tagName==='h3').map(txt),catalog.map(x=>x.titleSEO),file);
   assert.equal(txt(walk(doc,n=>n.tagName==='title')[0]),entry.titleSEO);
   assert.equal(attr(walk(doc,n=>n.tagName==='meta'&&attr(n,'name')==='description')[0],'content'),entry.description);
   assert.deepEqual(walk(walk(doc,n=>cls(n,'post'))[0],n=>n.tagName==='p').map(txt),entry.paragraphs);
