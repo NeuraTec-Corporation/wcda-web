@@ -13,7 +13,7 @@ const referenceRoot = path.join(projectRoot, "reference-html");
 const manifestPath = path.join(projectRoot, "evidence", "html-baseline-20261018", "manifest.json");
 const evidencePath = path.join(projectRoot, "evidence", "pages", "hostinger-http-verification.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-const pageFiles = manifest.files.filter((file) => file.path.endsWith(".html")).map((file) => file.path);
+const originalFiles = manifest.files.filter((file) => file.path.endsWith(".html")).map((file) => file.path);
 const comparedTags = [
   "a",
   "button",
@@ -37,7 +37,8 @@ const comparedTags = [
 ];
 const assetAttributes = ["src", "poster", "data-background", "data-bg", "data-image-src"];
 
-assert.equal(pageFiles.length, 25, "Expected exactly 25 original HTML pages");
+const pageFiles = [...originalFiles, "outreach.html"];
+assert.equal(originalFiles.length, 25, "Expected exactly 25 original HTML pages");
 
 async function listHtmlFiles(directory, relative = "") {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -57,7 +58,7 @@ const exportedHtmlFiles = await listHtmlFiles(outputRoot);
 assert.deepEqual(
   exportedHtmlFiles.sort(),
   [...pageFiles].sort(),
-  "Hostinger export must contain only the 25 original HTML pages",
+  "Hostinger export must contain the original HTML pages and Outreach",
 );
 
 const contentTypes = {
@@ -254,7 +255,7 @@ try {
     });
   }
 
-  for (const pageFile of pageFiles) {
+  for (const pageFile of originalFiles) {
     const html = await readFile(path.join(referenceRoot, pageFile), "utf8");
     const document = parse(html);
     const pageUrl = new URL(`/${pageFile}`, origin);
@@ -438,10 +439,10 @@ try {
   await writeFile(evidencePath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(JSON.stringify(report.summary));
 
-  assert.equal(report.summary.pages, 25, "Expected all 25 original pages to be served");
-  assert.equal(report.summary.pagesOk, 25, "Every original page must return HTTP 200");
-  assert.equal(report.summary.pagesHtml, 25, "Every original page must return HTML");
-  assert.equal(report.summary.vercelParityPages, 25, "Hostinger and Vercel page content must match");
+  assert.equal(report.summary.pages, pageFiles.length, "Expected all pages to be served");
+  assert.equal(report.summary.pagesOk, pageFiles.length, "Every page must return HTTP 200");
+  assert.equal(report.summary.pagesHtml, pageFiles.length, "Every page must return HTML");
+  assert.equal(report.summary.vercelParityPages, pageFiles.length, "Hostinger and Vercel page content must match");
   assert.equal(report.unexpectedNavigationFailures.length, 0, "Unexpected local navigation failures");
   assert.equal(report.unexpectedResourceFailures.length, 0, "Unexpected local resource failures");
 } finally {

@@ -11,6 +11,7 @@ const outputRoot = path.join(projectRoot, "src", "generated", "pages");
 const pageFiles = [
   "index.html",
   "about.html",
+  "outreach.html",
   "services.html",
   "services-details.html",
   "services-details-CleaningPrevention.html",
@@ -289,11 +290,13 @@ function pageTitle(document) {
 }
 
 async function generatePage(fileName) {
-  const html = await readFile(path.join(referenceRoot, fileName), "utf8");
+  const outreach = fileName === "outreach.html";
+  const html = await readFile(path.join(referenceRoot, outreach ? "faq.html" : fileName), "utf8");
   const document = parse(html);
   const body = findElement(document, (node) => node.tagName === "body");
   if (!body) throw new Error(`No body found in ${fileName}`);
 
+  if (outreach) findElement(document, node => node.tagName === "title").childNodes[0].value = "Outreach | West Caldwell Dental Arts";
   applyEditorial(body, fileName);
   const name = componentName(fileName);
   const context = {

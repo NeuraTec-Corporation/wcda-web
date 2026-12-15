@@ -134,3 +134,18 @@
  .footer .wcda-hours { margin-top:26px; }
  .wcda-location { height:340px; }
 }
+
+.wcda-outreach { min-height:65vh; padding:190px 24px 100px; text-align:center; background:var(--wcda-beige) url('/brand/background.jpeg') center/cover; }
+.wcda-outreach h1 { font-size:clamp(36px,4vw,56px); color:var(--wcda-navy); margin-bottom:36px; }
+.wcda-outreach a { display:inline-flex; align-items:center; justify-content:center; gap:16px; width:208px; min-height:51px; border-radius:7px; color:white; background:#53bcbb; font:700 23px/1.2 Arial,sans-serif; }
+.wcda-outreach a:hover, .wcda-outreach a:focus-visible { background:#147776; color:white; }
+.wcda-outreach i { font-size:26px; }
+@media(min-width:992px){
+ .navbar .navbar-nav .nav-link { white-space:nowrap; padding-inline:clamp(4px,calc(2vw - 19px),14px); }
+ .navbar .navbar-right .phonex { white-space:nowrap; }
+}
+@media(min-width:992px) and (max-width:1399px){
+ .navbar > .container { max-width:98%; }
+ .navbar .navbar-right .phonex { font-size:15px; margin-right:12px!important; }
+ .navbar .navbar-right .durubtn5 { padding-inline:12px; }
+}

@@ -147,8 +147,23 @@ export function applyEditorial(b,file){
   html(a,'<span class="brand-logo-frame"><img src="/brand/logo-official.png" class="logo-img" alt="West Caldwell Dental Arts"></span>');
  }
 
+ // Outreach uses the common FAQ shell, without its page-specific sections.
+ if(file==='outreach.html'){
+  for(const a of walk(b,n=>cls(n,'active')))set(a,'class',attr(a,'class').replace(/\bactive\b/g,'').trim());
+  const banner=one(b,n=>cls(n,'banner-header'));
+  insertBefore(banner,parseFragment('<main class="wcda-outreach"><h1>Outreach</h1><a href="https://www.world-smiles.org/" target="_blank" rel="noopener noreferrer"><i class="fa-light fa-hand-holding-heart" aria-hidden="true"></i>Donate</a></main>').childNodes[0]);
+  for(const node of [banner,one(b,n=>cls(n,'faqs')),one(b,n=>cls(n,'appointment'))])remove(node);
+ }
  // Navigation only; retain the Blog page, posts and Home articles.
  for(const root of walk(b,n=>n.tagName==='nav'||n.tagName==='footer')){
+  for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='contact.html'&&n.parentNode.tagName==='li'&&text(n).trim()==='Contact')){
+   const li=clone(a.parentNode);
+   const link=one(li,n=>n.tagName==='a');
+   set(link,'href','outreach.html');
+   html(link,'Outreach');
+   if(root.tagName==='nav')set(link,'class',file==='outreach.html'?'nav-link active':'nav-link');
+   insertBefore(a.parentNode,li);
+  }
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='blog.html'))disable(a.parentNode,'blogNavigation');
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='about.html'&&text(n).trim()==='About'))html(a,'About Us');
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='contact.html'&&text(n).trim()==='Contact'))html(a,'Contact Us');
