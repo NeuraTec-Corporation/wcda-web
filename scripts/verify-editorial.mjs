@@ -20,8 +20,27 @@ for(const f of files){
  for(const group of groups)assert.deepEqual(walk(group,n=>n.tagName==='a').map(n=>attr(n,'href')),['https://www.instagram.com/westcaldwelldentalarts/','https://www.facebook.com/people/West-Caldwell-Dental-Arts/100078420296133/'],f);
 }
 const h=page('index.html'),a=page('about.html');
+const catalog=JSON.parse(fs.readFileSync('src/content/services.json','utf8'));
+assert.deepEqual(catalog.map(x=>x.title),['Family & Preventive Dentistry','Cosmetic Dentistry','Restorative & Implant Dentistry','Invisalign® Clear Aligners']);
+for(const file of files){
+ const doc=page(file);
+ const links=walk(doc,n=>n.tagName==='a'&&attr(n,'href')?.startsWith('services-details-')).map(n=>attr(n,'href'));
+ if(file==='index.html'||file.startsWith('services'))assert.deepEqual(links,catalog.map(x=>x.href),file);
+ else assert.equal(links.length,0,file);
+ for(const ticker of walk(doc,n=>cls(n,'scrolling-ticker'))){
+  for(const group of walk(ticker,n=>cls(n,'content')))assert.deepEqual(walk(group,n=>n.tagName==='span').map(txt),catalog.map(x=>x.title));
+ }
+ const entry=catalog.find(x=>x.href===file);
+ if(entry){
+  assert.equal(txt(walk(doc,n=>n.tagName==='title')[0]),entry.titleSEO);
+  assert.equal(attr(walk(doc,n=>n.tagName==='meta'&&attr(n,'name')==='description')[0],'content'),entry.description);
+  assert.deepEqual(walk(walk(doc,n=>cls(n,'post'))[0],n=>n.tagName==='p').map(txt),entry.paragraphs);
+ }else if(file.startsWith('services')){
+  assert.deepEqual(walk(walk(doc,n=>cls(n,'services2'))[0],n=>n.tagName==='p').map(txt),catalog.map(x=>x.summary));
+ }
+}
 const ht=txt(h).replace(/\s+/g,' '),at=txt(a).replace(/\s+/g,' ');
-for(const s of ['Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.','In House Plans','Insurances','We participate with most major PPO insurances.',"If you don't have insurance, we offer in-house financing.",'Dr. Jonnathan Matute','Dr. Katherine Vega','Jennifer Oliveira, RDH','Hygienist','Oral Surgery'])assert(ht.includes(s),s);
+for(const s of ['Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.','In House Plans','Insurances','We participate with most major PPO insurances.',"If you don't have insurance, we offer in-house financing.",'Dr. Jonnathan Matute','Dr. Katherine Vega','Jennifer Oliveira, RDH','Hygienist'])assert(ht.includes(s),s);
 assert(!ht.includes('A Trusted Dental You Can Trust'));assert(!at.includes('A Trusted Dental You Can Trust'));assert(!at.includes('Popular Questions'));assert(!at.includes('Biography pending approval.'));
 assert(!ht.includes('Recent Articles'));assert(!at.includes('How are we'));assert.equal(walk(a,n=>cls(n,'team')).length,0);
 for(const s of ['Rutgers School of Dental Medicine in 2020','Mountainside Hospital','University at Buffalo School of Dental Medicine','waffles, and trying new food!'])assert(at.includes(s),s);

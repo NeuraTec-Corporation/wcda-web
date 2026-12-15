@@ -97,3 +97,23 @@
 .pricing .item .content .membership-discount { margin-top: 16px; }
 .pricing .item .content .membership-exclusions { font-size: 13px; line-height: 1.5; margin: 16px 0 0; color: var(--wcda-navy); }
 .pricing .item.price-active .content .membership-exclusions { color: var(--wcda-beige); }
+
+/* Four-service grid: allow wrapped summaries and stacked images at narrow widths. */
+.services2 .service-catalog .item .cont {
+  height: auto;
+  max-height: none;
+}
+.services2 .service-catalog .item .img { height: auto; }
+.services2 .service-catalog .item .cont h5 { line-height: 1.25; }
+.services .owl-stage { display: flex; }
+.services .owl-item { flex: none; display: flex; }
+.services .owl-item .item { width: 100%; }
+.services .item .text h3, .services3 .item .text-overlay h3 {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1199px) {
+  .services .item { padding: 28px 16px 46px; }
+  .services3 .item .text-overlay { padding: 10px 14px; }
+  .services3 .item .text-overlay h3 { font-size: 18px; }
+}

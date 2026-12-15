@@ -12,7 +12,9 @@ import service04 from "../../reference-html/img/services/04.jpg";
 import service05 from "../../reference-html/img/services/05.jpg";
 import service06 from "../../reference-html/img/services/06.jpg";
 
-const services = [
+import catalog from "@/content/services.json";
+
+const originalServices = [
   {
     title: "Cleaning & Prevention",
     image: service01.src,
@@ -64,6 +66,12 @@ const services = [
     href: "services-details-DentalImplantsCranford.html",
   },
 ] as const;
+
+const services = catalog.map(({ href, title }) => {
+  const original = originalServices.find(item => item.href === href);
+  if (!original) throw new Error("Missing service image: " + href);
+  return { ...original, title };
+});
 
 function useOriginalSectionBehavior(
   rootRef: React.RefObject<HTMLElement | null>,

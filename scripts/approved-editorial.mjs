@@ -1,4 +1,5 @@
 // Approved batch H01-H12, A01-A05, G01-G02. Original files remain immutable.
+import catalog from '../src/content/services.json' with { type: 'json' };
 import { parseFragment, serializeOuter } from 'parse5';
 export const walk = (n, p) => [...(p(n) ? [n] : []), ...(n.childNodes ?? []).flatMap(c => walk(c,p))];
 const attr = (n,k) => n.attrs?.find(a=>a.name===k)?.value;
@@ -100,7 +101,42 @@ function team(b,names,home){
   }
  });
 }
+function serviceDetails(b,service){
+ const banner=one(b,n=>cls(n,'banner-header'));
+ html(one(banner,n=>n.tagName==='h3'),escapeHtml(service.title));
+ const post=one(b,n=>cls(n,'post')&&n.parentNode===b);
+ const body=clone(post);
+ const container=one(body,n=>cls(n,'container'));
+ const intro=walk(container,n=>cls(n,'row'))[0];
+ const columns=walk(intro,n=>n.tagName==='p');
+ service.paragraphs.forEach((copy,i)=>html(columns[i],escapeHtml(copy)));
+ container.childNodes=[intro];
+ set(intro,'class','row');
+ insertBefore(post,body);
+ disable(post,'legacyServiceCatalog');
+ disable(one(b,n=>cls(n,'before-after')&&n.parentNode===b),'legacyServiceCatalog');
+ const carousel=one(one(b,n=>cls(n,'services')),n=>cls(n,'owl-carousel'));
+ const template=walk(carousel,n=>cls(n,'item'))[0];
+ for(const item of walk(carousel,n=>cls(n,'item')))disable(item,'legacyServiceCatalog');
+ for(const entry of catalog){
+  const item=clone(template);
+  const link=one(item,n=>n.tagName==='a');
+  set(link,'href',entry.href);set(link,'aria-label',entry.title);
+  set(one(item,n=>n.tagName==='img'),'src','img/services/'+entry.image);
+  html(one(item,n=>n.tagName==='h3'),escapeHtml(entry.title));
+  disable(one(item,n=>cls(n,'cat')),'legacyServiceCatalog');
+  item.parentNode=carousel;carousel.childNodes.push(item);
+ }
+}
+
 export function applyEditorial(b,file){
+ const active=catalog.find(entry=>entry.href===file);
+ if(active)serviceDetails(b,active);
+ for(const ticker of walk(b,n=>cls(n,'scrolling-ticker'))){
+  for(const group of walk(ticker,n=>cls(n,'content'))){
+   html(group,catalog.map(entry=>`<span><i class="dental-icon-asset-9 mr-30"></i>${escapeHtml(entry.title)}</span>`).join(' '));
+  }
+ }
  for(const group of walk(b,n=>cls(n,'social-list')||cls(n,'social-icon'))){
   html(group,'<a href="https://www.instagram.com/westcaldwelldentalarts/" aria-label="West Caldwell Dental Arts on Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a> <a href="https://www.facebook.com/people/West-Caldwell-Dental-Arts/100078420296133/" aria-label="West Caldwell Dental Arts on Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>');
  }
@@ -132,10 +168,22 @@ export function applyEditorial(b,file){
  for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
  if(file==='services.html'){
   inHousePlans(b);
-  const services=one(b,n=>cls(n,'services2'));
-  const card=one(services,n=>cls(n,'item')&&walk(n,x=>x.tagName==='a'&&attr(x,'href')==='services-details-DentalImplantsCranford.html').length===1);
-  html(one(card,n=>n.tagName==='h5'&&text(n).trim()==='Dental Implants - Cranford'),'Dental Implants');
-  html(one(card,n=>n.tagName==='p'&&text(n).trim()==='Restore missing teeth with natural-looking implants at our Cranford location.'),'Restore missing teeth with natural-looking implants.');
+  const grid=one(b,n=>cls(n,'services2'));
+  const container=one(grid,n=>cls(n,'container'));
+  const cards=catalog.map(({href,title,summary},index)=>{
+   const link=one(grid,n=>attr(n,'href')===href);
+   const card=clone(one(grid,n=>cls(n,'item')&&walk(n,x=>x===link).length===1).parentNode);
+   set(card,'class','col-12 col-md-6 wow fadeInUp');
+   set(card,'data-wow-delay',index%2?'.2s':'.1s');
+   set(one(card,n=>n.tagName==='a'),'aria-label',title);
+   html(one(card,n=>n.tagName==='h5'),escapeHtml(title));
+   html(one(card,n=>n.tagName==='p'),escapeHtml(summary));
+   return card;
+  });
+  for(const row of walk(container,n=>n.parentNode===container&&cls(n,'row')))disable(row,'legacyServiceCatalog');
+  const row=parseFragment('<div class="row g-4 service-catalog"></div>').childNodes[0];
+  row.parentNode=container;container.childNodes.push(row);
+  for(const card of cards){card.parentNode=row;row.childNodes.push(card);}
  }
  if(file==='pricing.html'){
   const banner=one(b,n=>cls(n,'banner-header'));

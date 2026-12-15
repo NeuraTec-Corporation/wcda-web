@@ -1,0 +1,50 @@
+[
+  {
+    "image": "02.jpg",
+    "href": "services-details-FamilyDentistry.html",
+    "title": "Family & Preventive Dentistry",
+    "summary": "Cleanings, exams and preventive care for children and adults.",
+    "titleSEO": "Family Dentist & Preventive Dental Care",
+    "description": "Explore family dentistry, dental cleanings, oral exams and preventive dental care for children and adults.",
+    "paragraphs": [
+      "Our full-service general dental practice provides personalized family dentistry for children and adults. We focus on prevention, early detection and maintaining healthy teeth and gums through dental cleanings, oral examinations, oral cancer screenings and dental X-rays when indicated.",
+      "Children’s dentistry may include fluoride treatments, dental sealants and guidance on healthy habits. We also provide general dental care for concerns such as tooth decay, considering your health history, nutrition and lifestyle when planning treatment."
+    ]
+  },
+  {
+    "image": "04.jpg",
+    "href": "services-details-CosmeticDentistry.html",
+    "title": "Cosmetic Dentistry",
+    "summary": "Teeth whitening, bonding and veneers tailored to your smile.",
+    "titleSEO": "Cosmetic Dentistry | Teeth Whitening & Veneers",
+    "description": "Explore teeth whitening, dental bonding and veneers with personalized cosmetic dentistry focused on smile health and appearance.",
+    "paragraphs": [
+      "Our cosmetic dentistry services focus on smile enhancement while respecting the health and function of your natural teeth. Options may include professional teeth whitening, dental bonding, veneers and tooth-colored restorations.",
+      "We evaluate your oral health, bite and personal preferences to help you choose a treatment suited to your smile goals."
+    ]
+  },
+  {
+    "image": "05.jpg",
+    "href": "services-details-ToothReplacement.html",
+    "title": "Restorative & Implant Dentistry",
+    "summary": "Fillings, crowns and implants to repair or replace teeth.",
+    "titleSEO": "Restorative Dentistry | Dental Implants & Extractions",
+    "description": "Explore dental implants, crowns, bridges, dentures, tooth extractions and personalized tooth replacement options.",
+    "paragraphs": [
+      "Our restorative dentistry services help repair damaged teeth and replace missing teeth. Treatment options may include fillings, dental crowns, bridges, partial or complete dentures, dental implants and implant-supported restorations. We prioritize preserving natural teeth when appropriate.",
+      "When tooth extraction is necessary, we discuss alternatives, pain management, healing, bone preservation and tooth replacement options. Implant dentistry planning considers gum and bone health, medical history and long-term maintenance. We coordinate with dental specialists when appropriate."
+    ]
+  },
+  {
+    "image": "01.jpg",
+    "href": "services-details-Invisalign.html",
+    "title": "Invisalign® Clear Aligners",
+    "summary": "Removable clear aligners for eligible patients.",
+    "titleSEO": "Invisalign® Clear Aligners & Teeth Straightening",
+    "description": "Learn about Invisalign clear aligners and personalized teeth straightening evaluations for eligible patients.",
+    "paragraphs": [
+      "Invisalign clear aligners offer a removable teeth straightening option for eligible patients with certain alignment or bite concerns. We evaluate your teeth, gums and bite to determine whether treatment is appropriate.",
+      "Personalized care includes custom aligners, progress monitoring, oral hygiene guidance and retainers after treatment. Treatment duration and results vary."
+    ]
+  }
+]

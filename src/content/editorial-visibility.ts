@@ -1,5 +1,6 @@
 /** Retained sections: enable explicitly to restore. Not CSS-hidden. */
 export const editorialVisibility: Record<string, boolean> = {
+  legacyServiceCatalog: false,
   homeDentalClinicLabel: false,
   homeSpecialistLabel: false,
   homeAdditionalTeam: false,

@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-14T04:32:50.135Z",
+  "generatedAt": "2026-12-15T03:30:51.562Z",
   "outputDirectory": "out-hostinger",
   "server": {
     "host": "127.0.0.1",
-    "port": 44767
+    "port": 41517
   },
   "summary": {
     "pages": 25,
     "pagesOk": 25,
     "pagesHtml": 25,
     "vercelParityPages": 25,
-    "navigationTargets": 34,
-    "navigationOk": 32,
+    "navigationTargets": 28,
+    "navigationOk": 26,
     "navigationKnownOriginalDefects": 2,
-    "resourceTargets": 130,
-    "resourcesOk": 125,
+    "resourceTargets": 118,
+    "resourcesOk": 113,
     "resourceKnownOriginalDefects": 5
   },
   "pages": [
