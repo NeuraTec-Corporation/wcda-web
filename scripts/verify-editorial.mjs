@@ -30,13 +30,18 @@ for(const file of files){
  for(const ticker of walk(doc,n=>cls(n,'scrolling-ticker'))){
   for(const group of walk(ticker,n=>cls(n,'content')))assert.deepEqual(walk(group,n=>n.tagName==='span').map(txt),catalog.map(x=>x.title));
  }
+ if(file==='index.html'||file==='services.html'){
+  const home=file==='index.html';
+  const section=walk(doc,n=>cls(n,home?'services3':'services2'))[0];
+  assert.deepEqual(walk(section,n=>n.tagName===(home?'h3':'h5')).map(txt),catalog.map(x=>x.titleSEO),file);
+ }
  const entry=catalog.find(x=>x.href===file);
  if(entry){
   assert.equal(txt(walk(doc,n=>n.tagName==='title')[0]),entry.titleSEO);
   assert.equal(attr(walk(doc,n=>n.tagName==='meta'&&attr(n,'name')==='description')[0],'content'),entry.description);
   assert.deepEqual(walk(walk(doc,n=>cls(n,'post'))[0],n=>n.tagName==='p').map(txt),entry.paragraphs);
  }else if(file.startsWith('services')){
-  assert.deepEqual(walk(walk(doc,n=>cls(n,'services2'))[0],n=>n.tagName==='p').map(txt),catalog.map(x=>x.summary));
+  assert.deepEqual(walk(walk(doc,n=>cls(n,'services2'))[0],n=>n.tagName==='p').map(txt),catalog.map(x=>x.description));
  }
 }
 const ht=txt(h).replace(/\s+/g,' '),at=txt(a).replace(/\s+/g,' ');

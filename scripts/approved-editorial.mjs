@@ -170,7 +170,7 @@ export function applyEditorial(b,file){
   inHousePlans(b);
   const grid=one(b,n=>cls(n,'services2'));
   const container=one(grid,n=>cls(n,'container'));
-  const cards=catalog.map(({href,title,summary},index)=>{
+  const cards=catalog.map(({href,titleSEO:title,description:summary},index)=>{
    const link=one(grid,n=>attr(n,'href')===href);
    const card=clone(one(grid,n=>cls(n,'item')&&walk(n,x=>x===link).length===1).parentNode);
    set(card,'class','col-12 col-md-6 wow fadeInUp');

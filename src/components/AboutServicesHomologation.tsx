@@ -67,7 +67,7 @@ const originalServices = [
   },
 ] as const;
 
-const services = catalog.map(({ href, title }) => {
+const services = catalog.map(({ href, titleSEO: title }) => {
   const original = originalServices.find(item => item.href === href);
   if (!original) throw new Error("Missing service image: " + href);
   return { ...original, title };
