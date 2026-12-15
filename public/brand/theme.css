@@ -6548,26 +6548,40 @@ body.mfp-zoom-out-cur {
 /* Membership copy occupies the existing pricing cards without clipping titles or exclusions. */
 .pricing .owl-stage:has(.membership-exclusions) { display: flex; }
 .pricing .owl-item:has(.membership-exclusions) { display: flex; flex: none; }
-.pricing .owl-carousel .item:has(.membership-exclusions) {
+.pricing:not(.bg-lightblue) .owl-carousel .item:has(.membership-exclusions) {
+  width: 100%;
+  background: #f6efe9;
+  box-shadow: 0 4px 12px rgba(102, 68, 41, .105);
+}
+/* Allow the soft edge to extend past the carousel without revealing adjacent slides. */
+.pricing:not(.bg-lightblue) .owl-stage-outer:has(.membership-exclusions) {
+  overflow: clip;
+  overflow-clip-margin: 14px;
+}
+.pricing:not(.bg-lightblue) .owl-carousel .membership-exclusions + .button-wrap {
+  box-shadow: inset 0 4px 8px rgba(102, 68, 41, .07);
+}
+/* Keep the standalone pricing page on its original outlined treatment. */
+.pricing.bg-lightblue .owl-carousel .item:has(.membership-exclusions) {
   width: 100%;
   box-shadow: inset 0 0 0 1px var(--wcda-accent);
 }
 /* Follow the original button recess, including its two lower curves. */
-.pricing .owl-carousel .membership-exclusions + .button-wrap {
+.pricing.bg-lightblue .owl-carousel .membership-exclusions + .button-wrap {
   padding: 14px 14px 0;
   border: 1px solid var(--wcda-accent);
   border-bottom: 0;
 }
-.pricing .owl-carousel .membership-exclusions + .button-wrap::before,
-.pricing .owl-carousel .membership-exclusions + .button-wrap::after {
+.pricing.bg-lightblue .owl-carousel .membership-exclusions + .button-wrap::before,
+.pricing.bg-lightblue .owl-carousel .membership-exclusions + .button-wrap::after {
   border-bottom: 1px solid var(--wcda-accent);
   box-shadow: 0 15px 0 1px var(--wcda-beige);
 }
-.pricing .owl-carousel .membership-exclusions + .button-wrap::before {
+.pricing.bg-lightblue .owl-carousel .membership-exclusions + .button-wrap::before {
   right: 100%;
   border-right: 1px solid var(--wcda-accent);
 }
-.pricing .owl-carousel .membership-exclusions + .button-wrap::after {
+.pricing.bg-lightblue .owl-carousel .membership-exclusions + .button-wrap::after {
   left: 100%;
   border-left: 1px solid var(--wcda-accent);
 }
