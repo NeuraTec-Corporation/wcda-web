@@ -67,6 +67,14 @@
 .servicessss .contact-emergency-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* Membership copy occupies the existing pricing cards without clipping titles or exclusions. */
+.pricing .owl-carousel .item:has(.membership-exclusions)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--wcda-navy);
+  border-radius: inherit;
+  pointer-events: none;
+}
 .pricing .item .head .title { line-height: 1.2; }
 .pricing .item .head .price-wrapper { flex-wrap: wrap; }
 .pricing .item .content .membership-discount { margin-top: 16px; }
