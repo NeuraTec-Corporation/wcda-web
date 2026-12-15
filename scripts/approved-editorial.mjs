@@ -156,6 +156,11 @@ export function applyEditorial(b,file){
  // Contact corrections are scoped to real contact elements, not prose/testimonials.
  for(const f of walk(b,n=>n.tagName==='footer')){
   const item=walk(f,n=>cls(n,'item')).find(n=>walk(n,x=>x.tagName==='h3'&&text(x)==='Contact').length);
+  const destination=encodeURIComponent('555 Passaic Ave Suite 203, West Caldwell, NJ 07068, USA');
+  const map=parseFragment(`<div class="wcda-location"><iframe title="West Caldwell Dental Arts location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${destination}&amp;z=15&amp;output=embed"></iframe><div class="wcda-directions"><strong>Clinic Location</strong><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div></div>`).childNodes[0];
+  insertBefore(one(f,n=>cls(n,'footer-top')),map);
+  set(item.parentNode,'class','wcda-contact');
+  set(one(f,n=>cls(n,'opening')).parentNode.parentNode,'class','wcda-hours');
   if(item){html(walk(item,n=>n.tagName==='p')[0],address);const p=one(item,n=>cls(n,'phone'));html(p,`<small>Emergency</small><br>${phone}`);for(const old of walk(item,n=>n.tagName==='p'&&text(n)==='Emergency phone'))disable(old,'duplicateEmergencyLabel');html(one(item,n=>cls(n,'mail')),email);}
   for(const heading of walk(f,n=>n.tagName==='h3'&&text(n).trim()==='Work Time'))html(heading,'Office Hours');
   for(const heading of walk(f,n=>n.tagName==='h3'&&text(n).trim()==='Subscribe'))disable(one(f,n=>cls(n,'item')&&walk(n,x=>x===heading).length>0).parentNode,'footerSubscribe');
