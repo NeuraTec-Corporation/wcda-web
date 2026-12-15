@@ -156,9 +156,8 @@ export function applyEditorial(b,file){
  // Contact corrections are scoped to real contact elements, not prose/testimonials.
  for(const f of walk(b,n=>n.tagName==='footer')){
   const item=walk(f,n=>cls(n,'item')).find(n=>walk(n,x=>x.tagName==='h3'&&text(x)==='Contact').length);
-  const destination=encodeURIComponent('555 Passaic Ave Suite 203, West Caldwell, NJ 07006, USA');
-  // Center without a place query so Google does not add a second place card.
-  const map=parseFragment(`<div class="wcda-location"><iframe title="West Caldwell Dental Arts location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?ll=40.8499317,-74.2975884&amp;z=15&amp;output=embed"></iframe><div class="wcda-directions"><strong>West Caldwell Dental Arts</strong><span>555 Passaic Ave #203, West Caldwell,<br> NJ 07006, USA</span><a href="https://www.google.com/maps/search/?api=1&amp;query=${destination}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open in Maps</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}" target="_blank" rel="noopener noreferrer" aria-label="Get directions to West Caldwell Dental Arts" title="Get directions"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i></a></div></div>`).childNodes[0];
+  const destination=encodeURIComponent('West Caldwell Dental Arts, 555 Passaic Ave Suite 203, West Caldwell, NJ 07006, USA');
+  const map=parseFragment(`<div class="wcda-location"><iframe title="West Caldwell Dental Arts location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${destination}&amp;z=15&amp;output=embed"></iframe></div>`).childNodes[0];
   insertBefore(one(f,n=>cls(n,'footer-top')),map);
   set(item.parentNode,'class','wcda-contact');
   set(one(f,n=>cls(n,'opening')).parentNode.parentNode,'class','wcda-hours');
