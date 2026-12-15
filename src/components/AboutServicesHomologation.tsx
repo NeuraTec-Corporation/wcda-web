@@ -287,7 +287,7 @@ export default function AboutServicesHomologation({
                 We provide complete dental care, from check-ups and cleanings to restorative and
                 cosmetic treatments with a personalized and holistic approach.
               </p>
-              <a href="about.html" className="durubtn2 wow fadeInUp" data-wow-delay=".5s">
+              <a href="services.html" className="durubtn2 wow fadeInUp" data-wow-delay=".5s">
                 <span className="text-wrapper">
                   <span className="text slide-up">All services</span>
                   <span className="text slide-down">All services</span>
