@@ -244,3 +244,8 @@
   .header .clinic-tour + .v-middle p { font-size:15px; line-height:1.35; margin-bottom:12px!important; max-width:62ch; }
   .header .clinic-tour[data-overlay-dark]::before { background:linear-gradient(90deg,#061f52df,#00277466); }
 }
+.header .video-fullscreen-wrap .clinic-tour[data-overlay-dark] {
+  position:absolute;
+  inset:0;
+}
+.header .clinic-tour video { display:block; }
