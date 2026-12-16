@@ -249,3 +249,12 @@
   inset:0;
 }
 .header .clinic-tour video { display:block; }
+@media (max-width:480px) {
+  .footer a[href^="mailto:"], footer a[href^="mailto:"] {
+    display:inline-block;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    font-size:clamp(14px,4.45vw,17px);
+  }
+}
