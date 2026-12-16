@@ -174,3 +174,73 @@
     background: linear-gradient(90deg, #061f52bb, #00277473);
   }
 }
+
+/* Home: reserve one safe viewport for the navigation and tour together.
+   Let enlarged text grow the section instead of clipping the appointment link. */
+:root { --tour-nav: 100px; }
+.header:has(.clinic-tour) { min-height: 0; }
+.header .video-fullscreen-wrap:has(.clinic-tour) {
+  aspect-ratio: auto;
+  min-height: calc(100vh - var(--tour-nav));
+  min-height: calc(100svh - var(--tour-nav));
+  display: grid;
+  align-items: center;
+  background: #132f59;
+}
+.header .clinic-tour + .v-middle {
+  position: relative;
+  inset: auto;
+  transform: none;
+  padding: clamp(20px, 5vh, 64px) 0;
+  min-width: 0;
+}
+.header .clinic-tour video { object-fit: cover; object-position: 55% 50%; }
+.header .clinic-tour + .v-middle h2 {
+  font-size: clamp(34px, min(5.1vw, 8.5svh), 75px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.header .clinic-tour + .v-middle p {
+  color: #fffaf4 !important;
+  line-height: 1.55;
+  max-width: 60ch;
+  text-shadow: 0 1px 5px #00163888;
+}
+@media (min-width:992px) and (max-width:1279px) {
+  .navbar .brand-logo-frame { width:106px; }
+  .navbar .logo-wrapper .logo .brand-logo-frame img.logo-img { left:3px; }
+  .navbar .navbar-nav .nav-link { font-size:13px; padding-inline:5px; }
+  .navbar .navbar-right .phonex { font-size:14px; margin-right:8px!important; }
+  .navbar .navbar-right .durubtn5 { padding-inline:10px; }
+}
+@media (max-width:991px) {
+  :root { --tour-nav: 76px; }
+  .navbar, .navbar.nav-scroll { height:var(--tour-nav); background:var(--wcda-beige); }
+  .navbar .logo-wrapper, .navbar.nav-scroll .logo-wrapper { padding:0 16px; }
+  .navbar .brand-logo-frame { width:88px; height:var(--tour-nav); }
+  .navbar .logo-wrapper .logo .brand-logo-frame img.logo-img {
+    width:86px; height:86px; top:calc(50% - 43px); left:0;
+  }
+  .navbar .navbar-toggler { margin:0 10px 0 0; min-width:48px; min-height:48px; }
+  .navbar .navbar-collapse { max-height:calc(100svh - var(--tour-nav)); }
+  .header .video-fullscreen-wrap:has(.clinic-tour) { align-items:end; }
+  .header .clinic-tour[data-overlay-dark]::before {
+    background:linear-gradient(180deg,#061f5230 0%,#061f5255 28%,#041e50cd 72%,#03173fe8);
+  }
+  .header .clinic-tour + .v-middle { padding:24px 0 clamp(34px,9svh,94px); }
+  .header .clinic-tour + .v-middle .container { padding-inline:clamp(20px,6vw,42px); }
+  .header .clinic-tour + .v-middle h2 { font-size:clamp(29px,9vw,56px); line-height:1.08; margin-bottom:14px!important; }
+  .header .clinic-tour + .v-middle p { font-size:clamp(16px,2.4vw,18px); max-width:46ch; }
+}
+@media (max-height:520px) {
+  :root { --tour-nav:60px; }
+  .navbar, .navbar.nav-scroll { height:var(--tour-nav); }
+  .navbar .brand-logo-frame { height:60px; }
+  .navbar .logo-wrapper .logo .brand-logo-frame img.logo-img { width:70px; height:70px; top:-5px; left:8px; }
+  .header .video-fullscreen-wrap:has(.clinic-tour) { align-items:center; }
+  .header .clinic-tour + .v-middle { padding:12px 0; }
+  .header .clinic-tour + .v-middle .col-lg-6 { width:100%; max-width:740px; }
+  .header .clinic-tour + .v-middle h2 { font-size:clamp(24px,4.4vw,36px); margin-bottom:7px!important; }
+  .header .clinic-tour + .v-middle p { font-size:15px; line-height:1.35; margin-bottom:12px!important; max-width:62ch; }
+  .header .clinic-tour[data-overlay-dark]::before { background:linear-gradient(90deg,#061f52df,#00277466); }
+}
