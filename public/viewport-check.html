@@ -1,0 +1,7 @@
+<meta charset=utf-8><style>body{margin:0}iframe{border:none;display:block}pre{font:15px monospace}</style><pre id="log"></pre><script>
+async function test(w,h){
+let f=document.createElement('iframe');f.width=w;f.height=h;f.src='/';let ready=new Promise(r=>f.onload=r);document.body.append(f);await ready;let d=f.contentDocument;await d.fonts.ready;await new Promise(r=>setTimeout(r,350));let rect=q=>d.querySelector(q).getBoundingClientRect(), nav=rect('nav'),video=rect('video'),title=rect('header h2'),cta=rect('header a'),hero=rect('header'),btn=d.querySelector('.navbar-toggler');let ok=title.top>=nav.bottom&&cta.bottom<=h&&cta.bottom<=video.bottom&&Math.abs(hero.bottom-h)<2&&Math.abs(video.bottom-h)<2&&cta.right<=w&&d.documentElement.scrollWidth<=w;
+let row=[w,h,Math.round(nav.bottom),Math.round(video.bottom),Math.round(title.top),Math.round(cta.bottom),d.documentElement.scrollWidth,ok?'OK':'REVIEW'];document.querySelector('pre').textContent+=row.join(' ')+'\n';if(!location.search)f.remove()
+}
+(async()=>{for(let size of location.search?[location.search.slice(1).split('x').map(Number)]:[[320,568],[360,640],[375,617],[390,664],[390,844],[430,932],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1366,768],[1910,910]])await test(...size)})()
+</script>
