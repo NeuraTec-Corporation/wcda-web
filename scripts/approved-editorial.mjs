@@ -243,6 +243,10 @@ export function applyEditorial(b,file){
   set(one(call,n=>n.tagName==='a'&&cls(n,'arrow')),'href','tel:+19735751507');
  }
  if(file==='index.html'){
+  const tour=one(b,n=>cls(n,'video-fullscreen-video'));
+  set(tour,'class',attr(tour,'class')+' clinic-tour');
+  set(one(tour,n=>n.tagName==='source'),'src','/brand/clinic-tour.mp4');
+  set(one(tour,n=>n.tagName==='video'),'poster','/brand/clinic-tour.jpg');
   set(one(b,n=>n.tagName==='a' && cls(n,'durubtn2') && text(n).includes('Make Appointment')), 'href', 'contact.html');
   const hero=one(b,n=>n.tagName==='header');disable(one(hero,n=>n.tagName==='h5'),'homeDentalClinicLabel');html(one(hero,n=>n.tagName==='p'),'Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.');
   team(b,[['Dr. Jonnathan Matute','General Dentistry'],['Dr. Katherine Vega','General Dentistry'],['Jennifer Oliveira, RDH','Hygienist']],true);

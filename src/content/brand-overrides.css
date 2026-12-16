@@ -163,3 +163,14 @@
  .navbar .navbar-right .phonex { font-size:15px; margin-right:12px!important; }
  .navbar .navbar-right .durubtn5 { padding-inline:12px; }
 }
+
+/* Home: keep the clinic visible on the right and shade the copy. */
+.header .clinic-tour[data-overlay-dark]::before {
+  opacity: 1;
+  background: linear-gradient(90deg, #061f52ae, #00277422);
+}
+@media (max-width: 991px) {
+  .header .clinic-tour[data-overlay-dark]::before {
+    background: linear-gradient(90deg, #061f52bb, #00277473);
+  }
+}
