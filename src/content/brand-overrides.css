@@ -258,3 +258,11 @@
     font-size:clamp(14px,4.45vw,17px);
   }
 }
+
+/* Shared vertical spacing; adjacent sections each supply half the gap. */
+.section-padding {
+  padding-block: clamp(32px, 4vw, 56px);
+}
+.about.section-padding > .container > .row:last-child > .mb-30:last-child {
+  margin-bottom: 0 !important;
+}
