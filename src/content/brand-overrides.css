@@ -279,7 +279,7 @@
 /* Header 07 and shared navigation feedback */
 .navbar.navbar-expand-lg, .navbar.nav-scroll { background:#fcf7f1; }
 .navbar .navbar-nav .nav-link {
-  text-transform:none; font-weight:550; text-decoration:none!important;
+  text-transform:none; text-decoration:none!important;
 }
 .navbar a:focus-visible,.footer a:focus-visible { outline:2px solid var(--wcda-navy); outline-offset:3px; }
 .navbar .navbar-right .phonex { border-right:1px solid #ab7548; padding-right:clamp(8px,1.3vw,22px); }
@@ -357,7 +357,9 @@
 /* Temporary feedback only; aria-current remains available to screen readers. */
 .navbar .navbar-nav .nav-link {
   --feedback: rgb(255 255 255 / 16%);
-  font-weight:normal!important;
+  font-family:"Times New Roman",Times,serif; font-weight:400!important;
+  font-synthesis:none; text-shadow:none; -webkit-text-stroke:0;
+  -webkit-font-smoothing:antialiased; letter-spacing:.015em;
   line-height:1.4;
 }
 .footer .footer-bottom a {
