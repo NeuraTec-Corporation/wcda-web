@@ -174,7 +174,7 @@ export function applyEditorial(b,file){
   for(const credit of walk(f,n=>n.tagName==='a'&&text(n).trim()==='DuruThemes')){
    set(credit,'href','https://us-neuratec.com/');
    set(credit,'rel','noopener noreferrer');
-   html(credit,'NeurTec Corporation');
+   html(credit,'NeuraTec Corporation');
   }
   const item=walk(f,n=>cls(n,'item')).find(n=>walk(n,x=>x.tagName==='h3'&&text(x)==='Contact').length);
   const map=parseFragment('<div class="wcda-location"><iframe title="West Caldwell Dental Arts location" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3017.999640155921!2d-74.2975884!3d40.8499317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c301152ee6b8cf%3A0x173046e7b02d072c!2sWest%20Caldwell%20Dental%20Arts!5e0!3m2!1sen!2sus!4v1797350121360!5m2!1sen!2sus"></iframe></div>').childNodes[0];
