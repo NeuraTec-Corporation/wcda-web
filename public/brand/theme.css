@@ -6816,7 +6816,8 @@ body.mfp-zoom-out-cur {
 .navbar .navbar-right .durubtn5 i,.navbar .navbar-toggler,.navbar .icon-bar {
   color:white!important;
 }
-.navbar .navbar-right .phonex { border:0; padding:0; font:normal clamp(15px,1.25vw,19px) Georgia,serif; }
+.navbar .navbar-right .phonex { border:0; padding:0; font:700 clamp(15px,1.25vw,19px) Georgia,serif; }
+.navbar .navbar-right .durubtn5 .text { font-weight:700; }
 .navbar .navbar-right .phonex i { background:transparent; color:white; width:24px; }
 .navbar .navbar-right .durubtn5 { border-color:white; }
 .navbar .navbar-right .durubtn5:is(:hover,:focus-visible) { background:rgba(255,255,255,.15); }
