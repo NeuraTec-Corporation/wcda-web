@@ -169,6 +169,11 @@ export function applyEditorial(b,file){
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='about.html'&&text(n).trim()==='About'))html(a,'About Us');
   for(const a of walk(root,n=>n.tagName==='a'&&attr(n,'href')==='contact.html'&&text(n).trim()==='Contact'))html(a,'Contact Us');
  }
+ const current=file.startsWith('services-details')?'services.html':file;
+ for(const root of walk(b,n=>n.tagName==='nav'||cls(n,'footer-bottom'))){
+  for(const a of walk(root,n=>n.tagName==='a'&&n.parentNode.tagName==='li'&&attr(n,'href')===current))
+   set(a,'aria-current',file===current?'page':'location');
+ }
  // Contact corrections are scoped to real contact elements, not prose/testimonials.
  for(const f of walk(b,n=>n.tagName==='footer')){
   for(const credit of walk(f,n=>n.tagName==='a'&&text(n).trim()==='DuruThemes')){
@@ -188,6 +193,7 @@ export function applyEditorial(b,file){
  for(const n of walk(b,n=>cls(n,'opening')||cls(n,'worktime')))html(n,hours);
  for(const n of walk(b,n=>n.tagName==='p'&&text(n).trim()==='Book appointment'))html(n,'Emergency contact');
  for(const n of walk(b,n=>n.tagName==='a'&&/^tel:/.test(attr(n,'href')??''))){set(n,'href','tel:+19735751507');if(!walk(n,x=>x.tagName==='i').length)html(n,'(973) 575-1507');else {set(n,'aria-label','Emergency: (973) 575-1507');for(const c of n.childNodes??[])if(c.nodeName==='#text'&&/444|903/.test(c.value))c.value=' Emergency: (973) 575-1507';}}
+ for(const a of walk(b,n=>cls(n,'phonex')))html(a,'<i class="fa-solid fa-phone mr-5" aria-hidden="true"></i> (973) 575-1507');
  for(const n of walk(b,n=>cls(n,'call-button'))){for(const s of walk(n,x=>x.tagName==='span'&&cls(x,'text')))html(s,'Emergency');for(const a of walk(n,x=>x.tagName==='a'&&cls(x,'phone'))){html(a,'(973) 575-1507');set(a,'href','tel:+19735751507');}}
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
  for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
