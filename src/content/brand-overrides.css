@@ -281,15 +281,6 @@
 .navbar .navbar-nav .nav-link {
   text-transform:none; font-weight:550; text-decoration:none!important;
 }
-.navbar .navbar-nav .nav-link, .footer .footer-bottom a {
-  background:linear-gradient(#ab7548,#ab7548) center bottom / 0 1.5px no-repeat;
-  transition:background-size .22s ease,color .22s ease;
-}
-.navbar .navbar-nav .nav-link { background-position:center calc(100% - 4px); }
-.navbar .navbar-nav .nav-link:is(:focus-visible,:active),
-.footer .footer-bottom a:is(:focus-visible,:active) {
-  background-size:100% 1.5px;
-}
 .navbar a:focus-visible,.footer a:focus-visible { outline:2px solid var(--wcda-navy); outline-offset:3px; }
 .navbar .navbar-right .phonex { border-right:1px solid #ab7548; padding-right:clamp(8px,1.3vw,22px); }
 .navbar .navbar-right .phonex:hover { color:#80532e; }
@@ -351,7 +342,7 @@
 .navbar .navbar-right .durubtn5 { border-color:white; }
 .navbar .navbar-right .durubtn5:is(:hover,:focus-visible) { background:rgba(255,255,255,.15); }
 .navbar a:focus-visible { outline-color:white; }
-.navbar .navbar-nav .nav-link { background-image:linear-gradient(white,white); }
+
 @media(min-width:992px){
   .navbar .navbar-nav { align-items:center; }
   .navbar .navbar-nav::before,.navbar .navbar-nav::after {
@@ -362,7 +353,40 @@
   .navbar .navbar-collapse { background:#071f46; }
   .navbar .navbar-toggler-icon { color:white; }
 }
+/* Temporary feedback only; aria-current remains available to screen readers. */
+.navbar .navbar-nav .nav-link {
+  --feedback: rgb(255 255 255 / 16%);
+  font-weight:normal!important;
+  line-height:1.4;
+}
+.footer .footer-bottom a {
+  --feedback: rgb(0 39 116 / 7%);
+  padding-inline:6px; margin-inline:-6px;
+}
+.navbar .navbar-nav .nav-link,.footer .footer-bottom a {
+  border-radius:999px; text-decoration:none;
+  background:transparent;
+  transition:background-color .2s ease;
+}
+.navbar .navbar-nav .nav-link:is(:focus-visible,:active),
+.footer .footer-bottom a:is(:focus-visible,:active) { background-color:var(--feedback); }
 @media(hover:hover){
-  .navbar .navbar-nav .nav-link:hover,.footer .footer-bottom a:hover { background-size:100% 1.5px; }
-  :is(.navbar,.footer-bottom):has(a:hover) a:not(:hover):focus-visible { background-size:0 1.5px!important; }
+  .navbar .navbar-nav .nav-link:hover,.footer .footer-bottom a:hover { background-color:var(--feedback); }
+  :is(.navbar,.footer-bottom):has(a:hover) a:not(:hover):focus-visible { background-color:transparent; }
+}
+@media(max-width:991px){
+  .navbar > .container { max-width:100%; }
+  .navbar .navbar-collapse { padding:0; overflow-y:auto; overscroll-behavior:contain; }
+  .navbar .navbar-nav { padding:8px 16px 16px; }
+  .navbar .navbar-nav .nav-link { width:100%; padding:11px 16px; font-size:17px; text-align:center; }
+  .navbar .navbar-toggler .navbar-toggler-icon i { color:white; }
+  .footer .footer-bottom { padding:16px 0 60px; }
+  .footer .footer-bottom .links ul { gap:0; justify-content:space-evenly; }
+  .footer .footer-bottom .links ul li a { padding:7px 4px; margin:0; white-space:nowrap; }
+  .footer .footer-bottom p { text-wrap:balance; }
+  .footer .footer-bottom p a { white-space:nowrap; }
+  .footer .wcda-contact .mail { overflow-wrap:anywhere; }
+}
+@media(prefers-reduced-motion:reduce){
+  .navbar .navbar-nav .nav-link,.footer .footer-bottom a { transition:none; }
 }
