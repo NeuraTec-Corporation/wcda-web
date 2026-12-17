@@ -6738,10 +6738,19 @@ body.mfp-zoom-out-cur {
   }
 }
 
-/* Shared vertical spacing; adjacent sections each supply half the gap. */
-.section-padding {
-  padding-block: clamp(32px, 4vw, 56px);
-}
-.about.section-padding > .container > .row:last-child > .mb-30:last-child {
+/* Keep a single spacing scale, including the inline About biography padding. */
+:root { --wcda-section-space: clamp(32px, 4vw, 56px); }
+.section-padding { padding-block: var(--wcda-section-space) !important; }
+.wcda-outreach { padding-block: calc(100px + var(--wcda-section-space)) var(--wcda-section-space); }
+/* Remove trailing column gutters only. Keep stacked and gallery rows separated. */
+.section-padding > .container > .row:last-child:not(.gallery-items) > :is(.mb-25,.mb-30):last-child {
   margin-bottom: 0 !important;
+}
+@media (min-width: 992px) {
+  .section-padding > .container > .row:last-child:not(.gallery-items) > :is(.mb-25,.mb-30):not(.single-item) {
+    margin-bottom: 0 !important;
+  }
+}
+@media (min-width: 768px) {
+  .pricing.section-padding .row:last-child > .col-md-6.mb-30 { margin-bottom: 0 !important; }
 }
