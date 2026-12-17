@@ -6836,7 +6836,8 @@ body.mfp-zoom-out-cur {
 /* Temporary feedback only; aria-current remains available to screen readers. */
 .navbar .navbar-nav .nav-link {
   --feedback: rgb(255 255 255 / 16%);
-  font-family:"Times New Roman",Times,serif; font-weight:400!important;
+  font-family:"Montserrat",sans-serif; font-weight:400!important;
+  font-size:clamp(13px,1.12vw,16px);
   font-synthesis:none; text-shadow:none; -webkit-text-stroke:0;
   -webkit-font-smoothing:antialiased; letter-spacing:.015em;
   line-height:1.4;
