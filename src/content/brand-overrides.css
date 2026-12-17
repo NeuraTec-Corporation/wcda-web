@@ -330,14 +330,14 @@
 .notfound.section-padding { padding-top:calc(var(--tour-nav) + var(--wcda-section-space))!important; }
 .navbar .brand-logo-frame img { filter:brightness(0) invert(1); }
 .navbar .navbar-nav .nav-link,.navbar .navbar-right .durubtn5 .text {
-  font-family:Georgia,serif; font-weight:400; font-size:clamp(15px,1.25vw,19px);
+  font-family:"Montserrat",sans-serif; font-weight:400; font-size:clamp(15px,1.25vw,19px);
 }
 .navbar.navbar-expand-lg .navbar-nav .nav-link,.navbar .navbar-nav .nav-link i,
 .navbar.navbar-expand-lg .navbar-right .phonex,.navbar .navbar-right .durubtn5 .text,
 .navbar .navbar-right .durubtn5 i,.navbar .navbar-toggler,.navbar .icon-bar {
   color:white!important;
 }
-.navbar .navbar-right .phonex { border:0; padding:0; font:700 clamp(15px,1.25vw,19px) Georgia,serif; }
+.navbar .navbar-right .phonex { border:0; padding:0; font:700 clamp(15px,1.25vw,19px) "Montserrat",sans-serif; }
 .navbar .navbar-right .durubtn5 .text { font-weight:700; }
 .navbar .navbar-right .phonex i { background:transparent; color:white; width:24px; }
 .navbar .navbar-right .durubtn5 { border-color:white; }
