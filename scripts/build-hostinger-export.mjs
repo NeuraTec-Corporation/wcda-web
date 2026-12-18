@@ -24,3 +24,4 @@ const outputRoot = path.join(projectRoot, "out-hostinger");
 await rm(path.join(outputRoot, "_not-found.html"), { force: true });
 await rm(path.join(outputRoot, "_not-found.txt"), { force: true });
 await rm(path.join(outputRoot, "homologacion"), { recursive: true, force: true });
+await import("./hostinger-cache.mjs");
