@@ -200,6 +200,15 @@ function vercelPagePath(pageFile) {
   return path.join(vercelOutputRoot, pageFile, "index.html");
 }
 
+async function checkAssetVersions(html) {
+  const pattern = /(\/(?:brand|wcda-assets)\/[\w./-]+)\?v=([0-9a-f]{12})/g;
+  for (const [, asset, version] of html.matchAll(pattern)) {
+    const bytes = await readFile(path.join("out-hostinger", asset));
+    assert.equal(version, createHash("sha256").update(bytes).digest("hex").slice(0,12), asset);
+  }
+  return html.replace(pattern, "$1");
+}
+
 async function assetsEquivalent(left, right) {
   if (left.length !== right.length) return false;
   for (let index = 0; index < left.length; index += 1) {
@@ -254,7 +263,7 @@ try {
       readFile(hostingerPath, "utf8"),
       readFile(vercelPagePath(pageFile), "utf8"),
     ]);
-    const [hostingerFacts, vercelFacts] = [pageFacts(hostingerHtml), pageFacts(vercelHtml, true)];
+    const [hostingerFacts, vercelFacts] = [pageFacts(await checkAssetVersions(hostingerHtml)), pageFacts(vercelHtml, true)];
     exportParityChecks.push({
       page: pageFile,
       textMatches: hostingerFacts.textSha256 === vercelFacts.textSha256,

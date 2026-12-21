@@ -1,3 +1,4 @@
+import InsuranceOriginalPage from "./pages/InsuranceOriginalPage";
 import type { ComponentType } from "react";
 import IndexOriginalPage from "./pages/IndexOriginalPage";
 import AboutOriginalPage from "./pages/AboutOriginalPage";
@@ -29,6 +30,7 @@ import Page404OriginalPage from "./pages/Page404OriginalPage";
 export const originalPages: Record<string, { component: ComponentType; title: string }> = {
   "index.html": { component: IndexOriginalPage, title: "Denart - Dentist & Dental Clinic HTML Template" },
   "about.html": { component: AboutOriginalPage, title: "Denart - Dentist & Dental Clinic HTML Template" },
+  "insurance-plans.html": { component: InsuranceOriginalPage, title: "Insurance & Plans | West Caldwell Dental Arts" },
   "outreach.html": { component: OutreachOriginalPage, title: "Outreach | West Caldwell Dental Arts" },
   "services.html": { component: ServicesOriginalPage, title: "Denart - Dentist & Dental Clinic HTML Template" },
   "services-details.html": { component: ServicesDetailsOriginalPage, title: "Denart - Dentist & Dental Clinic HTML Template" },
@@ -55,4 +57,4 @@ export const originalPages: Record<string, { component: ComponentType; title: st
   "404.html": { component: Page404OriginalPage, title: "Denart - Dentist & Dental Clinic HTML Template" },
 };
 
-export const originalPageNames = ["index.html","about.html","outreach.html","services.html","services-details.html","services-details-CleaningPrevention.html","services-details-FamilyDentistry.html","services-details-ChildrensDentistry.html","services-details-CosmeticDentistry.html","services-details-ToothReplacement.html","services-details-ExtractionsPreservation.html","services-details-Invisalign.html","services-details-OralAppliances.html","services-details-HolisticServices.html","services-details-DentalImplantsCranford.html","before-after.html","team.html","pricing.html","testimonials.html","faq.html","gallery-image.html","gallery-video.html","blog.html","post.html","contact.html","404.html"] as const;
+export const originalPageNames = ["index.html","insurance-plans.html","about.html","outreach.html","services.html","services-details.html","services-details-CleaningPrevention.html","services-details-FamilyDentistry.html","services-details-ChildrensDentistry.html","services-details-CosmeticDentistry.html","services-details-ToothReplacement.html","services-details-ExtractionsPreservation.html","services-details-Invisalign.html","services-details-OralAppliances.html","services-details-HolisticServices.html","services-details-DentalImplantsCranford.html","before-after.html","team.html","pricing.html","testimonials.html","faq.html","gallery-image.html","gallery-video.html","blog.html","post.html","contact.html","404.html"] as const;

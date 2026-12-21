@@ -24,7 +24,7 @@ const escapeHtml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const matuteBio=[
  'Dr. Jonnathan Matute is a dedicated and compassionate general dentist committed to delivering high-quality, patient-centered care. He earned his Doctor of Dental Medicine degree from the Rutgers School of Dental Medicine in 2020, where he refined his clinical skills and strengthened his passion for serving diverse communities.',
  'Originally born and raised in Ecuador, Dr. Matute moved to the United States in 2010 to pursue his academic and professional goals. He enrolled at Kean University, earning his Bachelor’s degree in Biology. His passion for education led him to serve as an Anatomy and Spanish instructor in 2015, reflecting his commitment to mentorship and lifelong learning.',
- 'After Dental school, Dr. Matute completed a General Practice Residency at Mountainside Hospital in Montclair, NJ, graduating in July 2021. This advanced training provided him with comprehensive experience in all aspects of general dentistry, including restorative, surgical, and emergency care. He has since served in leadership roles as both a primary dentist and managing doctor, consistently striving to elevate the standard of care within his practices.',
+ 'After Dental school, Dr. Matute completed a General Practice Residency at Mountainside Hospital in Montclair, NJ, graduating in July 2021. This advanced training provided him with comprehensive experience in all aspects of general dentistry, including restorative and surgical care. He has since served in leadership roles as both a primary dentist and managing doctor, consistently striving to elevate the standard of care within his practices.',
  'Dr. Matute is deeply committed to continuing education and professional growth. He has completed extensive advanced training in implant dentistry, clear aligner therapy, and esthetic dentistry, allowing him to offer modern, minimally invasive, and results-driven treatment options tailored to each patient’s needs.',
  'Service to the community remains at the heart of his mission. Dr. Matute participates annually in outreach initiatives providing dental care to underserved communities in the Dominican Republic. He currently serves as a Board Member of World of Smiles and is actively involved in multiple committees with the New York Academy of Dentistry.',
  'As the first in his family to pursue a career in dentistry, Dr. Matute embodies perseverance, leadership, and gratitude. Outside the office, he enjoys spending time with his wife and children, attending sporting events, and cheering for their favorite teams—the New York Red Bulls and the Seattle Seahawks. He also enjoys playing soccer and golf, appreciating and working on classic cars with Lucas, and trying new restaurants with Jessica.',
@@ -47,8 +47,8 @@ const setBio=(doctor,paragraphs)=>{
  html(bottom,render(paragraphs.slice(3)));
 };
 const membershipFeatures={
- adult:['2 Professional Dental Cleanings','2 Routine Dental Exams','Digital Dental Scan','All Necessary Routine X-Rays','1 Emergency Exam','Panoramic X-Ray'],
- kids:['2 Professional Dental Cleanings','2 Routine Dental Exams','Fluoride (Optional)','All Necessary Routine X-Rays','1 Emergency Exam','Panoramic X-Ray'],
+ adult:['2 Professional Dental Cleanings','2 Routine Dental Exams','Digital Dental Scan','All Necessary Routine X-Rays','1 Exam','Panoramic X-Ray'],
+ kids:['2 Professional Dental Cleanings','2 Routine Dental Exams','Fluoride (Optional)','All Necessary Routine X-Rays','1 Exam','Panoramic X-Ray'],
 };
 const membershipExclusion='The 15% membership discount does not apply to Full CT/CBCT Scans, Invisalign® treatment, Dental Implants, or Veneers.';
 function inHousePlans(b){
@@ -186,17 +186,17 @@ export function applyEditorial(b,file){
   insertBefore(one(f,n=>cls(n,'footer-top')),map);
   set(item.parentNode,'class','wcda-contact');
   set(one(f,n=>cls(n,'opening')).parentNode.parentNode,'class','wcda-hours');
-  if(item){html(walk(item,n=>n.tagName==='p')[0],address);const p=one(item,n=>cls(n,'phone'));html(p,`<small>Emergency</small><br>${phone}`);for(const old of walk(item,n=>n.tagName==='p'&&text(n)==='Emergency phone'))disable(old,'duplicateEmergencyLabel');html(one(item,n=>cls(n,'mail')),email);}
+  if(item){html(walk(item,n=>n.tagName==='p')[0],address);const p=one(item,n=>cls(n,'phone'));html(p,`<small>Phone</small><br>${phone}`);for(const old of walk(item,n=>n.tagName==='p'&&text(n)==='Emergency phone'))disable(old,'duplicateEmergencyLabel');html(one(item,n=>cls(n,'mail')),email);}
   for(const heading of walk(f,n=>n.tagName==='h3'&&text(n).trim()==='Work Time'))html(heading,'Office Hours');
   for(const heading of walk(f,n=>n.tagName==='h3'&&text(n).trim()==='Subscribe'))disable(one(f,n=>cls(n,'item')&&walk(n,x=>x===heading).length>0).parentNode,'footerSubscribe');
  }
  for(const n of walk(b,n=>cls(n,'opening')||cls(n,'worktime')))html(n,hours);
- for(const n of walk(b,n=>n.tagName==='p'&&text(n).trim()==='Book appointment'))html(n,'Emergency contact');
- for(const n of walk(b,n=>n.tagName==='a'&&/^tel:/.test(attr(n,'href')??''))){set(n,'href','tel:+19735751507');if(!walk(n,x=>x.tagName==='i').length)html(n,'(973) 575-1507');else {set(n,'aria-label','Emergency: (973) 575-1507');for(const c of n.childNodes??[])if(c.nodeName==='#text'&&/444|903/.test(c.value))c.value=' Emergency: (973) 575-1507';}}
+ for(const n of walk(b,n=>n.tagName==='p'&&text(n).trim()==='Book appointment'))html(n,'Contact');
+ for(const n of walk(b,n=>n.tagName==='a'&&/^tel:/.test(attr(n,'href')??''))){set(n,'href','tel:+19735751507');if(!walk(n,x=>x.tagName==='i').length)html(n,'(973) 575-1507');else {set(n,'aria-label','(973) 575-1507');for(const c of n.childNodes??[])if(c.nodeName==='#text'&&/444|903/.test(c.value))c.value=' (973) 575-1507';}}
  for(const a of walk(b,n=>cls(n,'phonex')))html(a,'<i class="fa-solid fa-phone mr-5" aria-hidden="true"></i> (973) 575-1507');
- for(const n of walk(b,n=>cls(n,'call-button'))){for(const s of walk(n,x=>x.tagName==='span'&&cls(x,'text')))html(s,'Emergency');for(const a of walk(n,x=>x.tagName==='a'&&cls(x,'phone'))){html(a,'(973) 575-1507');set(a,'href','tel:+19735751507');}}
+ for(const n of walk(b,n=>cls(n,'call-button'))){for(const s of walk(n,x=>x.tagName==='span'&&cls(x,'text')))html(s,'Phone');for(const a of walk(n,x=>x.tagName==='a'&&cls(x,'phone'))){html(a,'(973) 575-1507');set(a,'href','tel:+19735751507');}}
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
- for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'Emergency: (973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'Emergency: (973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
+ for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'(973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'(973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
  if(file==='services.html'){
   inHousePlans(b);
   const grid=one(b,n=>cls(n,'services2'));
@@ -242,15 +242,15 @@ export function applyEditorial(b,file){
    disable(one(form,n=>cls(n,'col-md-6')&&walk(n,x=>x===select).length>0),key);
   }
   const boxes=walk(one(b,n=>cls(n,'contact-box')),n=>cls(n,'item'));
-  [address,email,phone].forEach((s,i)=>html(one(boxes[i],n=>n.tagName==='p'),s));html(one(boxes[2],n=>n.tagName==='h5'),'Emergency');
+  [address,email,phone].forEach((s,i)=>html(one(boxes[i],n=>n.tagName==='p'),s));html(one(boxes[2],n=>n.tagName==='h5'),'Phone');
   disable(one(b,n=>cls(n,'contact-box')),'contactTopBoxes');
   const info=one(b,n=>cls(n,'info-box'));
   disable(one(info,n=>n.tagName==='img'&&attr(n,'src')==='img/contact.jpg'),'contactAppointmentPhoto');
   const cards=walk(one(b,n=>cls(n,'services4')),n=>cls(n,'item'));
   if(cards.length!==3)throw Error('Unexpected contact card inventory');
   const call=cards[1];
-  html(one(call,n=>cls(n,'title')),'Emergency contact');
-  html(one(call,n=>n.tagName==='p'),'<a class="contact-emergency-link" href="tel:+19735751507" aria-label="Call emergency contact at (973) 575-1507"><i class="fa-thin fa-phone-arrow-down-left" aria-hidden="true"></i> (973) 575-1507</a>');
+  html(one(call,n=>cls(n,'title')),'Contact');
+  html(one(call,n=>n.tagName==='p'),'<a class="contact-emergency-link" href="tel:+19735751507" aria-label="Call at (973) 575-1507"><i class="fa-thin fa-phone-arrow-down-left" aria-hidden="true"></i> (973) 575-1507</a>');
   set(one(call,n=>n.tagName==='a'&&cls(n,'arrow')),'href','tel:+19735751507');
  }
  if(file==='index.html'){

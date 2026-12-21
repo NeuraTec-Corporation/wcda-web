@@ -77,7 +77,7 @@
 /* Allow the soft edge to extend past the carousel without revealing adjacent slides. */
 .pricing:not(.bg-lightblue) .owl-stage-outer:has(.membership-exclusions) {
   overflow: clip;
-  overflow-clip-margin: 14px;
+  overflow-clip-margin: 12px;
 }
 .pricing:not(.bg-lightblue) .owl-carousel .membership-exclusions + .button-wrap {
   box-shadow: inset 0 4px 8px rgba(102, 68, 41, .07);
@@ -393,4 +393,116 @@
 }
 @media(prefers-reduced-motion:reduce){
   .navbar .navbar-nav .nav-link,.footer .footer-bottom a { transition:none; }
+}
+
+.wcda-community {position:relative}
+.navbar .wcda-community button.nav-link {border:0;cursor:pointer;background-color:transparent;margin:auto}
+#community-menu {position:absolute;top:100%;right:0;width:210px;background:white;box-shadow:0 8px 32px #00173b22;border-radius:8px;padding:12px 20px;margin:0;list-style:none}
+#community-menu[hidden]{display:none!important}
+#community-menu a {display:block;color:#092956;font:15px/2.6 Montserrat,sans-serif}
+#community-menu a:hover,#community-menu a:focus-visible{text-decoration:underline}
+@media(min-width:992px) and (max-width:1599px){
+.navbar.navbar-expand-lg .navbar-nav .nav-link{padding-inline:5px;font-size:13px}
+.navbar.navbar-expand-lg .container{max-width:98%}
+}
+@media(max-width:991px){
+#community-menu{position:static;width:95%;margin:auto}
+.navbar:has(#community-menu:not([hidden])) .navbar-collapse.show{max-height:80svh;overflow:auto}
+}
+.team[data-approved-team="two"] .wcda-pair {display:flex!important;flex-wrap:wrap;gap:30px;justify-content:center}
+.team[data-approved-team="two"] .wcda-pair>.item {width:calc((100% - 60px)/3)}
+@media(max-width:991px){.team[data-approved-team="two"] .wcda-pair>.item{width:calc((100% - 30px)/2)}}
+@media(max-width:599px){.team[data-approved-team="two"] .wcda-pair>.item{width:100%}}
+.wcda-wos {max-width:840px;text-align:left;margin:0 auto 36px}
+.wcda-wos p {color:#092956;font-size:16px;line-height:1.6}
+.wcda-wos h3 {font-size:22px;color:#082c65}
+.wcda-outreach .wcda-wos a {display:inline;color:inherit;background:none;font:inherit;text-decoration:underline;padding:0}
+
+/* Seven interior pages share the Services banner. */
+.banner-header.wcda-banner {
+  min-height: max(65svh, calc(var(--tour-nav) + 174px));
+  padding-block: var(--tour-nav) 0;
+}
+.banner-header.wcda-banner h1 {
+  position:relative;
+  color:#fff!important;
+  text-transform:uppercase;
+  font-size:clamp(30px, 5.6vw, 60px);
+  line-height:1.15;
+  text-wrap:balance;
+}
+.banner-header h5, .section-subtitle {
+  border:1px solid var(--wcda-accent)!important;
+  box-shadow:none;
+}
+.banner-header h5 .icon, .section-subtitle .icon {
+  display:inline-block;
+  background-color:var(--wcda-navy);
+}
+.wcda-insurance .pricing .dots-half, .wcda-insurance .pricing:before {display:none}
+.wcda-insurance .pricing {background:var(--wcda-beige)}
+.wcda-insurance .pricing :is(.section-title.text-white,.section-title span,.section-subtitle.bg-transparent) {color:var(--wcda-navy)!important}
+.wcda-outreach {padding-top:var(--wcda-section-space)}
+.services3 .services3-container {width:100%}
+@media (max-width:767px) {
+  .wcda-banner {background-attachment:scroll; background-position:68% center!important}
+  .wcda-insurance .wcda-banner {background-position:77% center!important}
+  .banner-header.wcda-banner h1 {font-size:clamp(26px,7.6vw,42px)}
+}
+@media (max-width:767px) and (orientation:portrait) {
+  .header .video-fullscreen-wrap:has(.clinic-tour) {min-height:85svh}
+  .header .clinic-tour video {object-position:52% center}
+}
+
+.wcda-insurance .wcda-banner {background-attachment:scroll}
+@media (min-width:992px) and (max-width:1080px) {
+  .navbar.navbar-expand-lg .navbar-nav .nav-link {padding-inline:2px}
+  .navbar.navbar-expand-lg .container {padding-inline:4px}
+}
+
+.banner-header.wcda-banner[data-background="/cases/mission.webp"] {background-position:50% 21%!important}
+
+@media(min-width:992px){.case-strip>div.col-lg-4{flex-basis:24px;max-width:none}.banner-header.wcda-banner[data-background="/cases/mission.webp"]{background-position:50% 16%!important}}
+/* Outreach: the shared banner defines the height. */
+.banner-header.wcda-banner[data-background="/cases/mission.webp"] {
+  isolation:isolate;
+  overflow:hidden;
+  height:65svh;
+  padding:0!important;
+  background:#071e42!important;
+  align-items:center;
+}
+.banner-header.wcda-banner[data-background="/cases/mission.webp"]::after {
+  content:"";
+  position:absolute;
+  inset:0 0 0 auto;
+  z-index:-1;
+  width:min(57.8%,119svh);
+  background:linear-gradient(to right,#071e42,transparent 16%),url("/cases/mission.webp") center 9% / cover no-repeat;
+}
+.wcda-banner[data-background="/cases/mission.webp"] .container {
+  width:max(42.2%,calc(100% - 119svh));
+  margin:0 auto 0 0;
+  padding-top:80px;
+}
+.mission-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,22px);max-width:1060px;margin:36px auto 0}
+.mission-row img {width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:16px}
+.mission-row img:nth-child(2){object-position:center 78%}
+@media(max-width:767px){
+  .mission-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px), (min-width:701px) and (max-aspect-ratio:1/1){
+  .banner-header.wcda-banner[data-background="/cases/mission.webp"]::after {
+    top:72px;width:100%;height:min(104vw,calc(100% - 72px));
+    background:url("/cases/mission.webp") center/cover no-repeat;
+  }
+  .wcda-banner[data-background="/cases/mission.webp"] .container {width:100%;margin:auto 0 14px;padding:0}
+}
+
+.mission-row img:last-child {object-position:center top}
+@media(min-width:701px) and (max-aspect-ratio:1/1){
+  .banner-header.wcda-banner[data-background="/cases/mission.webp"]::after {
+    top:0;height:100%;
+    background:linear-gradient(transparent 60%,#071e42),url("/cases/mission.webp") center 20% / cover no-repeat;
+  }
 }
