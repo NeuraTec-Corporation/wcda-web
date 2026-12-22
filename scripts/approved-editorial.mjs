@@ -74,13 +74,15 @@ function membershipCard(card,name,price,kind){
 }
 function team(b,names,home){
  const s=one(b,n=>cls(n,'team'));
- set(s,'data-approved-team','three');
+ set(s,'data-approved-team',home?'two':'three');
  if(home)disable(one(s,n=>cls(n,'section-subtitle')),'homeSpecialistLabel');
  else html(title(s),'Our <span>Team</span>');
- const cards=walk(one(s,n=>cls(n,'owl-carousel')),n=>cls(n,'item'));
+ const list=one(s,n=>cls(n,'owl-carousel'));
+ if(home)set(list,'class','wcda-pair owl-theme');
+ const cards=walk(list,n=>cls(n,'item'));
  if(cards.length!==6)throw Error('Unexpected team inventory');
  cards.forEach((c,i)=>{
-  if(i>=3)disable(c,home?'homeAdditionalTeam':'aboutAdditionalTeam');
+  if(i>=names.length)disable(c,home?'homeAdditionalTeam':'aboutAdditionalTeam');
   else{
    html(one(c,n=>cls(n,'name')),names[i][0]);
    html(one(c,n=>cls(n,'position')),names[i][1]);
@@ -263,7 +265,7 @@ export function applyEditorial(b,file){
   set(one(tour,n=>n.tagName==='video'),'poster','/brand/clinic-tour.jpg');
   set(one(b,n=>n.tagName==='a' && cls(n,'durubtn2') && text(n).includes('Make Appointment')), 'href', 'contact.html');
   const hero=one(b,n=>n.tagName==='header');disable(one(hero,n=>n.tagName==='h5'),'homeDentalClinicLabel');html(one(hero,n=>n.tagName==='p'),'Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.');
-  team(b,[['Dr. Jonnathan Matute','General Dentistry'],['Dr. Katherine Vega','General Dentistry'],['Jennifer Oliveira, RDH','Hygienist']],true);
+  team(b,[['Dr. Jonnathan Matute','General Dentistry'],['Dr. Katherine Vega','General Dentistry']],true);
   const trusted=section(b,'A Trusted Dental');disable(trusted,'homeTrustedSection');
   const pricing=inHousePlans(b);remove(pricing);insertBefore(trusted,pricing);
   const core=section(b,'The core values');

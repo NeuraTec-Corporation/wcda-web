@@ -47,7 +47,7 @@ for(const file of files){
  }
 }
 const ht=txt(h).replace(/\s+/g,' '),at=txt(a).replace(/\s+/g,' ');
-for(const s of ['Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.','In House Plans','Insurances','We participate with most major PPO insurances.',"If you don't have insurance, we offer in-house financing.",'Dr. Jonnathan Matute','Dr. Katherine Vega','Jennifer Oliveira, RDH','Hygienist'])assert(ht.includes(s),s);
+for(const s of ['Modern, compassionate care - building on a foundation of trust with advanced treatments and personalized attention.','In House Plans','Insurances','We participate with most major PPO insurances.',"If you don't have insurance, we offer in-house financing.",'Dr. Jonnathan Matute','Dr. Katherine Vega'])assert(ht.includes(s),s);
 assert(!ht.includes('A Trusted Dental You Can Trust'));assert(!at.includes('A Trusted Dental You Can Trust'));assert(!at.includes('Popular Questions'));assert(!at.includes('Biography pending approval.'));
 assert(!ht.includes('Recent Articles'));assert(!at.includes('How are we'));assert.equal(walk(a,n=>cls(n,'team')).length,0);
 for(const s of ['Rutgers School of Dental Medicine in 2020','Mountainside Hospital','University at Buffalo School of Dental Medicine','waffles, and trying new food!'])assert(at.includes(s),s);
@@ -66,7 +66,15 @@ assert(txt(contact).includes('Make an appointment'));
 const pricing=page('pricing.html');
 for(const s of ['Adult Dental Membership Plan','Kids Dental Membership Plan','499','399'])assert(txt(pricing).includes(s),`Pricing page: ${s}`);
 for(const s of ['Large Business','Big Business','Basic Plan','Basic Dental Check-Up'])assert(!txt(pricing).includes(s),`Pricing page legacy copy: ${s}`);
-const homeTeam=walk(h,n=>cls(n,'team'))[0];assert.equal(walk(homeTeam,n=>cls(n,'item')).length,3);
+const homeTeams=walk(h,n=>cls(n,'team'));
+assert.equal(homeTeams.length,1);
+const [homeTeam]=homeTeams;
+assert.equal(attr(homeTeam,'data-approved-team'),'two');
+assert.equal(walk(homeTeam,n=>cls(n,'wcda-pair')).length,1);
+const doctors=walk(homeTeam,n=>cls(n,'item'));
+assert.deepEqual(doctors.map(card=>walk(card,n=>cls(n,'name')).map(n=>txt(n).trim())),
+ [['Dr. Jonnathan Matute'],['Dr. Katherine Vega']]);
+assert.doesNotMatch(ht,/Jennifer\s+Oliveira/i);
 const sections=walk(h,n=>cls(n,'section-title')).map(n=>txt(n).replace(/\s+/g,' ').trim());
 const expectedOrder=['The core values','Your Trusted Partner','Dental Care','In House Plans','Insurances','Our Expert','Popular Questions'];
 const positions=expectedOrder.map(t=>{const matches=sections.flatMap((s,i)=>s.toLowerCase().includes(t.toLowerCase())?[i]:[]);assert.equal(matches.length,1,`Unique Home heading: ${t}`);return matches[0];});
