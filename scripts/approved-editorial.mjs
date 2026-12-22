@@ -254,6 +254,9 @@ export function applyEditorial(b,file){
   set(one(call,n=>n.tagName==='a'&&cls(n,'arrow')),'href','tel:+19735751507');
  }
  if(file==='index.html'){
+  const values = one(b, n => cls(n,'ovalimage') && walk(n, img => attr(img,'src')?.endsWith('about4.jpg')).length);
+  set(one(values, n => attr(n,'src')?.endsWith('about4.jpg')), 'src', '/brand/values-r6-i1c.webp');
+  set(one(values, n => attr(n,'src')?.endsWith('about5.jpg')), 'src', '/brand/values-i1.webp');
   const tour=one(b,n=>cls(n,'video-fullscreen-video'));
   set(tour,'class',attr(tour,'class')+' clinic-tour');
   set(one(tour,n=>n.tagName==='source'),'src','/brand/clinic-tour.mp4');
