@@ -506,3 +506,6 @@
     background:linear-gradient(transparent 60%,#071e42),url("/cases/mission.webp") center 20% / cover no-repeat;
   }
 }
+
+.services3 .item::before { background: transparent; }
+.services3 .item .text-overlay h3 { text-shadow: 0 1px 3px #071a37, 0 0 5px #071a37; }

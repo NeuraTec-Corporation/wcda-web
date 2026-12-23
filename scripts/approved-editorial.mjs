@@ -200,12 +200,13 @@ export function applyEditorial(b,file){
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
  for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'(973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'(973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
  if(file==='services.html'){
-  inHousePlans(b);
+  remove(one(b,n=>cls(n,'pricing')));
   const grid=one(b,n=>cls(n,'services2'));
   const container=one(grid,n=>cls(n,'container'));
   const cards=catalog.map(({href,titleSEO:title,description:summary},index)=>{
    const link=one(grid,n=>attr(n,'href')===href);
    const card=clone(one(grid,n=>cls(n,'item')&&walk(n,x=>x===link).length===1).parentNode);
+   set(one(card,n=>n.tagName==='img'),'src',catalog[index].cardImage);
    set(card,'class','col-12 col-md-6 wow fadeInUp');
    set(card,'data-wow-delay',index%2?'.2s':'.1s');
    set(one(card,n=>n.tagName==='a'),'aria-label',title);

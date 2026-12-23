@@ -67,10 +67,10 @@ const originalServices = [
   },
 ] as const;
 
-const services = catalog.map(({ href, titleSEO: title }) => {
+const services = catalog.map(({ href, titleSEO: title, cardImage }) => {
   const original = originalServices.find(item => item.href === href);
   if (!original) throw new Error("Missing service image: " + href);
-  return { ...original, title };
+  return { ...original, title, image: cardImage };
 });
 
 function useOriginalSectionBehavior(

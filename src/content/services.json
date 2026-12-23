@@ -1,5 +1,6 @@
 [
   {
+    "cardImage": "/brand/service-family.webp",
     "image": "02.jpg",
     "href": "services-details-FamilyDentistry.html",
     "title": "Family & Preventive Dentistry",
@@ -12,6 +13,7 @@
     ]
   },
   {
+    "cardImage": "/brand/service-cosmetic.webp",
     "image": "04.jpg",
     "href": "services-details-CosmeticDentistry.html",
     "title": "Cosmetic Dentistry",
@@ -24,6 +26,7 @@
     ]
   },
   {
+    "cardImage": "/brand/service-restorative.webp",
     "image": "05.jpg",
     "href": "services-details-ToothReplacement.html",
     "title": "Restorative & Implant Dentistry",
@@ -36,6 +39,7 @@
     ]
   },
   {
+    "cardImage": "/brand/service-aligners.webp",
     "image": "01.jpg",
     "href": "services-details-Invisalign.html",
     "title": "Invisalign® Clear Aligners",
