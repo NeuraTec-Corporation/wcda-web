@@ -285,6 +285,7 @@ export function applyEditorial(b,file){
   const services=one(b,n=>n.parentNode===b&&cls(n,'services3'));
   const doctors=one(b,n=>n.parentNode===b&&cls(n,'team'));
   const faq=one(b,n=>n.parentNode===b&&cls(n,'faqs'));
+  set(one(faq, n => attr(n,'src')?.endsWith('about7.jpg')), 'src', '/brand/faq-mix3.webp');
   const articles=one(b,n=>n.parentNode===b&&cls(n,'blog'));disable(articles,'homeRecentArticles');
   let previous=hero;
   for(const block of [core,about,services,pricing,insurance,doctors,faq,articles]){

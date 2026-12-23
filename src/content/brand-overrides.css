@@ -532,7 +532,7 @@
   translate: 0 var(--scanner-offset);
 }
 
-.pricing .dots-half[data-background="/brand/membership-b.webp"] {
+.pricing .dots-half[data-background^="/brand/membership-b.webp"] {
   height: 50% !important;
   background-attachment: scroll !important;
   background-position: center 72% !important;
