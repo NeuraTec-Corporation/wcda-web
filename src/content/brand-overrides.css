@@ -439,9 +439,9 @@
   display:inline-block;
   background-color:var(--wcda-navy);
 }
-.wcda-insurance .pricing .dots-half, .wcda-insurance .pricing:before {display:none}
-.wcda-insurance .pricing {background:var(--wcda-beige)}
-.wcda-insurance .pricing :is(.section-title.text-white,.section-title span,.section-subtitle.bg-transparent) {color:var(--wcda-navy)!important}
+
+
+
 .wcda-outreach {padding-top:var(--wcda-section-space)}
 .services3 .services3-container {width:100%}
 @media (max-width:767px) {
@@ -531,3 +531,11 @@
   border-radius: 0;
   translate: 0 var(--scanner-offset);
 }
+
+.pricing .dots-half[data-background="/brand/membership-b.webp"] {
+  height: 50% !important;
+  background-attachment: scroll !important;
+  background-position: center 72% !important;
+}
+#insurances .bg-img-left img { aspect-ratio: 1700 / 1080; object-fit: cover; }
+#insurances .small-img-left img { aspect-ratio: 1; object-fit: cover; }
