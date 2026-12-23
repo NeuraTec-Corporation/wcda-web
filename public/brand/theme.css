@@ -6988,3 +6988,25 @@ body.mfp-zoom-out-cur {
 
 .services3 .item::before { background: transparent; }
 .services3 .item .text-overlay h3 { text-shadow: 0 1px 3px #071a37, 0 0 5px #071a37; }
+/* Keep the original landscape slot when Services cards stack. */
+.services2 .service-catalog img[src*="service-cosmetic.webp"] {
+  aspect-ratio: 3 / 2;
+  object-position: center 21%;
+}
+/* Extend the empty backdrop above the scanner within the Home frame. */
+.services3 .item .img:has(img[src*="service-aligners.webp"]) {
+  position: relative;
+  --scanner-offset: max(0px, 79px - 14%);
+}
+.services3 .img:has(img[src*="service-aligners.webp"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/brand/service-aligners.webp") center top / 100% 100%;
+  transform: translateY(var(--scanner-offset)) scaleY(-1.8);
+  transform-origin: center top;
+}
+.services3 .item .img img[src*="service-aligners.webp"] {
+  border-radius: 0;
+  translate: 0 var(--scanner-offset);
+}
