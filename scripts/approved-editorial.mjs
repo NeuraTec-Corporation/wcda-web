@@ -200,6 +200,8 @@ export function applyEditorial(b,file){
  for(const n of walk(b,n=>n.tagName==='a'&&/^mailto:/.test(attr(n,'href')??''))){set(n,'href','mailto:frontdesk@wcaldwelldentalarts.com');html(n,'frontdesk@wcaldwelldentalarts.com');}
  for(const n of walk(b,n=>n.nodeName==='#text')){n.value=n.value.replace(/\+\(1\) 123 456 7890/g,'(973) 575-1507').replace(/\+1 123 567 8910(?: \/ 5)?/g,'(973) 575-1507').replace(/info@denartclinic\.com/g,'frontdesk@wcaldwelldentalarts.com');}
  if(file==='services.html'){
+  const faq = one(b, n => cls(n,'faqs') && cls(n,'img'));
+  set(one(faq, n => n.tagName==='img'), 'src', '/brand/faq-mix3.webp');
   remove(one(b,n=>cls(n,'pricing')));
   const grid=one(b,n=>cls(n,'services2'));
   const container=one(grid,n=>cls(n,'container'));

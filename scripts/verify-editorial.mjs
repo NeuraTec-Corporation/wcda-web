@@ -31,6 +31,8 @@ for(const file of files){
   for(const group of walk(ticker,n=>cls(n,'content')))assert.deepEqual(walk(group,n=>n.tagName==='span').map(txt),catalog.map(x=>x.title));
  }
  if(file==='index.html'||file==='services.html'){
+  const faqImages = walk(doc, n => n.tagName==='img' && cls(n.parentNode,'faqs'));
+  assert.deepEqual(faqImages.map(n => attr(n,'src')?.split('?')[0]), ['/brand/faq-mix3.webp'], file + ' Popular Questions');
   const home=file==='index.html';
   const section=walk(doc,n=>cls(n,home?'services3':'services2'))[0];
   assert.deepEqual(walk(section,n=>n.tagName===(home?'h3':'h5')).map(txt),catalog.map(x=>x.titleSEO),file);
